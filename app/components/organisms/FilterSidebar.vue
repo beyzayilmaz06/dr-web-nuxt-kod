@@ -19,6 +19,7 @@ const props = withDefaults(defineProps<{
   /** Aramada: sonuç bulunan kategoriler */
   searchCats?: { slug: string; title: string; count: number }[] | null
   query?: string
+  /** Kategori sayfasında alt kategori, aramada seçili kategori (kat) */
   activeSub?: string
   subLabel?: string
   facets: ListingFacets
@@ -90,12 +91,12 @@ const flags = computed<{ key: FlagKey; label: string }[]>(() => [
   <aside class="filters">
     <!-- Arama sonuçlarında: sonuç bulunan kategoriler -->
     <FilterGroup v-if="searchCats" title="Tüm Kategoriler" :collapsible="false">
-      <RouterLink :to="{ path: '/arama', query: { q: query } }" class="filters__cat" :class="{ 'is-active': !category }">Tüm Sonuçlar</RouterLink>
+      <RouterLink :to="{ path: '/arama', query: { q: query } }" class="filters__cat" :class="{ 'is-active': !activeSub }">Tüm Sonuçlar</RouterLink>
       <RouterLink
         v-for="c in searchCats" :key="c.slug"
         :to="{ path: '/arama', query: { q: query, kat: c.slug } }"
         class="filters__cat filters__cat--sub"
-        :class="{ 'is-active': category && category.slug === c.slug }"
+        :class="{ 'is-active': activeSub === c.slug }"
       >{{ c.title }} <small>({{ c.count }})</small></RouterLink>
     </FilterGroup>
 

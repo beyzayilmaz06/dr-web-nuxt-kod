@@ -79,6 +79,8 @@ export async function useProducts (path: ComputedRef<string>, base: ComputedRef<
   const items = computed(() => data.value?.items ?? [])
   const meta = computed(() => data.value?.meta ?? { page: 1, limit: PAGE_SIZE, total: 0, totalPages: 1, facets: emptyFacets() })
   const facets = computed(() => meta.value.facets)
+  /** Sadece aramada: sonuç bulunan kategoriler */
+  const searchCats = computed(() => data.value?.searchCats ?? null)
 
   /** Adresi güncelle (filtre değişince 1. sayfaya dön) */
   const push = (next: Record<string, string | string[] | undefined>) => router.push({ query: next })
@@ -95,7 +97,7 @@ export async function useProducts (path: ComputedRef<string>, base: ComputedRef<
   }
 
   return {
-    items, meta, facets, filters, sort, page, status, error, refresh,
+    items, meta, facets, searchCats, filters, sort, page, status, error, refresh,
     setFilters: (f: ProductFilters) => push({ ...extra(), ...filtersToQuery(f), sort: sort.value === 'popular' ? undefined : sort.value }),
     setSort: (s: SortKey) => push({ ...keep(), sort: s === 'popular' ? undefined : s, sayfa: undefined }),
     setPage: (p: number) => { void push({ ...keep(), sayfa: p > 1 ? String(p) : undefined }); if (import.meta.client) window.scrollTo({ top: 0, behavior: 'smooth' }) },
