@@ -1,24 +1,25 @@
-<script setup>
-// Organizma: Ana kategori giriş sayfası (ör. /kategori/kitap, /kategori/elektronik).
+<script setup lang="ts">
+// Organizma: Ana kategori vitrin sayfası (ör. /kategori/kitap, /kategori/elektronik).
 // Gerçek sitede bu sayfalar ürün listesi değil, vitrin sayfasıdır:
 // solda kategori listesi, sağda "Öne Çıkan Kategoriler" + büyük slider,
 // altında kampanya kutuları ve ürün rafları.
-// Bütün kutular ve raflar SUNUCUDA hazırlanır (server/utils/shop.js > getLanding);
-// sayfa veriyi store'dan alıp "landing" prop'u ile verir. "Sepete ekle" olayı emit ile yukarı gider.
+// Bütün kutular ve raflar Express API'de hazırlanır (server-api/src/services/landing.ts);
+// sayfa veriyi store'dan alıp "landing" prop'u ile verir. Kart olayları emit ile yukarı gider.
 import { computed } from 'vue'
-import Breadcrumb from '@/components/molecules/Breadcrumb.vue'
-import PromoBanner from '@/components/molecules/PromoBanner.vue'
-import BannerSlider from '@/components/organisms/BannerSlider.vue'
-import ProductCarousel from '@/components/organisms/ProductCarousel.vue'
-import SectionHeader from '@/components/molecules/SectionHeader.vue'
-import ProductImage from '@/components/atoms/ProductImage.vue'
+import type { Category, Landing, Product } from '#types'
+import Breadcrumb from '~/components/molecules/Breadcrumb.vue'
+import PromoBanner from '~/components/molecules/PromoBanner.vue'
+import SectionHeader from '~/components/molecules/SectionHeader.vue'
+import BannerSlider from '~/components/organisms/BannerSlider.vue'
+import ProductCarousel from '~/components/organisms/ProductCarousel.vue'
+import ProductImage from '~/components/atoms/ProductImage.vue'
 
-const props = defineProps({
-  category: { type: Object, required: true }, // { slug, title, ... }
-  landing: { type: Object, required: true } // { cats, featured, slides, wide, four, tiles, three, three2, sections, listsBefore, listsAfter }
-})
-const emit = defineEmits(['add-to-cart'])
-const addToCart = (p) => emit('add-to-cart', p)
+const props = withDefaults(defineProps<{ category: Category; landing: Landing; favoriteIds?: number[] }>(), { favoriteIds: () => [] })
+const emit = defineEmits<{ 'add-to-cart': [product: Product]; 'toggle-favorite': [product: Product]; 'quick-view': [product: Product] }>()
+const addToCart = (p: Product) => emit('add-to-cart', p)
+const toggleFavorite = (p: Product) => emit('toggle-favorite', p)
+const quickView = (p: Product) => emit('quick-view', p)
+
 const crumbs = computed(() => [{ label: 'Ana sayfa', to: '/' }, { label: props.category.title }])
 // Şablonda kısa adlarla kullanmak için
 const cats = computed(() => props.landing.cats)
@@ -69,7 +70,7 @@ const listsAfter = computed(() => props.landing.listsAfter)
 
     <!-- Dörtlü kutu: solda büyük, sağda 2 küçük + 1 geniş -->
     <div v-if="four.length" class="landing__four">
-      <div class="four__big"><PromoBanner v-bind="four[0]" size="lg" /></div>
+      <div v-if="four[0]" class="four__big"><PromoBanner v-bind="four[0]" size="lg" /></div>
       <div class="four__right">
         <div v-for="b in four.slice(1, 3)" :key="b.title" class="four__small"><PromoBanner v-bind="b" /></div>
         <div v-if="four[3]" class="four__wide"><PromoBanner v-bind="four[3]" /></div>
@@ -77,7 +78,7 @@ const listsAfter = computed(() => props.landing.listsAfter)
     </div>
 
     <!-- Kitap: haftanın öne çıkanları -->
-    <ProductCarousel v-for="s in sections" :key="s.title" :title="s.title" link-text="Tümünü Göster" :link-to="s.to" :products="s.products" @add-to-cart="addToCart" />
+    <ProductCarousel v-for="s in sections" :key="s.title" :title="s.title" link-text="Tümünü Göster" :link-to="s.to" :products="s.products" @add-to-cart="addToCart" @toggle-favorite="toggleFavorite" @quick-view="quickView" :favorite-ids="favoriteIds" />
 
     <!-- Kitap: 3x4 kampanya kutuları -->
     <div v-if="tiles.length" class="landing__tiles">
@@ -93,10 +94,10 @@ const listsAfter = computed(() => props.landing.listsAfter)
         <SectionHeader :title="l.title" link-text="Tümünü Göster" :to="l.to" />
         <div class="cover__row">
           <div class="cover__box"><PromoBanner :title="l.cover.title" :subtitle="l.title" :to="l.to" :color="l.cover.color" :product-image="l.cover.productImage" size="lg" /></div>
-          <ProductCarousel class="cover__list" :per-view="3" :products="l.products" @add-to-cart="addToCart" />
+          <ProductCarousel class="cover__list" :per-view="3" :products="l.products" @add-to-cart="addToCart" @toggle-favorite="toggleFavorite" @quick-view="quickView" :favorite-ids="favoriteIds" />
         </div>
       </section>
-      <ProductCarousel v-else :title="l.title" link-text="Tümünü Göster" :link-to="l.to" :products="l.products" @add-to-cart="addToCart" />
+      <ProductCarousel v-else :title="l.title" link-text="Tümünü Göster" :link-to="l.to" :products="l.products" @add-to-cart="addToCart" @toggle-favorite="toggleFavorite" @quick-view="quickView" :favorite-ids="favoriteIds" />
     </template>
 
     <div v-if="landing.three2.length" class="landing__tiles">
@@ -108,10 +109,10 @@ const listsAfter = computed(() => props.landing.listsAfter)
         <SectionHeader :title="l.title" link-text="Tümünü Göster" :to="l.to" />
         <div class="cover__row">
           <div class="cover__box"><PromoBanner :title="l.cover.title" :subtitle="l.title" :to="l.to" :color="l.cover.color" :product-image="l.cover.productImage" size="lg" /></div>
-          <ProductCarousel class="cover__list" :per-view="3" :products="l.products" @add-to-cart="addToCart" />
+          <ProductCarousel class="cover__list" :per-view="3" :products="l.products" @add-to-cart="addToCart" @toggle-favorite="toggleFavorite" @quick-view="quickView" :favorite-ids="favoriteIds" />
         </div>
       </section>
-      <ProductCarousel v-else :title="l.title" link-text="Tümünü Göster" :link-to="l.to" :products="l.products" @add-to-cart="addToCart" />
+      <ProductCarousel v-else :title="l.title" link-text="Tümünü Göster" :link-to="l.to" :products="l.products" @add-to-cart="addToCart" @toggle-favorite="toggleFavorite" @quick-view="quickView" :favorite-ids="favoriteIds" />
     </template>
   </div>
 </template>

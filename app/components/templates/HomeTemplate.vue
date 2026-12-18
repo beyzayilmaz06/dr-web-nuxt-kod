@@ -1,6 +1,7 @@
-<script setup>
-// Template: Ana sayfanın orta kısmının iskeleti. Header/menü/footer artık App.vue'da
-// (her sayfada ortak). Burada sadece üst bölüm (hero) ve altındaki bölümler var.
+<script setup lang="ts">
+// Template: Ana sayfanın iskeleti. Header/menü/footer layouts/default.vue'da (her sayfada ortak).
+// Burada sadece üst bölüm (hero) ve altındaki bölümler için yuvalar (slot) var;
+// içerik pages/index.vue'dan gelir. Template veri bilmez, sadece yerleşimi belirler.
 </script>
 
 <template>
