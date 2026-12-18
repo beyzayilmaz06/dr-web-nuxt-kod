@@ -12,7 +12,7 @@
     "start": "node node_modules/concurrently/dist/bin/index.js -n api,web \"node node_modules/tsx/dist/cli.mjs server-api/src/index.ts\" \"node start.mjs\"",
     "preview": "node node_modules/nuxt/bin/nuxt.mjs preview",
     "test": "node node_modules/vitest/vitest.mjs run",
-    "typecheck": "node node_modules/vue-tsc/bin/vue-tsc.js -b --noEmit && node node_modules/typescript/bin/tsc -p server-api",
+    "typecheck": "node node_modules/vue-tsc/bin/vue-tsc.js -b --noEmit && node node_modules/typescript/bin/tsc -p server-api && node node_modules/typescript/bin/tsc -p scripts",
     "seed:firebase": "node node_modules/tsx/dist/cli.mjs scripts/seed-firebase.ts",
     "postinstall": "node node_modules/nuxt/bin/nuxt.mjs prepare"
   },

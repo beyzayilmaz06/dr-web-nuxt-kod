@@ -1,0 +1,5 @@
+{
+  "extends": "../server-api/tsconfig.json",
+  "compilerOptions": { "module": "ESNext", "target": "ES2022" },
+  "include": ["seed-firebase.ts", "../types/**/*.ts"]
+}
