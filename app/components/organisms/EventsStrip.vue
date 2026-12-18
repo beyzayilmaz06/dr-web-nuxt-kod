@@ -1,16 +1,9 @@
-<script setup>
-import { reactive } from 'vue'
-import SectionHeader from '@/components/molecules/SectionHeader.vue'
+<script setup lang="ts">
+// Organizma: "Etkinlikler". Sarı zeminli banner'larda imza günü kartları (HTML ile çizilir).
+import SectionHeader from '~/components/molecules/SectionHeader.vue'
+import type { StoreEvent } from '#types'
 
-// Organizma: "Etkinlikler". Sarı zeminli banner'larda imza günü kartları.
-// Gerçek sitede bunlar hazır görsel; burada HTML ile kuruyoruz.
-defineProps({
-  banners: { type: Array, required: true } // [{ id, events: [{ name, place, date }] }]
-})
-// Gerçek sitedeki hazır görsel: public/images/home/etkinlik.webp (592x124).
-// Dosya yoksa (yüklenemezse) aşağıdaki HTML kartlar gösterilir.
-const EVENT_IMG = '/images/home/etkinlik.webp'
-const imgOk = reactive({})
+defineProps<{ banners: { id: number; events: StoreEvent[] }[] }>()
 </script>
 
 <template>
@@ -18,16 +11,12 @@ const imgOk = reactive({})
     <SectionHeader title="Etkinlikler" link-text="Tüm Etkinlikler ›" to="/sayfa/magaza-etkinlikleri" />
     <div class="events__row">
       <RouterLink v-for="b in banners" :key="b.id" to="/sayfa/magaza-etkinlikleri" class="events__banner">
-        <img v-if="imgOk[b.id] !== false" :src="b.image || EVENT_IMG" alt="Mağaza Etkinlikleri"
-          class="events__img" @error="imgOk[b.id] = false" />
-        <template v-if="imgOk[b.id] === false">
         <div v-for="e in b.events" :key="e.name" class="event">
           <span class="event__tag">İmza Günü</span>
           <span class="event__photo"></span>
           <span class="event__name">{{ e.name }}</span>
           <span class="event__info">{{ e.place }}<br />{{ e.date }}</span>
         </div>
-        </template>
       </RouterLink>
     </div>
   </section>
@@ -41,8 +30,6 @@ const imgOk = reactive({})
   padding: 12px 40px; border-radius: 6px;
   background: linear-gradient(90deg, #ffe873, #fff6c4 30%, #fff6c4 70%, #ffe873);
 }
-.events__banner:has(.events__img) { display: block; padding: 0; background: none; border-radius: 0; height: 124px; }
-.events__img { display: block; width: 100%; height: 124px; object-fit: cover; }
 .event { position: relative; display: flex; flex-direction: column; background: #fff; }
 .event__tag { position: absolute; top: 0; right: 0; padding: 1px 4px; background: var(--color-accent); color: #fff; font-size: 7px; font-weight: 700; }
 .event__photo { height: 58px; background: linear-gradient(135deg, #d9d9d9, #f2f2f2); }

@@ -1,23 +1,18 @@
-<script setup>
+<script setup lang="ts">
+// Organizma: Ana banner'ın sağındaki kırmızı "GÜNÜN FIRSATI" kutusu. Oklarla ürünler arasında geçilir.
 import { ref } from 'vue'
-import DealCard from '@/components/molecules/DealCard.vue'
-import BaseIcon from '@/components/atoms/BaseIcon.vue'
+import DealCard from '~/components/molecules/DealCard.vue'
+import BaseIcon from '~/components/atoms/BaseIcon.vue'
+import type { Product } from '#types'
 
-// Organizma: Ana banner'ın sağındaki kırmızı "GÜNÜN FIRSATI" kutusu.
-// Oklarla ürünler arasında geçilir.
-const props = defineProps({
-  products: { type: Array, required: true },
-  background: { type: String, default: '' } // gerçek sitedeki yılbaşı arka plan görseli (varsa)
-})
-const bgOk = ref(!!props.background)
+const props = defineProps<{ products: Product[] }>()
 const i = ref(0)
-const go = (d) => { i.value = (i.value + d + props.products.length) % props.products.length }
+const go = (d: number) => { i.value = (i.value + d + props.products.length) % props.products.length }
 </script>
 
 <template>
-  <section class="dotd" :class="{ 'dotd--img': bgOk }" :style="bgOk ? { backgroundImage: `url(${background})` } : null">
-    <img v-if="background" :src="background" alt="" style="display:none" @error="bgOk = false" />
-    <h2 v-if="!bgOk" class="dotd__title"><span class="dotd__w1">GÜNÜN</span> <span class="dotd__w2">FIRSATI</span></h2>
+  <section class="dotd">
+    <h2 class="dotd__title"><span class="dotd__w1">GÜNÜN</span> <span class="dotd__w2">FIRSATI</span></h2>
     <div class="dotd__body">
       <button class="dotd__arrow dotd__arrow--l" aria-label="Önceki" @click="go(-1)"><BaseIcon name="chevron-left" :size="18" /></button>
       <!-- Tüm ürünler yan yana; oka basınca şerit kayar -->

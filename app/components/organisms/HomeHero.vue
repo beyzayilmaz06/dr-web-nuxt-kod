@@ -1,24 +1,19 @@
-<script setup>
-import { ref } from 'vue'
-import BannerSlider from '@/components/organisms/BannerSlider.vue'
-import DealOfTheDay from '@/components/organisms/DealOfTheDay.vue'
-// Organizma: Ana sayfanın en üst bölümü. Gerçek sitede ekran genişliğinde bir arka plan görseli
-// (yılbaşı hediye paketleri) üstünde: solda 744x290 slider, 20px boşluk, sağda 436x290 Günün Fırsatı.
-const props = defineProps({
-  slides: { type: Array, required: true },
-  deals: { type: Array, required: true },
-  background: { type: String, default: '' },     // tam genişlik arka plan görseli (yoksa düz)
-  dealBackground: { type: String, default: '' }  // Günün Fırsatı kutusunun arka plan görseli
-})
-const bgOk = ref(!!props.background)
+<script setup lang="ts">
+// Organizma: Ana sayfanın en üst bölümü. Gerçek sitede ekran genişliğinde bir arka plan üstünde:
+// solda 744x290 slider, 20px boşluk, sağda 436x290 Günün Fırsatı.
+// Telif kuralı gereği arka plan görseli yok; yumuşak renk geçişli zemin kullanılır.
+import BannerSlider from './BannerSlider.vue'
+import DealOfTheDay from './DealOfTheDay.vue'
+import type { Banner, Product } from '#types'
+
+defineProps<{ slides: Banner[]; deals: Product[] }>()
 </script>
 
 <template>
-  <section class="hero-bg" :style="bgOk ? { backgroundImage: `url(${background})` } : null">
-    <img v-if="background" :src="background" alt="" style="display:none" @error="bgOk = false" />
+  <section class="hero-bg">
     <div class="hero">
       <div class="hero__slider"><BannerSlider :slides="slides" :height="290" :interval="6000" fade :pause-on-hover="false" /></div>
-      <div class="hero__deal"><DealOfTheDay :products="deals" :background="dealBackground" /></div>
+      <div class="hero__deal"><DealOfTheDay :products="deals" /></div>
     </div>
   </section>
 </template>

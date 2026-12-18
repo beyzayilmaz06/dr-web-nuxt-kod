@@ -1,16 +1,14 @@
-<script setup>
-import { ref } from 'vue'
-import { smoothScrollBy } from '@/utils/smoothScroll'
-import BaseIcon from '@/components/atoms/BaseIcon.vue'
-
+<script setup lang="ts">
 // Organizma: "Keşfet" şeridi. Ölçü: başlık 20px/600, her kutu 171px genişlik,
-// 135x135 görsel (6px köşe), altında 14px kalın siyah yazı.
-defineProps({
-  title: { type: String, default: 'Keşfet' },
-  items: { type: Array, required: true } // [{ id, label, image, color }]
-})
-const track = ref(null)
-const scroll = (d) => smoothScrollBy(track.value, d * track.value.clientWidth)
+// 135x135 kutu (6px köşe), altında 14px kalın siyah yazı. Görseller yerine renkli kutu + yazı.
+import { ref } from 'vue'
+import { smoothScrollBy } from '~/utils/smoothScroll'
+import BaseIcon from '~/components/atoms/BaseIcon.vue'
+import type { DiscoverItem } from '#types'
+
+withDefaults(defineProps<{ title?: string; items: DiscoverItem[] }>(), { title: 'Keşfet' })
+const track = ref<HTMLElement | null>(null)
+const scroll = (d: number) => smoothScrollBy(track.value, d * (track.value?.clientWidth ?? 0))
 </script>
 
 <template>
@@ -19,7 +17,7 @@ const scroll = (d) => smoothScrollBy(track.value, d * track.value.clientWidth)
     <div class="discover__wrap">
       <button class="discover__arrow discover__arrow--l" aria-label="Geri" @click="scroll(-1)"><BaseIcon name="chevron-left" :size="18" /></button>
       <div ref="track" class="discover__track">
-        <RouterLink v-for="item in items" :key="item.id" :to="item.to || '/kategori/kampanyalar'" class="discover__item">
+        <RouterLink v-for="item in items" :key="item.id" :to="item.to || '/kampanyalar'" class="discover__item">
           <span class="discover__img" :style="{ background: item.color }">
             <img v-if="item.image" :src="item.image" :alt="item.label" />
             <span v-else class="discover__placeholder">{{ item.label }}</span>

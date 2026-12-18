@@ -1,23 +1,21 @@
-<script setup>
+<script setup lang="ts">
 // Organizma: "Evine Güç Katan Markalar" bölümü (Sizin İçin Seçtiklerimiz'den hemen sonra).
 // Ölçü (dr.com.tr): 1200x664, 16px köşe, 20px iç boşluk; iki eşit yarım (572px, arada 16px):
-// solda 572x624 kampanya alanı (arka plan görselinin parçası), sağda yuvarlak marka logoları
-// (125px beyaz daire, 3.6px beyaz kenar, içinde 118px logo, 131px yuva + 4px boşluk) ve altında 3 ürün kartı.
-// Logolar döngülü şerit: iki kenarda yarım kesik daireler görünür, oklarla 300 ms'de birer kayar.
+// solda kampanya alanı, sağda yuvarlak marka daireleri (125px) ve altında 3 ürün kartı.
+// Daireler döngülü şerit: oklarla 300 ms'de birer kayar. Logolar yerine marka adı yazılır (telif kuralı).
 import { ref, computed, nextTick } from 'vue'
-import ProductCarousel from '@/components/organisms/ProductCarousel.vue'
-import BaseIcon from '@/components/atoms/BaseIcon.vue'
+import ProductCarousel from './ProductCarousel.vue'
+import BaseIcon from '~/components/atoms/BaseIcon.vue'
+import type { HomeExtras, Product } from '#types'
+import { colorFor } from '~/utils/color'
 
-const props = defineProps({
-  data: { type: Object, required: true },     // home.json -> brands
-  products: { type: Array, required: true }
-})
-defineEmits(['add-to-cart'])
-const bgOk = ref(true)
-const brands = computed(() => props.data.items.map(([name, image, to]) => ({ name, image, to })))
+const props = withDefaults(defineProps<{ data: HomeExtras['brands']; products: Product[]; favoriteIds?: number[] }>(), { favoriteIds: () => [] })
+defineEmits<{ 'add-to-cart': [product: Product]; 'toggle-favorite': [product: Product]; 'quick-view': [product: Product] }>()
+
+const brands = computed(() => props.data.items.map(([name, , to]) => ({ name, to })))
 // Döngü: liste 3 kez yan yana; ortadaki kopyadan başlanır, kenara gelince fark edilmeden ortaya atlanır
-const STEP = 135   // 131px yuva + 4px boşluk
-const LEAD = 98    // ilk yuvanın soldan ne kadarı kesik (gerçek sitede 98px)
+const STEP = 135 // 131px yuva + 4px boşluk
+const LEAD = 98 // ilk yuvanın soldan ne kadarı kesik
 const loop = computed(() => [...brands.value, ...brands.value, ...brands.value])
 const pos = ref(props.data.items.length)
 const animate = ref(true)
@@ -25,7 +23,7 @@ const trackStyle = computed(() => ({
   transform: `translateX(${-(pos.value * STEP) - LEAD}px)`,
   transition: animate.value ? 'transform .3s ease' : 'none'
 }))
-const scroll = (d) => { animate.value = true; pos.value += d }
+const scroll = (d: number) => { animate.value = true; pos.value += d }
 const onEnd = async () => {
   const n = brands.value.length
   if (pos.value < n || pos.value >= 2 * n) {
@@ -38,11 +36,9 @@ const onEnd = async () => {
 </script>
 
 <template>
-  <section class="brands" :class="{ 'brands--fallback': !bgOk }" :style="bgOk ? { backgroundImage: `url(${data.background})` } : null">
-    <!-- arka plan görseli var mı? yoksa yedek görünüm -->
-    <img :src="data.background" alt="" style="display:none" @error="bgOk = false" />
+  <section class="brands brands--fallback">
     <RouterLink :to="data.to" class="brands__banner" :aria-label="data.title">
-      <span v-if="!bgOk" class="brands__title">{{ data.title }}</span>
+      <span class="brands__title">{{ data.title }}</span>
     </RouterLink>
     <div class="brands__content">
       <div class="brands__logos">
@@ -51,14 +47,14 @@ const onEnd = async () => {
           <div class="brands__track" :style="trackStyle" @transitionend.self="onEnd">
             <div v-for="(b, i) in loop" :key="i" class="brands__slot">
               <RouterLink :to="b.to" class="brands__logo" :title="b.name">
-                <img :src="b.image" :alt="b.name" />
+                <span class="brands__name" :style="{ color: colorFor(b.name) }">{{ b.name }}</span>
               </RouterLink>
             </div>
           </div>
         </div>
         <button class="brands__nav brands__nav--r" aria-label="Sonraki markalar" @click="scroll(1)"><BaseIcon name="chevron-right" :size="20" /></button>
       </div>
-      <ProductCarousel class="brands__products" :per-view="3" :products="products" @add-to-cart="$emit('add-to-cart', $event)" />
+      <ProductCarousel class="brands__products" :per-view="3" :products="products" :favorite-ids="favoriteIds" @add-to-cart="$emit('add-to-cart', $event)" @toggle-favorite="$emit('toggle-favorite', $event)" @quick-view="$emit('quick-view', $event)" />
     </div>
   </section>
 </template>
@@ -80,7 +76,7 @@ const onEnd = async () => {
   display: flex; align-items: center; justify-content: center; overflow: hidden;
   width: 125px; height: 125px; border: 3.6px solid #fff; border-radius: 50%; background: #fff;
 }
-.brands__logo img { width: 118px; height: 118px; object-fit: contain; }
+.brands__name { padding: 0 10px; font-size: 15px; font-weight: 800; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
 .brands__nav {
   position: absolute; top: 40px; z-index: 2; width: 44px; height: 44px; border: none; border-radius: 50%;
   background: #fff; color: #4a4a4a; display: flex; align-items: center; justify-content: center;

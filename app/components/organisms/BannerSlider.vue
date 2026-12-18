@@ -1,33 +1,37 @@
-<script setup>
+<script setup lang="ts">
+// Organizma: Ana banner slider. Birkaç saniyede bir kendiliğinden kayar, oklar ve noktalarla elle de geçilir.
+// Telif kuralı gereği gerçek banner görselleri yok: renkli zemin + başlık (+ varsa ürünün kendi görselimiz).
 import { ref, onMounted, onBeforeUnmount } from 'vue'
-import BaseIcon from '@/components/atoms/BaseIcon.vue'
-import BaseButton from '@/components/atoms/BaseButton.vue'
+import BaseIcon from '~/components/atoms/BaseIcon.vue'
+import type { RouteTarget } from '#types'
 
-// Organizma: Ana banner slider. Birkaç saniyede bir kendiliğinden kayar,
-// oklar ve alttaki noktalarla elle de geçilebilir.
-const props = defineProps({
-  slides: { type: Array, required: true },
-  // [{ id, title, subtitle, buttonText, image, color, to, productImage }]
-  interval: { type: Number, default: 5000 },
-  height: { type: Number, default: 291 }, // ana sayfada 291px, kategori sayfalarında 360px
-  fade: { type: Boolean, default: false },  // ana sayfadaki gibi kaymadan, yumuşakça belirerek geçiş (300ms)
-  pauseOnHover: { type: Boolean, default: true }
+export interface Slide {
+  id: number
+  title: string
+  subtitle?: string
+  color: string
+  to: RouteTarget
+  productImage?: string
+}
+
+const props = withDefaults(defineProps<{ slides: Slide[]; interval?: number; height?: number; fade?: boolean; pauseOnHover?: boolean }>(), {
+  interval: 5000, height: 291, fade: false, pauseOnHover: true
 })
 
 const current = ref(0)
-let timer = null
+let timer: ReturnType<typeof setInterval> | undefined
 
-const go = (i) => { current.value = (i + props.slides.length) % props.slides.length }
+const go = (i: number) => { current.value = (i + props.slides.length) % props.slides.length }
 const next = () => go(current.value + 1)
 const prev = () => go(current.value - 1)
-// Elle geçince sayaç baştan başlar
-const manual = (fn) => { fn(); if (!props.pauseOnHover) start() }
-
+const stop = () => clearInterval(timer)
 const start = () => { stop(); timer = setInterval(next, props.interval) }
-const stop = () => { if (timer) clearInterval(timer) }
+// Elle geçince sayaç baştan başlar
+const manual = (fn: () => void) => { fn(); if (!props.pauseOnHover) start() }
+const hideImg = (e: Event) => (e.target as HTMLElement).remove()
 
 onMounted(start)
-onBeforeUnmount(stop) // Sayfadan çıkınca zamanlayıcıyı durdur
+onBeforeUnmount(stop)
 </script>
 
 <template>
@@ -36,23 +40,17 @@ onBeforeUnmount(stop) // Sayfadan çıkınca zamanlayıcıyı durdur
       <RouterLink
         v-for="slide in slides"
         :key="slide.id"
-        :to="slide.to || '/kategori/kampanyalar'"
+        :to="slide.to || '/kampanyalar'"
         class="slider__slide"
         :class="{ 'is-active': fade && slides.indexOf(slide) === current }"
-        :style="{
-          backgroundColor: slide.color || 'var(--color-primary)',
-          backgroundImage: slide.image ? `url(${slide.image})` : 'none'
-        }"
+        :style="{ backgroundColor: slide.color || 'var(--color-primary)' }"
       >
-        <!-- Orijinal banner görseli varsa sadece o gösterilir (yazılar görselin içinde) -->
-        <img v-if="slide.banner" class="slider__banner" :src="slide.banner" :alt="slide.title" />
-        <div v-else class="slider__text">
+        <div class="slider__text">
           <h2>{{ slide.title }}</h2>
           <p v-if="slide.subtitle">{{ slide.subtitle }}</p>
-          <BaseButton v-if="slide.buttonText" variant="outline">{{ slide.buttonText }}</BaseButton>
+          <span class="slider__cta">Hemen İncele ›</span>
         </div>
-        <!-- Kampanyadaki bir ürünün görseli (orijinal banner yerine) -->
-        <img v-if="slide.productImage && !slide.banner" class="slider__product" :src="slide.productImage" alt="" loading="lazy" @error="$event.target.remove()" />
+        <img v-if="slide.productImage" class="slider__product" :src="slide.productImage" alt="" loading="lazy" @error="hideImg" />
       </RouterLink>
     </div>
 

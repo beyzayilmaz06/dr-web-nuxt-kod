@@ -1,20 +1,29 @@
-<script setup>
-// Organizma: 3 sütunlu kampanya görselleri (gerçek sitede 389x191, 2 sıra, 17px boşluk).
-defineProps({ items: { type: Array, required: true } }) // [[başlık, dosya, adres]]
+<script setup lang="ts">
+// Organizma: 3 sütunlu kampanya kutuları (gerçek sitede 389x191 görsel, 2 sıra, 17px boşluk).
+// Görseller yerine renkli zemin + başlık.
+import type { RouteTarget } from '#types'
+import { colorFor } from '~/utils/color'
+
+defineProps<{ items: [string, string, RouteTarget][] }>()
 </script>
 
 <template>
   <section class="tiles">
-    <RouterLink v-for="[label, file, to] in items" :key="file" :to="to" class="tile" :title="label">
-      <img :src="`/images/home/tiles/${file}`" :alt="label" loading="lazy" />
+    <RouterLink v-for="[label, , to] in items" :key="label" :to="to" class="tile" :style="{ '--c': colorFor(label) }">
+      <span class="tile__title">{{ label }}</span>
+      <span class="tile__cta">Keşfet ›</span>
     </RouterLink>
   </section>
 </template>
 
 <style scoped>
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 17px; margin: 0 0 20px; }
-.tile { display: block; aspect-ratio: 389 / 191; overflow: hidden; border-radius: 8px; background: #f3f6fa; }
-.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
-.tile:hover img { transform: scale(1.03); }
+.tile {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; aspect-ratio: 389 / 191; padding: 22px; overflow: hidden; border-radius: 8px;
+  background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 60%, #000)); color: #fff; transition: transform .3s;
+}
+.tile:hover { transform: translateY(-2px); }
+.tile__title { font-size: 22px; font-weight: 800; line-height: 1.2; }
+.tile__cta { font-size: 13px; font-weight: 600; opacity: .9; }
 @media (max-width: 768px) { .tiles { grid-template-columns: 1fr 1fr; gap: 10px; } }
 </style>
