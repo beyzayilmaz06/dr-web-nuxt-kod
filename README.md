@@ -1,185 +1,182 @@
-# D&R Ana Sayfa Klonu (Nuxt / Vue.js Ders Ödevi)
+# D&R Klonu: Nuxt e-ticaret ders projesi
 
-Bu proje, **dr.com.tr** sitesinin arayüzünü örnek alarak **Nuxt 4 (Vue 3)** ile hazırlanmış bir **ders ödevidir**.
-Ticari bir amacı yoktur ve internette yayınlanmayacaktır. Kod sıfırdan yazılmıştır. Gerçek siteden yalnızca
-ölçüler (yazı boyutu, renk, boşluk), kategori adları ve örnek ürün bilgileri alınmıştır.
+Bu proje, **dr.com.tr** sitesinin arayüzünü örnek alarak **Nuxt 4 (Vue 3) + TypeScript** ile hazırlanmış bir **ders ödevidir**.
+Ticari bir amacı yoktur ve internette yayınlanmaz; sadece bu bilgisayarda (`127.0.0.1`) çalışır. Kod sıfırdan yazılmıştır.
+Gerçek siteden yalnızca ölçüler (yazı boyutu, renk, boşluk), kategori adları ve örnek ürün bilgileri alınmıştır.
+**Gerçek ürün fotoğrafı, banner, logo veya ikon kullanılmaz**: kapaklar ve kutular CSS ile çizilen yer tutucudur.
 
-> Üyelik, giriş, sepet ve sipariş işlemleri **demodur**. Üyelik, sepet ve favoriler tarayıcının hafızasında
-> (localStorage) tutulur. Siparişler kendi sunucumuzun RAM'ine gider. Gerçek D&R sitesine hiçbir veri
-> gönderilmez, ödeme alınmaz.
-
-## Hocanın istekleri ve projedeki yerleri
-
-| İstek | Projede nerede? |
-|---|---|
-| **Backend (JavaScript)** | `server/` klasörü: Nuxt'ın Nitro sunucusu. API uçları `server/api/*.js`, iş mantığı `server/utils/shop.js` |
-| **Veriler yerel API'den, RAM'de** | `server/utils/db.js`: JSON dosyaları (`server/data/*.json`) sunucu açılırken bir kez belleğe yüklenir, API buradan cevap verir |
-| **Sunucuda firewall** | `server/middleware/01.firewall.js` + kurallar `server/utils/firewall.js` (ayrıntılar aşağıda) |
-| **SSR (sunucuda sayfa oluşturma)** | `nuxt.config.ts` > `ssr: true`. Sayfalar `useAsyncData` ile veriyi sunucuda çeker, tarayıcıya hazır HTML gelir |
-| **SSG / prerendering** | `npm run generate` sitenin tamamını statik HTML'e çevirir. `npm run build` sırasında bilgi sayfaları (`/sayfa/**`) önceden üretilir (`routeRules`) |
-| **Hybrid rendering** | `nuxt.config.ts` > `routeRules`: bilgi sayfaları prerender, sepet/favoriler/hesap sadece tarayıcıda (`ssr: false`), gerisi SSR |
-| **Atom / molekül / organizma yapısı** | `app/components/atoms`, `molecules`, `organisms`, `templates` |
-| **Composition API** | Bütün bileşenler ve sayfalar `<script setup>`. Store'lar da Composition API (setup store) yazımıyla |
-| **Routing** | Dosya tabanlı: `app/pages/` klasöründeki her dosya bir adres (aşağıda tablo) |
-| **Code splitting** | Nuxt her sayfayı ayrı bir JavaScript parçası yapar; sayfa sadece açılınca yüklenir |
-| **Data fetching** | Sayfalar veriyi store'lar üzerinden çeker: `app/stores/catalog.js` ve `site.js` → `$fetch('/api/...')` |
-| **Pinia state management** | `app/stores/`: `site`, `catalog`, `cart`, `favorites`, `user`, `counter` |
-| **Store'lar birbirini import eder** | `cart.js` → `user.js` (sipariş üyenin geçmişine eklenir), `favorites.js` → `cart.js` (favoriden sepete) |
-| **Counter store** | `app/stores/counter.js`: Pinia'nın klasik örneği. Layout her sayfa değişiminde artırır, Hesabım sayfası gösterir |
-| **Bileşenler veriyi props ile alır, emit ile bildirir** | Bileşenler store'a ya da API'ye dokunmaz. Veriyi sayfa/layout store'dan alır, props ile verir. Örnek: `ProductCard` → `add-to-cart` olayı → sayfa → `cart` store |
-| **Unit test** | `tests/` klasörü (Vitest): atomlar, moleküller, store'lar, firewall ve API mantığı (31 test). `npm test` |
-
-## Gereksinimler
-
-- **Node.js 20 veya üstü** (https://nodejs.org adresinden LTS sürümü)
-- **İnternet bağlantısı:** Ürün görselleri gerçek sitenin görsel sunucusundan yüklenir. İnternet yoksa
-  kitaplar yerine çizilmiş kapaklar görünür, site yine çalışır.
+> Ödeme, kargo ve sipariş işlemleri **demodur**. Kart bilgisi saklanmaz, para çekilmez.
 
 ## Kurulum ve çalıştırma
 
-Proje klasöründe bir terminal açıp şunları yazın:
+Gereken: Node.js 20 veya üzeri.
 
 ```bash
-npm install      # paketleri indirir (node_modules klasörü oluşur)
-npm run dev      # geliştirme sunucusu: http://127.0.0.1:3000
+npm install
+npm run dev
 ```
 
-| Komut | Ne yapar? |
-|---|---|
-| `npm run dev` | Geliştirme modu (SSR açık, kod değişince sayfa kendini yeniler) → http://127.0.0.1:3000 |
-| `npm run build` | Yayına hazır sunucuyu `.output/` klasörüne derler (bilgi sayfaları bu sırada prerender edilir) |
-| `npm start` | Derlenmiş sunucuyu başlatır (SSR + API + firewall) → http://127.0.0.1:3000 |
-| `npm run generate` | **SSG:** Bütün sayfaları statik HTML olarak `.output/public/` klasörüne üretir (~2000 sayfa) |
-| `npm run preview` | Derlenmiş hali önizler |
-| `npm test` | Unit testleri çalıştırır |
+`npm run dev` iki sunucuyu birlikte açar:
 
-> Not: Klasör adındaki "&" işareti Windows'ta npm kısayollarını bozduğu için `package.json` içindeki
-> komutlar doğrudan `node node_modules/...` şeklinde yazılmıştır.
-
-## Mimari
-
-### Veri akışı (tek yön)
-
-```
-server/data/*.json  ──(açılışta RAM'e)──>  server/utils/db.js
-        │
-server/utils/shop.js (iş mantığı: liste, arama, vitrin, ürün detayı)
-        │
-server/api/*.js  (GET /api/home, /api/listing, /api/products/:id ...)   ← firewall her isteği önce kontrol eder
-        │  $fetch
-app/stores/*.js  (Pinia: veri burada tutulur ve önbelleğe alınır)
-        │
-app/pages/*.vue, app/layouts/default.vue  (veriyi store'dan alır)
-        │  props ↓              ↑ emit (olaylar)
-app/components/  organisms → molecules → atoms
-```
-
-### Atomik tasarım
-
-| Katman | Klasör | Örnekler |
+| Sunucu | Adres | Klasör |
 |---|---|---|
-| **Atom** | `app/components/atoms` | BaseButton, BaseIcon, BaseLogo, BasePrice, BaseInput, BaseCheckbox, ProductImage |
-| **Molekül** | `app/components/molecules` | SearchBar, ProductCard, HeaderAction, NavItem, Breadcrumb, FilterGroup |
-| **Organizma** | `app/components/organisms` | AppHeader, CategoryMenu, BannerSlider, ProductCarousel, BestSellerShelf, CategoryLanding, AppFooter |
-| **Şablon** | `app/components/templates` | HomeTemplate |
-| **Sayfa** | `app/pages` | index, kategori, urun, sepetim, login... |
+| Nuxt (arayüz, SSR) | http://127.0.0.1:3000 | `app/` |
+| Express API (veri) | http://127.0.0.1:3001/api | `server-api/` |
 
-### API uçları (`server/api`)
+Diğer komutlar:
 
-| Uç | Açıklama |
+| Komut | Ne yapar |
 |---|---|
-| `GET /api/site` | Header linkleri, kategori menüsü, footer |
-| `GET /api/home` | Ana sayfanın bütün bölümleri |
-| `GET /api/listing?category=&sub=` | Kategori / alt kategori sayfası (ürünler sunucuda seçilir) |
-| `GET /api/listing?q=&kat=` | Arama sonuçları |
-| `GET /api/products/:id` | Ürün detayı + benzer ürünler |
-| `GET /api/products?discounted=1&limit=20` | İndirimli ürünler (sepetteki Süper Fırsatlar) |
-| `GET /api/search/suggest?q=` | Arama kutusu önerileri |
-| `GET /api/pages/:slug` | Bilgi sayfaları (yazarlar, mağazalar, sözleşmeler...) |
-| `POST /api/orders` | Demo sipariş (fiyat sunucuda hesaplanır, sipariş RAM'de tutulur) |
-| `GET /api/health` | Sunucu durumu (RAM'deki ürün sayısı, çalışma süresi) |
+| `npm run build` | Üretim derlemesi (Express API'yi kendisi açar, SSG sayfaları üretir) |
+| `npm start` | Derlenmiş siteyi ve API'yi birlikte çalıştırır |
+| `npm run generate` | Statik çıktı (`.output/public`): SSG sayfaları + CSR sayfalar için `200.html` |
+| `npm test` | Vitest birim testleri (36 test) |
+| `npm run typecheck` | TypeScript kontrolü (Nuxt + Express + betikler) |
+| `npm run seed:firebase` | Firebase'e test kullanıcısı, adres, sipariş ve yorum yükler |
 
-### Firewall (`server/middleware/01.firewall.js`)
+### Firebase (isteğe bağlı) ve demo modu
 
-Her istek sayfaya veya API'ye ulaşmadan önce bu kurallardan geçer:
+`.env` dosyasında Firebase ayarı **yoksa** site **demo modunda** çalışır: üyelik, sepet, favoriler, adresler ve
+siparişler tarayıcının localStorage'ında tutulur. Hazır test hesabı: **demo@ornek.com / Demo1234** (örnek siparişi vardır).
 
-1. **Sadece bu bilgisayar:** Sunucu yalnızca `127.0.0.1` adresinde dinler, ayrıca IP izin listesi var.
-   Başka bir IP gelirse cevap `403` olur.
-2. **İzinli metotlar:** GET, HEAD, POST. DELETE ve PUT gibi metotlara `405` döner.
-3. **Şüpheli adres engeli:** `../` ile klasör dışına çıkma, `.env` gibi gizli dosyalar, `wp-admin`,
-   adreste `<script>` ve SQL injection denemeleri `400` ile engellenir.
-4. **İstek sınırı (rate limit):** Bir IP 1 dakikada en fazla 300 API isteği atabilir, fazlasına `429` döner.
-5. **Gövde sınırı:** POST gövdesi en fazla 20 KB olabilir (`413`).
-6. **Güvenlik başlıkları:** `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`.
+Firebase ile çalıştırmak için:
 
-Engellenen istekler terminale `[firewall] ENGELLENDİ ...` diye yazılır. Denemek için (sunucu açıkken):
-
-```bash
-curl -i http://127.0.0.1:3000/.env            # 400 Şüpheli istek
-curl -i -X DELETE http://127.0.0.1:3000/api/site   # 405
-```
+1. https://console.firebase.google.com adresinde proje açın, bir **Web uygulaması** ekleyin.
+2. **Authentication > Sign-in method > Email/Password**'ü açın.
+3. **Firestore Database** oluşturun, **Rules** sekmesine `firestore.rules` dosyasının içeriğini yapıştırıp yayınlayın
+   (ya da Firebase CLI ile `firebase deploy --only firestore:rules`).
+4. `.env.example` dosyasını `.env` adıyla kopyalayın, `NUXT_PUBLIC_FIREBASE_*` değerlerini Firebase konsolundaki
+   web uygulaması ayarlarından doldurun. **`.env` git'e gönderilmez.**
+5. `npm run seed:firebase` ile test kullanıcısını (`SEED_USER_EMAIL` / `SEED_USER_PASSWORD`) ve örnek siparişi yükleyin.
 
 ## Klasör yapısı
 
 ```
-D&R WEB/
-├── nuxt.config.ts          # SSR, prerender, routeRules, Pinia modülü
-├── package.json
-├── start.mjs               # npm start: sunucuyu sadece 127.0.0.1'de başlatır
-├── vitest.config.js        # test ayarları
-├── public/images/          # logo, banner, footer görselleri
-├── shared/shipping.js      # kargo kuralı (sunucu ve tarayıcı ortak kullanır)
-├── server/                 # BACKEND (Nitro)
-│   ├── data/               # JSON veriler (katalog, kategoriler, sayfalar...)
-│   ├── utils/db.js         # verileri RAM'e yükler
-│   ├── utils/shop.js       # iş mantığı
-│   ├── utils/links.js      # header/footer link adreslerini çözer
-│   ├── utils/firewall.js   # firewall kuralları
-│   ├── middleware/01.firewall.js
-│   └── api/                # API uçları
-├── app/                    # FRONTEND
-│   ├── app.vue             # kök: NuxtLayout + NuxtPage
-│   ├── layouts/default.vue # header, menü, footer (ortak kabuk)
-│   ├── pages/              # dosya tabanlı routing
-│   ├── components/         # atoms, molecules, organisms, templates
-│   ├── stores/             # Pinia store'ları
-│   ├── plugins/            # image-fallback.client.js (SSR'da yüklenemeyen görseller için)
-│   ├── utils/format.js     # fiyat biçimi
-│   ├── router.options.js   # kaydırma davranışı
-│   └── assets/styles/      # renkler, genel CSS
-└── tests/                  # unit testler
+app/                      Nuxt uygulaması (srcDir)
+  app.vue                 kök: site verisi, sayaç, genel pencereler
+  error.vue               404 ve genel hata sayfası
+  layouts/                default, auth, checkout (adım göstergesi), account (yan menü)
+  pages/                  dosya tabanlı rotalar (aşağıdaki tablo)
+  components/
+    atoms/        (17)    BaseButton, BaseInput, BaseIcon, BaseRating, ProductImage ...
+    molecules/    (20)    ProductCard, SearchBar, CartItem, FormField, Pagination, ModalShell ...
+    organisms/    (37)    AppHeader, FilterSidebar, ProductGrid, CheckoutSummary, LoginModal ...
+    templates/    (2)     HomeTemplate, ListingTemplate
+  composables/    (10)    useApi, useProducts, useFormValidation, useAuth, useCart, useToast, useSeo ...
+  stores/         (8)     auth, cart, favorites, catalog, ui, account, site, counter (Pinia setup store)
+  middleware/     (3)     auth, guest, cart-not-empty
+  plugins/                firebase.client.ts, stores.client.ts
+  services/               backend.ts (arayüz), firebaseBackend.ts, localBackend.ts (demo modu)
+  utils/                  format, color, errors, orders, smoothScroll
+server-api/               AYRI Express API (TypeScript, port 3001)
+  data/*.json             katalog (746 ürün), kategoriler, markalar, kampanyalar, yorumlar, sayfalar ...
+  src/app.ts              Express uygulaması (CORS, firewall, hata yakalayıcı)
+  src/routes/             site, catalog, brands, orders
+  src/services/           iş mantığı (filtre, sıralama, sayfalama, arama, sipariş tutarı)
+  src/middleware/         firewall.ts, errors.ts
+server/middleware/        Nuxt sunucusunun firewall'u (Express ile aynı kurallar)
+shared/shipping.ts        kargo kuralı: tarayıcı ve API aynı kodu kullanır
+types/                    ortak TypeScript tipleri (Nuxt ve Express birlikte kullanır)
+tests/                    Vitest testleri
+scripts/                  with-api.mjs (build sırasında API'yi açar), seed-firebase.ts
+firestore.rules           Firestore güvenlik kuralları
 ```
 
-## Sayfalar (dosya tabanlı routing)
+**Bağımlılık yönü** sadece yukarı doğrudur: atom hiçbir bileşeni, molekül sadece atomları (ve küçük bir molekülü),
+organizma atom/molekülleri, template organizmaları kullanır. Ürün listesi bileşenleri store'a dokunmaz:
+veriyi **props** ile alır, kullanıcı işlemlerini **emit** ile sayfaya gönderir; sayfa store'u çağırır.
 
-| Dosya | Adres | Oluşturma şekli |
+## Render stratejisi
+
+| Mod | Rotalar | Neden |
 |---|---|---|
-| `pages/index.vue` | `/` | SSR |
-| `pages/kategori/[category]/[[sub]].vue` | `/kategori/kitap`, `/kategori/kitap/roman` | SSR |
-| `pages/arama.vue` | `/arama?q=...` | SSR |
-| `pages/urun/[id].vue` | `/urun/20001` | SSR |
-| `pages/sayfa/[slug].vue` | `/sayfa/yazarlar` ... | Prerender (SSG) |
-| `pages/sepetim.vue` | `/sepetim` | Sadece tarayıcıda |
-| `pages/favori-listem.vue` | `/favori-listem` | Sadece tarayıcıda |
-| `pages/login.vue`, `uyeol.vue` | `/login`, `/uyeol` | SSR |
-| `pages/hesabim.vue` | `/hesabim` | Sadece tarayıcıda |
-| `pages/[...slug].vue` | bilinmeyen adresler | Ana sayfaya yönlendirir |
+| **SSR** | `/`, `/kategori/**`, `/urun/**`, `/arama`, `/marka/**`, `/markalar`, `/kampanyalar`, `/kampanya/**` | Herkese açık, arama motorunda görünmesi gereken ve fiyat/stok gibi sık değişen içerik. HTML sunucuda veriyle birlikte üretilir, ilk açılış hızlıdır. |
+| **SSG (prerender)** | `/sayfa/**` (34 bilgi sayfası: hakkımızda, iletişim, gizlilik, iade, kullanım koşulları ...), `/yardim` | İçerik nadiren değişir; build sırasında bir kez HTML'e çevrilir, her istekte yeniden üretilmez. |
+| **CSR** | `/sepetim`, `/odeme`, `/siparis-onay/**`, `/hesabim/**`, `/login`, `/uyeol`, `/sifremi-unuttum` | Kişiye özel ve giriş gerektiren sayfalar. Veri tarayıcıda (Firebase / localStorage); sunucuda üretmenin faydası yok, SEO gerekmez. |
 
-## Çalışan özellikler
+Ayarlar `nuxt.config.ts > routeRules` içinde. SSR sayfalarda kullanıcıya özel bilgi (sepet sayısı, isim)
+**hydration bittikten sonra** yüklenir (`plugins/stores.client.ts`), bu yüzden hydration uyuşmazlığı olmaz.
 
-- **Ana sayfa:** Kendiliğinden kayan banner ve ürün şeritleri, Günün Fırsatı, Keşfet, markalar, sekmeli
-  Vitrin Ürünleri, 3 boyutlu "Haftanın En Çok Satan Kitapları" rafı, etkinlikler.
-- **Header:** Kayan duyuru şeritleri, aşağı kaydırınca yapışan üst kısım, açılır mega menü.
-- **Arama:** Yazarken sunucudan öneriler gelir (klavyeyle seçilebilir), arama sonuç sayfası.
-- **Kategori sayfaları:** 200'den fazla kategori ve alt kategori, filtreler, sıralama, daha fazla göster.
-- **Ürün sayfası:** Görsel, fiyat, sepete ekleme, favori, bilgi sekmeleri, benzer ürünler.
-- **Sepet:** Süper Fırsatlar şeridi, seçim kutuları, adet, kademeli kargo çubuğu, indirim dökümü,
-  sipariş sunucuya gönderilir.
-- **Favoriler, üyelik (yerel), Hesabım (siparişler, gezilen sayfa sayısı).**
+## Sayfalar
 
-## Teslim etmeden önce
+| Adres | Dosya | Açıklama |
+|---|---|---|
+| `/` | `pages/index.vue` | Ana sayfa (slider, günün fırsatı, raflar, markalar, etkinlikler) |
+| `/kategori/:category/:sub?` | `pages/kategori/[category]/[[sub]].vue` | Kategori vitrini veya filtre/sıralama/sayfalamalı liste |
+| `/arama?q=` | `pages/arama.vue` | Arama sonuçları (filtreli) |
+| `/urun/:id` | `pages/urun/[id].vue` | Ürün detayı: galeri, varyant, adet, yorumlar, benzer ürünler |
+| `/markalar`, `/marka/:slug` | `pages/markalar.vue`, `pages/marka/[slug].vue` | Marka listesi ve marka sayfası |
+| `/kampanyalar`, `/kampanya/:slug` | `pages/kampanyalar.vue`, `pages/kampanya/[slug].vue` | Kampanyalar |
+| `/sepetim` | `pages/sepetim.vue` | Sepet (seçim, adet, kargo bedava çubuğu) |
+| `/odeme` | `pages/odeme.vue` | Ödeme: Adres → Kargo → Ödeme (doğrulamalı kart formu) |
+| `/siparis-onay/:id` | `pages/siparis-onay/[id].vue` | Sipariş onayı |
+| `/login`, `/uyeol`, `/sifremi-unuttum` | `pages/login.vue` ... | Giriş, kayıt, şifre sıfırlama |
+| `/hesabim` (iç içe) | `pages/hesabim.vue` + `pages/hesabim/*` | Kullanıcı bilgileri, siparişlerim (liste + detay), adreslerim, favorilerim, yorumlarım |
+| `/sayfa/:slug` | `pages/sayfa/[slug].vue` | Hakkımızda, İletişim (form), Gizlilik, İade ve Değişim, Kullanım Koşulları, Markalar/Yazarlar A-Z, Mağazalar ... |
+| `/yardim` | `pages/yardim.vue` | Sık sorulan sorular (arama + akordeon) |
+| diğer her adres | `pages/[...slug].vue` + `error.vue` | 404 sayfası (gerçek 404 durum kodu) |
 
-- **`node_modules`, `.nuxt` ve `.output` klasörlerini silin.** Bunlar büyüktür ve `npm install` /
-  `npm run build` ile yeniden oluşur.
-- `_eski-vite/` klasörü projenin Nuxt'tan önceki (Vite) hâlidir, teslimde gerekmez.
-- Klasörü zip'leyip teslim edebilirsiniz. Açan kişinin `npm install` ve `npm run dev` yazması yeterlidir.
+Ek arayüz parçaları: mini sepet çekmecesi, mobil menü, mobil filtre paneli, adres ekle/düzenle penceresi,
+giriş penceresi, hızlı bakış penceresi, bildirim (toast). Pencereler `organisms/GlobalOverlays.vue` içinde, `ui` store ile açılır.
+
+## Express API
+
+Cevap biçimi her uçta aynı: başarılıysa `{ data, meta? }`, hata olursa `{ error: { status, code, message } }`
+(`BAD_REQUEST` 400, `FORBIDDEN` 403, `NOT_FOUND` 404, `METHOD_NOT_ALLOWED` 405, `PAYLOAD_TOO_LARGE` 413,
+`TOO_MANY_REQUESTS` 429, `INTERNAL` 500). Veriler `server-api/data/*.json` dosyalarından açılışta RAM'e yüklenir
+(json-server kullanılmaz). Tipler `types/` klasöründen gelir, Nuxt da aynı tipleri kullanır.
+
+| Uç | Açıklama |
+|---|---|
+| `GET /api/health` | sağlık kontrolü |
+| `GET /api/site`, `/home`, `/banners` | ortak site verisi, ana sayfa, slider |
+| `GET /api/categories`, `/categories/:slug`, `/listing` | kategoriler, kategori sayfası bilgisi |
+| `GET /api/products` | **filtre** (kategori, yayınevi, yazar, fiyat aralığı, puan ...), **sıralama** (`sort`), **sayfalama** (`page`, `limit`) |
+| `GET /api/products/:id`, `/:id/similar`, `/:id/reviews` | ürün detayı, benzerler, yorumlar |
+| `GET /api/search`, `/search/suggest` | arama (**filtre + sıralama + sayfalama**), öneriler |
+| `GET /api/brands`, `/brands/:slug`, `/brands/:slug/products` | markalar |
+| `GET /api/campaigns`, `/campaigns/:slug`, `/campaigns/:slug/products` | kampanyalar |
+| `GET /api/pages/:slug`, `/faq`, `/shipping-options` | bilgi sayfaları, SSS, kargo seçenekleri |
+| `POST /api/orders/quote` | sipariş tutarını sunucudaki fiyatlarla hesaplar |
+
+**CORS** sadece `http://127.0.0.1:3000` ve `http://localhost:3000` adreslerine izin verir (`CORS_ORIGINS` ile değişir).
+**Firewall** (`server-api/src/middleware/firewall.ts`): IP izin listesi (sadece bu bilgisayar), izinli metotlar
+(GET/HEAD/POST/OPTIONS), şüpheli adres engeli (`../`, `.env`, `<script>` ...), 20 KB gövde sınırı,
+dakikada istek sınırı (rate limit) ve güvenlik başlıkları. Nuxt sunucusu da aynı kuralları kullanır (`server/middleware/firewall.ts`).
+
+## Firestore
+
+| Koleksiyon | İçerik | Kural |
+|---|---|---|
+| `users/{uid}` | profil | sadece sahibi |
+| `carts/{uid}` | sepet | sadece sahibi |
+| `favorites/{uid}` | favoriler | sadece sahibi |
+| `addresses` | adresler (`uid` alanı) | sadece sahibi; sahiplik değiştirilemez |
+| `orders` | siparişler (`uid` alanı) | sahibi oluşturur/okur; değiştirilemez, silinemez |
+| `reviews` | ürün yorumları | herkes okur; sahibi yazar/siler; puan 1-5 |
+
+## Formlar ve doğrulama
+
+`composables/useFormValidation.ts` ile: **giriş**, **kayıt** (şifre kuralları, sözleşme onayı), **adres**,
+**ödeme** (kart numarası Luhn kontrolü, son kullanma tarihi, CVC), ayrıca profil, yorum, iletişim ve şifre sıfırlama.
+Hata mesajları alanın altında, `aria-invalid` ile gösterilir.
+
+## Duyarlı tasarım ve erişilebilirlik
+
+Ana kırılımlar: **1024px** (tablet: filtre paneli çekmeceye geçer, iki sütunlu sayfalar tek sütuna iner),
+**768px** (kategori menüsü mobil çekmeceye geçer), **600px** (telefon: tek sütun formlar).
+Klavye ile "İçeriğe geç" bağlantısı, odak çerçevesi, Esc ile kapanan pencereler, klavyeyle seçilebilen yıldız puanı,
+`aria-label`'lı ikon butonları, `prefers-reduced-motion` desteği.
+
+## Testler
+
+`npm test`: firewall kuralları, Express uç noktaları (supertest), form doğrulama (Luhn, tarih), kargo kuralı,
+atom/molekül bileşenleri, Pinia store'ları ve filtre ↔ adres dönüşümü.
+
+## Bilinen eksikler
+
+- Ödeme gerçek değildir; banka/3D Secure entegrasyonu yoktur.
+- Görseller yer tutucudur (telif nedeniyle gerçek fotoğraf yok).
+- Sipariş durumunu değiştiren bir yönetici paneli yoktur (yeni siparişler "Hazırlanıyor" kalır).
+- `npm run generate` SSR sayfalarını statik üretmez; tam site için `npm run build` + `npm start` kullanılır.
+- i18n ve karanlık tema yapılmadı; Lighthouse ölçümü raporda ayrıca verilecek.
