@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 // Organizma: Gerçek sitede her sayfada görünen yüzen öğeler:
 // 1) Altta çerez izni çubuğu (Kabul Et / Ayarlar) - seçim localStorage'da saklanır, bir kez sorulur.
 // 2) Solda "Troy ile 200 TL İndirim" etiketi (× ile kapanır, kapanınca bu oturumda gizli kalır).
@@ -9,10 +9,10 @@ import { ref, onMounted } from 'vue'
 // bileşen tarayıcıda açıldıktan sonra (onMounted) okunur; o zamana kadar bu öğeler gösterilmez.
 const KEY = 'dr-cookie-consent'
 const mounted = ref(false)
-const consent = ref(null)
+const consent = ref<string | null>(null)
 const showSettings = ref(false)
 const analytics = ref(false)
-const save = (value) => { localStorage.setItem(KEY, value); consent.value = value; showSettings.value = false }
+const save = (value: string) => { localStorage.setItem(KEY, value); consent.value = value; showSettings.value = false }
 const acceptAll = () => save('all')
 const saveSettings = () => save(analytics.value ? 'all' : 'necessary')
 
@@ -23,6 +23,8 @@ onMounted(() => {
   troyOpen.value = sessionStorage.getItem('dr-troy') !== 'closed'
   mounted.value = true
 })
+// Temsili QR deseni (telif kuralı gereği gerçek QR görseli yok)
+const qr = Array.from({ length: 121 }, (_, i) => ((i * 7 + (i % 11) * 3) % 5 < 2))
 const closeTroy = () => { troyOpen.value = false; sessionStorage.setItem('dr-troy', 'closed') }
 </script>
 
@@ -45,7 +47,7 @@ const closeTroy = () => { troyOpen.value = false; sessionStorage.setItem('dr-tro
       <span>İndir,Keşfet</span>
     </button>
     <div v-if="qrOpen" class="app-drawer__panel" role="dialog" aria-label="Mobil uygulama QR kodu">
-      <img :src="'/images/app/qr-drawer.webp'" alt="Mobil uygulama QR kodu" />
+      <span class="app-drawer__qr" role="img" aria-label="Temsili QR kod"><i v-for="(on, i) in qr" :key="i" :class="{ on }" /></span>
       <button class="app-drawer__close" aria-label="Kapat" @click="qrOpen = false">×</button>
       <RouterLink to="/sayfa/mobil-uygulama" class="app-drawer__more" @click="qrOpen = false">Uygulama hakkında</RouterLink>
     </div>
@@ -80,6 +82,8 @@ const closeTroy = () => { troyOpen.value = false; sessionStorage.setItem('dr-tro
 }
 .troy__link { max-width: 90px; line-height: 16px; }
 .troy__close { width: 20px; height: 20px; padding: 0; border: none; border-radius: 50%; background: rgba(255,255,255,.25); color: #fff; font-size: 14px; line-height: 20px; cursor: pointer; }
+.app-drawer__qr { display: grid; grid-template-columns: repeat(11, 1fr); gap: 1px; width: 140px; height: 140px; padding: 8px; background: #fff; }
+.app-drawer__qr i.on { background: #0b1f3a; }
 .app-drawer { position: fixed; right: 0; bottom: 130px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; }
 .app-drawer__tab {
   display: flex; align-items: center; gap: 8px; height: 52px; padding: 12px 15px;
