@@ -22,6 +22,8 @@ export interface ProductPage {
 }
 
 export const useCatalogStore = defineStore('catalog', () => {
+  // API yardımcısı store oluşurken bir kez alınır: "await"ten sonra çağrılan useApi() Nuxt bağlamını kaybedebilir
+  const api = useApi()
   const home = ref<HomeData | null>(null)
   const listingMeta = ref<Record<string, ListingResponse>>({})
   const productPages = ref<Record<string, ProductPage>>({})
@@ -37,7 +39,7 @@ export const useCatalogStore = defineStore('catalog', () => {
   const deals = ref<Product[]>([])
 
   async function fetchHome (): Promise<HomeData> {
-    if (!home.value) home.value = (await useApi().get<HomeData>('/home')).data
+    if (!home.value) home.value = (await api.get<HomeData>('/home')).data
     return home.value
   }
 
@@ -45,7 +47,7 @@ export const useCatalogStore = defineStore('catalog', () => {
     const key = `${params.category}/${params.sub ?? ''}`
     const cached = listingMeta.value[key]
     if (cached) return cached
-    const { data } = await useApi().get<ListingResponse>('/listing', params)
+    const { data } = await api.get<ListingResponse>('/listing', params)
     listingMeta.value[key] = data
     return data
   }
@@ -55,7 +57,7 @@ export const useCatalogStore = defineStore('catalog', () => {
     const key = path + JSON.stringify(query)
     const cached = productPages.value[key]
     if (cached) return cached
-    const res = await useApi().get<Product[], PageMeta & { facets: ListingFacets }>(path, { ...query })
+    const res = await api.get<Product[], PageMeta & { facets: ListingFacets }>(path, { ...query })
     const page: ProductPage = {
       items: res.data,
       meta: res.meta ?? { page: 1, limit: res.data.length, total: res.data.length, totalPages: 1, facets: emptyFacets() },
@@ -68,7 +70,7 @@ export const useCatalogStore = defineStore('catalog', () => {
   async function fetchProduct (id: number): Promise<ProductDetail> {
     const cached = products.value[id]
     if (cached) return cached
-    const { data } = await useApi().get<ProductDetail>(`/products/${id}`)
+    const { data } = await api.get<ProductDetail>(`/products/${id}`)
     products.value[id] = data
     return data
   }
@@ -76,7 +78,7 @@ export const useCatalogStore = defineStore('catalog', () => {
   async function fetchSimilar (id: number): Promise<Product[]> {
     const cached = similar.value[id]
     if (cached) return cached
-    const { data } = await useApi().get<Product[]>(`/products/${id}/similar`)
+    const { data } = await api.get<Product[]>(`/products/${id}/similar`)
     similar.value[id] = data
     return data
   }
@@ -84,27 +86,27 @@ export const useCatalogStore = defineStore('catalog', () => {
   async function fetchReviews (id: number): Promise<{ items: Review[]; summary: ReviewSummary }> {
     const cached = reviews.value[id]
     if (cached) return cached
-    const res = await useApi().get<Review[], ReviewSummary>(`/products/${id}/reviews`)
+    const res = await api.get<Review[], ReviewSummary>(`/products/${id}/reviews`)
     const result = { items: res.data, summary: res.meta ?? { average: 0, count: 0, distribution: [0, 0, 0, 0, 0] } }
     reviews.value[id] = result
     return result
   }
 
   async function fetchBrands (): Promise<Brand[]> {
-    if (!brands.value.length) brands.value = (await useApi().get<Brand[]>('/brands')).data
+    if (!brands.value.length) brands.value = (await api.get<Brand[]>('/brands')).data
     return brands.value
   }
 
   async function fetchBrand (slug: string): Promise<Brand> {
     const cached = brandBySlug.value[slug]
     if (cached) return cached
-    const { data } = await useApi().get<Brand>(`/brands/${slug}`)
+    const { data } = await api.get<Brand>(`/brands/${slug}`)
     brandBySlug.value[slug] = data
     return data
   }
 
   async function fetchCampaigns (): Promise<Campaign[]> {
-    if (!campaigns.value.length) campaigns.value = (await useApi().get<Campaign[]>('/campaigns')).data
+    if (!campaigns.value.length) campaigns.value = (await api.get<Campaign[]>('/campaigns')).data
     return campaigns.value
   }
 
@@ -112,24 +114,24 @@ export const useCatalogStore = defineStore('catalog', () => {
     const list = await fetchCampaigns()
     const found = list.find((c) => c.slug === slug)
     if (found) return found
-    return (await useApi().get<Campaign>(`/campaigns/${slug}`)).data
+    return (await api.get<Campaign>(`/campaigns/${slug}`)).data
   }
 
   async function fetchInfoPage (slug: string): Promise<InfoPage> {
     const cached = infoPages.value[slug]
     if (cached) return cached
-    const { data } = await useApi().get<InfoPage>(`/pages/${slug}`)
+    const { data } = await api.get<InfoPage>(`/pages/${slug}`)
     infoPages.value[slug] = data
     return data
   }
 
   async function fetchFaq (): Promise<FaqGroup[]> {
-    if (!faq.value.length) faq.value = (await useApi().get<FaqGroup[]>('/faq')).data
+    if (!faq.value.length) faq.value = (await api.get<FaqGroup[]>('/faq')).data
     return faq.value
   }
 
   async function fetchShippingOptions (): Promise<ShippingOption[]> {
-    if (!shippingOptions.value.length) shippingOptions.value = (await useApi().get<ShippingOption[]>('/shipping-options')).data
+    if (!shippingOptions.value.length) shippingOptions.value = (await api.get<ShippingOption[]>('/shipping-options')).data
     return shippingOptions.value
   }
 

@@ -14,6 +14,8 @@ const GUEST_KEY = 'dr-cart'
 export const MAX_QTY = 10
 
 export const useCartStore = defineStore('cart', () => {
+  // API yardımcısı store oluşurken bir kez alınır: "await"ten sonra çağrılan useApi() Nuxt bağlamını kaybedebilir
+  const api = useApi()
   const auth = useAuthStore()
   const ui = useUiStore()
 
@@ -99,7 +101,7 @@ export const useCartStore = defineStore('cart', () => {
   /** Seçili ürünlerin tutarını SUNUCUDA hesaplat (Express POST /api/orders/quote) */
   async function quote (shippingId: 'standard' | 'express' | 'store'): Promise<OrderQuote> {
     const body = { items: selectedItems.value.map((i) => ({ productId: i.product.id, qty: i.qty, variant: i.variant })), shipping: shippingId }
-    return (await useApi().post<OrderQuote>('/orders/quote', body)).data
+    return (await api.post<OrderQuote>('/orders/quote', body)).data
   }
 
   return {
