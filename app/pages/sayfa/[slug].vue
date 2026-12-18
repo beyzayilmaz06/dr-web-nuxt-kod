@@ -76,119 +76,121 @@ const crumbs = computed(() => [{ label: 'Ana sayfa', to: '/' }, { label: page.va
 </script>
 
 <template>
-  <!-- Mağazalar: gerçek sitedeki gibi görselli başlık + sol menü + il seçimi + mağaza kartları -->
-  <div v-if="page && page.list === 'stores'" class="stores">
-    <div class="stores__hero stores__hero--fb">
-      <h1>MAĞAZALARIMIZ</h1>
-      <p>D&amp;R Senin Dünyan</p>
-    </div>
-    <div class="container stores__body">
-      <ul class="stores__menu">
-        <li v-for="m in STORE_MENU" :key="m.to">
-          <RouterLink :to="m.to" :class="{ 'is-on': m.to === route.path }">{{ m.label }} <span>→</span></RouterLink>
-        </li>
-      </ul>
-      <div class="stores__main">
-        <div class="stores__filters">
-          <select v-model="city" class="stores__select" aria-label="İl seçin">
-            <option v-for="c in CITIES" :key="c" :value="c">{{ c }}</option>
-          </select>
-          <div class="stores__search">
-            <input v-model="storeQuery" placeholder="Mağaza Adı" aria-label="Mağaza adı" />
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a7a7a7" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-          </div>
-        </div>
-        <div class="stores__grid">
-          <div v-for="st in stores" :key="st.name" class="store">
-            <h3 class="store__name">{{ st.name }}</h3>
-            <div class="store__row">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a4a4a" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="10" r="2.5" /></svg>
-              <p><template v-if="st.note">{{ st.note }}<br /><br /></template><template v-for="(l, i) in st.address" :key="i">{{ l }}<br /></template></p>
-            </div>
-            <div class="store__row">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a4a4a" stroke-width="1.8"><path d="M4 14v-2a8 8 0 0 1 16 0v2" /><rect x="3" y="14" width="4" height="6" rx="1" /><rect x="17" y="14" width="4" height="6" rx="1" /></svg>
-              <p>Müşteri Hizmetleri: <a href="tel:08502663737"><b>0850 266 37 37</b></a></p>
-            </div>
-            <div class="store__row">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a4a4a" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
-              <p>Telefon Numarası: <a :href="`tel:${st.phone.replace(/[^+\d]/g, '')}`"><b>{{ st.phone }}</b></a></p>
-            </div>
-            <div class="store__foot">
-              <span class="store__type"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#084793" stroke-width="1.8"><path d="M3 9 5 4h14l2 5M4 9v11h16V9M9 20v-6h6v6" /></svg> D&amp;R Mağaza</span>
-              <a :href="mapUrl(st)" target="_blank" rel="noopener" class="store__map">Haritada Gör <span>→</span></a>
+  <div class="info-page">
+    <!-- Mağazalar: gerçek sitedeki gibi görselli başlık + sol menü + il seçimi + mağaza kartları -->
+    <div v-if="page && page.list === 'stores'" class="stores">
+      <div class="stores__hero stores__hero--fb">
+        <h1>MAĞAZALARIMIZ</h1>
+        <p>D&amp;R Senin Dünyan</p>
+      </div>
+      <div class="container stores__body">
+        <ul class="stores__menu">
+          <li v-for="m in STORE_MENU" :key="m.to">
+            <RouterLink :to="m.to" :class="{ 'is-on': m.to === route.path }">{{ m.label }} <span>→</span></RouterLink>
+          </li>
+        </ul>
+        <div class="stores__main">
+          <div class="stores__filters">
+            <select v-model="city" class="stores__select" aria-label="İl seçin">
+              <option v-for="c in CITIES" :key="c" :value="c">{{ c }}</option>
+            </select>
+            <div class="stores__search">
+              <input v-model="storeQuery" placeholder="Mağaza Adı" aria-label="Mağaza adı" />
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a7a7a7" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
             </div>
           </div>
+          <div class="stores__grid">
+            <div v-for="st in stores" :key="st.name" class="store">
+              <h3 class="store__name">{{ st.name }}</h3>
+              <div class="store__row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a4a4a" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                <p><template v-if="st.note">{{ st.note }}<br /><br /></template><template v-for="(l, i) in st.address" :key="i">{{ l }}<br /></template></p>
+              </div>
+              <div class="store__row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a4a4a" stroke-width="1.8"><path d="M4 14v-2a8 8 0 0 1 16 0v2" /><rect x="3" y="14" width="4" height="6" rx="1" /><rect x="17" y="14" width="4" height="6" rx="1" /></svg>
+                <p>Müşteri Hizmetleri: <a href="tel:08502663737"><b>0850 266 37 37</b></a></p>
+              </div>
+              <div class="store__row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a4a4a" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
+                <p>Telefon Numarası: <a :href="`tel:${st.phone.replace(/[^+\d]/g, '')}`"><b>{{ st.phone }}</b></a></p>
+              </div>
+              <div class="store__foot">
+                <span class="store__type"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#084793" stroke-width="1.8"><path d="M3 9 5 4h14l2 5M4 9v11h16V9M9 20v-6h6v6" /></svg> D&amp;R Mağaza</span>
+                <a :href="mapUrl(st)" target="_blank" rel="noopener" class="store__map">Haritada Gör <span>→</span></a>
+              </div>
+            </div>
+          </div>
+          <p v-if="!stores.length" class="stores__empty">Bu ilde gösterilecek mağaza bulunamadı. (Bu örnek projede yalnızca İstanbul - Anadolu'daki 4 mağaza yer alır.)</p>
         </div>
-        <p v-if="!stores.length" class="stores__empty">Bu ilde gösterilecek mağaza bulunamadı. (Bu örnek projede yalnızca İstanbul - Anadolu'daki 4 mağaza yer alır.)</p>
       </div>
     </div>
-  </div>
 
-  <div v-else class="container info" :class="{ 'info--az': isAZ, 'info--events': page && page.list === 'events' }">
-    <template v-if="page">
-      <Breadcrumb :items="crumbs" />
-      <h1 class="info__title">{{ page.title }}</h1>
-      <p v-for="(t, i) in page.body" v-show="!isAZ" :key="i" class="info__text">{{ t }}</p>
+    <div v-else class="container info" :class="{ 'info--az': isAZ, 'info--events': page && page.list === 'events' }">
+      <template v-if="page">
+        <Breadcrumb :items="crumbs" />
+        <h1 class="info__title">{{ page.title }}</h1>
+        <p v-for="(t, i) in page.body" v-show="!isAZ" :key="i" class="info__text">{{ t }}</p>
 
-      <!-- Yazarlar / Yayınevleri / Markalar (gerçek /yazarlar sayfası düzeni) -->
-      <template v-if="isAZ">
-        <div class="az__feat">
-          <button class="az__nav az__nav--l" aria-label="Geri" @click="featScroll(-1)">‹</button>
-          <div ref="featTrack" class="az__feat-track">
-            <RouterLink v-for="n in featured" :key="n" :to="{ path: '/arama', query: { q: n } }" class="az__person" :title="n">
-              <span class="az__avatar"><span :style="{ background: colorFor(n) }">{{ initials(n) }}</span></span>
-              <p>{{ n }}</p>
-            </RouterLink>
+        <!-- Yazarlar / Yayınevleri / Markalar (gerçek /yazarlar sayfası düzeni) -->
+        <template v-if="isAZ">
+          <div class="az__feat">
+            <button class="az__nav az__nav--l" aria-label="Geri" @click="featScroll(-1)">‹</button>
+            <div ref="featTrack" class="az__feat-track">
+              <RouterLink v-for="n in featured" :key="n" :to="{ path: '/arama', query: { q: n } }" class="az__person" :title="n">
+                <span class="az__avatar"><span :style="{ background: colorFor(n) }">{{ initials(n) }}</span></span>
+                <p>{{ n }}</p>
+              </RouterLink>
+            </div>
+            <button class="az__nav az__nav--r" aria-label="İleri" @click="featScroll(1)">›</button>
           </div>
-          <button class="az__nav az__nav--r" aria-label="İleri" @click="featScroll(1)">›</button>
+          <div class="az__search">
+            <input v-model="filterText" :placeholder="searchLabel" :aria-label="searchLabel" />
+            <button aria-label="Ara"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
+          </div>
+          <ul class="az__letters">
+            <li v-for="l in ALPHABET" :key="l">
+              <button :class="{ 'is-on': letter === l && !filterText, 'is-empty': !hasLetter(l) }" @click="letter = l; filterText = ''">{{ l }}</button>
+            </li>
+          </ul>
+          <ul class="az__names">
+            <li v-for="n in shownNames" :key="n">
+              <RouterLink :to="{ path: '/arama', query: { q: n } }">{{ n }}</RouterLink>
+              <small> ({{ count(n) }})</small>
+            </li>
+          </ul>
+          <p v-if="!shownNames.length" class="info__text az__empty">Bu harfle başlayan sonuç bulunamadı.</p>
+          <nav v-if="pages_ > 1" class="az__pager">
+            <button v-for="i in pages_" :key="i" :class="{ 'is-on': pageNo === i }" @click="pageNo = i">{{ i }}</button>
+            <button v-if="pageNo < pages_" @click="pageNo++">İleri</button>
+          </nav>
+        </template>
+
+        <!-- Mağaza Etkinlikleri: 4 örnek etkinlik -->
+        <div v-if="page.list === 'events'" class="events">
+          <article v-for="(e, i) in page.events" :key="i" class="event">
+            <div class="event__date"><b>{{ e.date.split(' ')[0] }}</b><span>{{ e.date.split(' ')[1] }}</span></div>
+            <div class="event__body">
+              <span class="event__type">{{ e.type }}</span>
+              <h3>{{ e.name }}</h3>
+              <p>{{ e.store }} · {{ e.date }} · {{ e.time }}</p>
+              <div class="event__links">
+                <RouterLink :to="{ path: '/arama', query: { q: e.name } }">Kitaplarını Gör</RouterLink>
+                <RouterLink to="/sayfa/magazalar">Mağaza Bilgisi</RouterLink>
+              </div>
+            </div>
+          </article>
         </div>
-        <div class="az__search">
-          <input v-model="filterText" :placeholder="searchLabel" :aria-label="searchLabel" />
-          <button aria-label="Ara"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>
+
+        <!-- Hediye kartı -->
+        <div v-if="page.list === 'giftcards'" class="info__cards">
+          <div v-for="c in CARDS" :key="c" class="gcard"><span>D&amp;R</span><strong>{{ c }} TL</strong><small>Hediye Kartı</small></div>
         </div>
-        <ul class="az__letters">
-          <li v-for="l in ALPHABET" :key="l">
-            <button :class="{ 'is-on': letter === l && !filterText, 'is-empty': !hasLetter(l) }" @click="letter = l; filterText = ''">{{ l }}</button>
-          </li>
-        </ul>
-        <ul class="az__names">
-          <li v-for="n in shownNames" :key="n">
-            <RouterLink :to="{ path: '/arama', query: { q: n } }">{{ n }}</RouterLink>
-            <small> ({{ count(n) }})</small>
-          </li>
-        </ul>
-        <p v-if="!shownNames.length" class="info__text az__empty">Bu harfle başlayan sonuç bulunamadı.</p>
-        <nav v-if="pages_ > 1" class="az__pager">
-          <button v-for="i in pages_" :key="i" :class="{ 'is-on': pageNo === i }" @click="pageNo = i">{{ i }}</button>
-          <button v-if="pageNo < pages_" @click="pageNo++">İleri</button>
-        </nav>
+
+        <ContactForm v-if="slug === 'iletisim'" />
+
+        <RouterLink v-if="!isAZ" to="/" class="info__back">‹ Alışverişe devam et</RouterLink>
       </template>
-
-      <!-- Mağaza Etkinlikleri: 4 örnek etkinlik -->
-      <div v-if="page.list === 'events'" class="events">
-        <article v-for="(e, i) in page.events" :key="i" class="event">
-          <div class="event__date"><b>{{ e.date.split(' ')[0] }}</b><span>{{ e.date.split(' ')[1] }}</span></div>
-          <div class="event__body">
-            <span class="event__type">{{ e.type }}</span>
-            <h3>{{ e.name }}</h3>
-            <p>{{ e.store }} · {{ e.date }} · {{ e.time }}</p>
-            <div class="event__links">
-              <RouterLink :to="{ path: '/arama', query: { q: e.name } }">Kitaplarını Gör</RouterLink>
-              <RouterLink to="/sayfa/magazalar">Mağaza Bilgisi</RouterLink>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- Hediye kartı -->
-      <div v-if="page.list === 'giftcards'" class="info__cards">
-        <div v-for="c in CARDS" :key="c" class="gcard"><span>D&amp;R</span><strong>{{ c }} TL</strong><small>Hediye Kartı</small></div>
-      </div>
-
-      <ContactForm v-if="slug === 'iletisim'" />
-
-      <RouterLink v-if="!isAZ" to="/" class="info__back">‹ Alışverişe devam et</RouterLink>
-    </template>
+    </div>
   </div>
 </template>
 
