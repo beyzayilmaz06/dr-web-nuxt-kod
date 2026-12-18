@@ -1,302 +1,302 @@
 {
-  "_aciklama": "Bilgi sayfaları (/sayfa/:slug). Metinler bu ödev için yazılmış örnek metinlerdir; gerçek sitedeki yasal metinlerin kopyası değildir. 'list' alanı sayfada otomatik liste gösterir.",
-  "hediye-karti": {
-    "title": "Hediye Kartı",
-    "body": [
-      "D&R Hediye Kartı ile sevdiklerinize dilediği ürünü seçme özgürlüğü verebilirsiniz.",
-      "Bu örnek projede hediye kartı satışı yapılmaz; aşağıdaki tutarlar yalnızca tanıtım amaçlıdır."
+ "_aciklama": "Bilgi sayfaları (/sayfa/:slug). Metinler bu ödev için yazılmış örnek metinlerdir; gerçek sitedeki yasal metinlerin kopyası değildir. 'list' alanı sayfada otomatik liste gösterir.",
+ "hediye-karti": {
+  "title": "Hediye Kartı",
+  "body": [
+   "D&R Hediye Kartı ile sevdiklerinize dilediği ürünü seçme özgürlüğü verebilirsiniz.",
+   "Bu örnek projede hediye kartı satışı yapılmaz; aşağıdaki tutarlar yalnızca tanıtım amaçlıdır."
+  ],
+  "list": "giftcards"
+ },
+ "markalar": {
+  "title": "Markalar",
+  "body": [
+   "Sitedeki tüm markalar. Bir markaya tıklayınca o markanın ürünleri listelenir."
+  ],
+  "list": "brands"
+ },
+ "yayinevleri": {
+  "title": "Yayınevleri",
+  "body": [
+   "Sitedeki tüm yayınevleri. Bir yayınevine tıklayınca kitapları listelenir."
+  ],
+  "list": "publishers"
+ },
+ "yazarlar": {
+  "title": "Yazarlar",
+  "body": [
+   "Sitedeki tüm yazarlar. Bir yazara tıklayınca kitapları listelenir."
+  ],
+  "list": "authors"
+ },
+ "magaza-etkinlikleri": {
+  "title": "Mağaza Etkinlikleri",
+  "body": [
+   "Herkesi, kültür ve eğlence dünyasının sunduğu zenginlikleri daha sık, daha kolay ve daha nitelikli bir şekilde keşfetmeye, keyfini çıkarmaya ve paylaşmaya teşvik eden, böylece insanları ortak bir platformda biraraya getiren ve hayatın her anını zenginleştiren bir dünya."
+  ],
+  "list": "events",
+  "events": [
+   {
+    "type": "İmza Günü",
+    "name": "Zülfü Livaneli",
+    "store": "D&R Akasya AVM",
+    "date": "13 Aralık Cumartesi",
+    "time": "15:00"
+   },
+   {
+    "type": "Söyleşi ve İmza",
+    "name": "Ahmet Ümit",
+    "store": "D&R Akyaka Park AVM",
+    "date": "14 Aralık Pazar",
+    "time": "14:00"
+   },
+   {
+    "type": "İmza Günü",
+    "name": "Serdar Özkan",
+    "store": "D&R Anatolium Marmara AVM",
+    "date": "20 Aralık Cumartesi",
+    "time": "16:00"
+   },
+   {
+    "type": "Çocuk Etkinliği",
+    "name": "Masal Saati",
+    "store": "D&R Atlaspark AVM",
+    "date": "21 Aralık Pazar",
+    "time": "11:00"
+   }
+  ]
+ },
+ "magazalar": {
+  "title": "D&R Mağazalar",
+  "body": [
+   "D&R Senin Dünyan"
+  ],
+  "list": "stores",
+  "stores": [
+   {
+    "name": "D&R Akasya AVM",
+    "city": "İstanbul - Anadolu",
+    "address": [
+     "Acıbadem Mh. Çeçen Sk. No: 25 34660",
+     "Üsküdar / İstanbul",
+     "",
+     "Kat:0.Kat/Metro Katı"
     ],
-    "list": "giftcards"
-  },
-  "markalar": {
-    "title": "Markalar",
-    "body": [
-      "Sitedeki tüm markalar. Bir markaya tıklayınca o markanın ürünleri listelenir."
+    "note": "YENİLENEN YÜZÜMÜZLE ÇOK YAKINDA HİZMETİNİZDEYİZ.",
+    "phone": "+90 (216) 510 6478"
+   },
+   {
+    "name": "D&R Akyaka Park AVM",
+    "city": "İstanbul - Anadolu",
+    "address": [
+     "Saray Mh. Küçüksu Cd. No: 7 34768",
+     "Ümraniye / İstanbul",
+     "",
+     "Kat:-2/Zemin Kat"
     ],
-    "list": "brands"
-  },
-  "yayinevleri": {
-    "title": "Yayınevleri",
-    "body": [
-      "Sitedeki tüm yayınevleri. Bir yayınevine tıklayınca kitapları listelenir."
+    "phone": "+90 (216) 504 5932"
+   },
+   {
+    "name": "D&R Anatolium Marmara AVM",
+    "city": "İstanbul - Anadolu",
+    "address": [
+     "Soğanlık Yeni Mh. Soğanlık D-100 Kuzey Yanyol Cd. No: 72 34880",
+     "Kartal / İstanbul",
+     "",
+     "Kat:Zemin Kat"
     ],
-    "list": "publishers"
-  },
-  "yazarlar": {
-    "title": "Yazarlar",
-    "body": [
-      "Sitedeki tüm yazarlar. Bir yazara tıklayınca kitapları listelenir."
+    "phone": "+90 (216) 514 8017"
+   },
+   {
+    "name": "D&R Atlaspark AVM",
+    "city": "İstanbul - Anadolu",
+    "address": [
+     "Abdurrahmangazi Mh. Fatih Blv. No: 67 34920",
+     "Sultanbeyli / İstanbul",
+     "",
+     "Kat:1.Kat/Giriş Kat"
     ],
-    "list": "authors"
-  },
-  "magaza-etkinlikleri": {
-    "title": "Mağaza Etkinlikleri",
-    "body": [
-      "Herkesi, kültür ve eğlence dünyasının sunduğu zenginlikleri daha sık, daha kolay ve daha nitelikli bir şekilde keşfetmeye, keyfini çıkarmaya ve paylaşmaya teşvik eden, böylece insanları ortak bir platformda biraraya getiren ve hayatın her anını zenginleştiren bir dünya."
-    ],
-    "list": "events",
-    "events": [
-      {
-        "type": "İmza Günü",
-        "name": "Zülfü Livaneli",
-        "store": "D&R Akasya AVM",
-        "date": "13 Aralık Cumartesi",
-        "time": "15:00"
-      },
-      {
-        "type": "Söyleşi ve İmza",
-        "name": "Ahmet Ümit",
-        "store": "D&R Akyaka Park AVM",
-        "date": "14 Aralık Pazar",
-        "time": "14:00"
-      },
-      {
-        "type": "İmza Günü",
-        "name": "Serdar Özkan",
-        "store": "D&R Anatolium Marmara AVM",
-        "date": "20 Aralık Cumartesi",
-        "time": "16:00"
-      },
-      {
-        "type": "Çocuk Etkinliği",
-        "name": "Masal Saati",
-        "store": "D&R Atlaspark AVM",
-        "date": "21 Aralık Pazar",
-        "time": "11:00"
-      }
-    ]
-  },
-  "magazalar": {
-    "title": "D&R Mağazalar",
-    "body": [
-      "D&R Senin Dünyan"
-    ],
-    "list": "stores",
-    "stores": [
-      {
-        "name": "D&R Akasya AVM",
-        "city": "İstanbul - Anadolu",
-        "address": [
-          "Acıbadem Mh. Çeçen Sk. No: 25 34660",
-          "Üsküdar / İstanbul",
-          "",
-          "Kat:0.Kat/Metro Katı"
-        ],
-        "note": "YENİLENEN YÜZÜMÜZLE ÇOK YAKINDA HİZMETİNİZDEYİZ.",
-        "phone": "+90 (216) 510 6478"
-      },
-      {
-        "name": "D&R Akyaka Park AVM",
-        "city": "İstanbul - Anadolu",
-        "address": [
-          "Saray Mh. Küçüksu Cd. No: 7 34768",
-          "Ümraniye / İstanbul",
-          "",
-          "Kat:-2/Zemin Kat"
-        ],
-        "phone": "+90 (216) 504 5932"
-      },
-      {
-        "name": "D&R Anatolium Marmara AVM",
-        "city": "İstanbul - Anadolu",
-        "address": [
-          "Soğanlık Yeni Mh. Soğanlık D-100 Kuzey Yanyol Cd. No: 72 34880",
-          "Kartal / İstanbul",
-          "",
-          "Kat:Zemin Kat"
-        ],
-        "phone": "+90 (216) 514 8017"
-      },
-      {
-        "name": "D&R Atlaspark AVM",
-        "city": "İstanbul - Anadolu",
-        "address": [
-          "Abdurrahmangazi Mh. Fatih Blv. No: 67 34920",
-          "Sultanbeyli / İstanbul",
-          "",
-          "Kat:1.Kat/Giriş Kat"
-        ],
-        "phone": "+90 (216) 496 0108"
-      }
-    ]
-  },
-  "dr-cafe": {
-    "title": "D&R Cafe",
-    "body": [
-      "Kitabınızı seçtikten sonra kahvenizi de mağazamızda içebilirsiniz.",
-      "D&R Cafe bazı mağazalarımızda hizmet vermektedir."
-    ]
-  },
-  "teslimat-ve-kargo": {
-    "title": "Teslimat ve Kargo",
-    "body": [
-      "1000 TL ve üzeri alışverişlerde kargo ücretsizdir, altındaki siparişlerde kargo ücreti 29,90 TL'dir.",
-      "Stokta olan ürünler genellikle 1-3 iş günü içinde kargoya verilir."
-    ]
-  },
-  "fatura": {
-    "title": "Fatura",
-    "body": [
-      "Siparişinizin faturası e-arşiv fatura olarak e-posta adresinize gönderilir.",
-      "Bu örnek projede gerçek sipariş ve fatura oluşturulmaz."
-    ]
-  },
-  "siparis-iptali": {
-    "title": "Sipariş İptali",
-    "body": [
-      "Kargoya verilmemiş siparişlerinizi Hesabım > Siparişlerim bölümünden iptal edebilirsiniz."
-    ]
-  },
-  "iade-islemleri": {
-    "title": "İade İşlemleri",
-    "body": [
-      "Teslim aldığınız ürünü 14 gün içinde iade edebilirsiniz.",
-      "İade talebi oluşturmak için Hesabım > Siparişlerim bölümünü kullanabilirsiniz."
-    ]
-  },
-  "e-kitap": {
-    "title": "e-Kitap",
-    "body": [
-      "e-Kitaplar satın alındıktan sonra hesabınızdaki kitaplığa eklenir ve e-kitap okuyucularda okunabilir."
-    ]
-  },
-  "odeme-yontemleri": {
-    "title": "Ödeme Yöntemleri",
-    "body": [
-      "Kredi kartı, banka kartı ve hediye kartı ile ödeme yapılabilir.",
-      "Bu örnek projede hiçbir ödeme bilgisi alınmaz; sipariş yalnızca tarayıcıda örnek olarak kaydedilir."
-    ]
-  },
-  "islem-rehberi": {
-    "title": "İşlem Rehberi",
-    "body": [
-      "1. Ürünü sepete ekleyin.",
-      "2. Sepetim sayfasından siparişi tamamlayın.",
-      "3. Siparişinizi Hesabım sayfasından takip edin."
-    ]
-  },
-  "odullu-kitaplar": {
-    "title": "Ödüllü Kitaplar",
-    "body": [
-      "Edebiyat ödülü almış kitaplardan seçkiler için Edebiyat kategorisine göz atın."
-    ]
-  },
-  "dr-hakkinda": {
-    "title": "D&R Hakkında",
-    "body": [
-      "Bu sayfa, D&R ana sayfasının bir ders ödevi için yapılmış örnek kopyasıdır.",
-      "Vue.js ile atomik tasarım (atom, molekül, organizma, şablon, sayfa) yapısı kullanılarak hazırlanmıştır. Ticari amaç taşımaz."
-    ]
-  },
-  "urun-yorum-degerlendirme-politikasi": {
-    "title": "Ürün Yorum Değerlendirme Politikası",
-    "body": [
-      "Yorumlar yayınlanmadan önce incelenir. Hakaret, reklam ve kişisel bilgi içeren yorumlar yayınlanmaz."
-    ]
-  },
-  "uyelik-sozlesmesi": {
-    "title": "Üyelik Sözleşmesi",
-    "body": [
-      "Bu örnek projede üyelik yalnızca kendi tarayıcınızda tutulur; bilgiler hiçbir sunucuya gönderilmez.",
-      "Üye olarak bu örnek sitenin yalnızca ödev amaçlı olduğunu kabul etmiş olursunuz."
-    ]
-  },
-  "aydinlatma-metni": {
-    "title": "Üyelik Aydınlatma Metni",
-    "body": [
-      "Girdiğiniz ad, soyad ve e-posta yalnızca tarayıcınızın yerel depolamasında (localStorage) saklanır.",
-      "Şifreniz açık metin olarak değil, SHA-256 özeti olarak saklanır. Tarayıcı verilerini silerek tüm bilgileri kaldırabilirsiniz."
-    ]
-  },
-  "gizlilik-ilkesi": {
-    "title": "Gizlilik İlkesi",
-    "body": [
-      "Bu örnek site hiçbir kişisel veriyi dışarı göndermez. Sepet, favoriler ve üyelik bilgileri yalnızca tarayıcınızda tutulur."
-    ]
-  },
-  "cerez-politikasi": {
-    "title": "Çerez Politikası",
-    "body": [
-      "Bu örnek site çerez yerine tarayıcının yerel depolamasını kullanır: sepet, favoriler, üyelik ve çerez tercihiniz orada saklanır.",
-      "Tercihinizi sayfanın altındaki çerez çubuğundan değiştirebilirsiniz."
-    ]
-  },
-  "mobil-uygulama": {
-    "title": "D&R Mobil Uygulama",
-    "body": [
-      "D&R uygulaması App Store ve Google Play'de yer almaktadır.",
-      "Bu örnek projede uygulama mağazalarına bağlantı verilmemiştir."
-    ]
-  },
-  "troy-indirim": {
-    "title": "Troy ile 200 TL İndirim",
-    "body": [
-      "Troy logolu kartlarla yapılan seçili alışverişlerde 200 TL indirim kampanyası. (Örnek kampanya metni.)"
-    ]
-  },
-  "iletisim": {
-    "title": "İletişim / Whatsapp",
-    "body": [
-      "Bu örnek projede Whatsapp hattı yoktur. Sorularınız için ödev sahibine ulaşabilirsiniz."
-    ]
-  },
-  "bilgi-toplumu-hizmetleri": {
-    "title": "Bilgi Toplumu Hizmetleri",
-    "body": [
-      "Bu sayfa ders ödevi için hazırlanmış örnek bir sitedir; şirket bilgisi içermez."
-    ]
-  },
-  "sosyal-medya": {
-    "title": "Bizi Takip Edin",
-    "body": [
-      "Bu örnek projede sosyal medya hesaplarına bağlantı verilmemiştir."
-    ]
-  },
-  "guvenlik-sertifikalari": {
-    "title": "Güvenlik Sertifikaları",
-    "body": [
-      "Bu örnek site hiçbir kişisel veya ödeme bilgisi toplamaz."
-    ]
-  },
-  "internet-sitesi-uyeligi-aydinlatma-metni": {
-    "title": "Aydınlatma Metni",
-    "body": [
-      "Girdiğiniz ad, soyad ve e-posta yalnızca tarayıcınızın yerel depolamasında (localStorage) saklanır.",
-      "Şifreniz açık metin olarak değil, SHA-256 özeti olarak saklanır. Tarayıcı verilerini silerek tüm bilgileri kaldırabilirsiniz."
-    ]
-  },
-  "dr-uyeligi-aydinlatma-metni": {
-    "title": "Aydınlatma Metni",
-    "body": [
-      "Girdiğiniz ad, soyad ve e-posta yalnızca tarayıcınızın yerel depolamasında (localStorage) saklanır.",
-      "Şifreniz açık metin olarak değil, SHA-256 özeti olarak saklanır. Tarayıcı verilerini silerek tüm bilgileri kaldırabilirsiniz."
-    ]
-  },
-  "magaza-dijital-kart-aydinlatma-metni": {
-    "title": "Aydınlatma Metni",
-    "body": [
-      "Girdiğiniz ad, soyad ve e-posta yalnızca tarayıcınızın yerel depolamasında (localStorage) saklanır.",
-      "Şifreniz açık metin olarak değil, SHA-256 özeti olarak saklanır. Tarayıcı verilerini silerek tüm bilgileri kaldırabilirsiniz."
-    ]
-  },
-  "internet-sitesi-cerez-bilgilendirme-metni": {
-    "title": "Çerez Politikası",
-    "body": [
-      "Bu örnek site çerez yerine tarayıcının yerel depolamasını kullanır: sepet, favoriler, üyelik ve çerez tercihiniz orada saklanır.",
-      "Tercihinizi sayfanın altındaki çerez çubuğundan değiştirebilirsiniz."
-    ]
-  },
-  "magaza-dijital-kart-uyeligi": {
-    "title": "Mağaza Dijital Kart Üyeliği",
-    "body": [
-      "Mağaza dijital kart üyeliği bu örnek projede yoktur."
-    ]
-  },
-  "magaza-dijital-kart-uyelik-sozlesmesi": {
-    "title": "Mağaza Dijital Kart Üyelik Sözleşmesi",
-    "body": [
-      "Bu örnek projede üyelik yalnızca kendi tarayıcınızda tutulur; bilgiler hiçbir sunucuya gönderilmez.",
-      "Üye olarak bu örnek sitenin yalnızca ödev amaçlı olduğunu kabul etmiş olursunuz."
-    ]
-  }
+    "phone": "+90 (216) 496 0108"
+   }
+  ]
+ },
+ "dr-cafe": {
+  "title": "D&R Cafe",
+  "body": [
+   "Kitabınızı seçtikten sonra kahvenizi de mağazamızda içebilirsiniz.",
+   "D&R Cafe bazı mağazalarımızda hizmet vermektedir."
+  ]
+ },
+ "teslimat-ve-kargo": {
+  "title": "Teslimat ve Kargo",
+  "body": [
+   "1000 TL ve üzeri alışverişlerde kargo ücretsizdir, altındaki siparişlerde kargo ücreti 29,90 TL'dir.",
+   "Stokta olan ürünler genellikle 1-3 iş günü içinde kargoya verilir."
+  ]
+ },
+ "fatura": {
+  "title": "Fatura",
+  "body": [
+   "Siparişinizin faturası e-arşiv fatura olarak e-posta adresinize gönderilir.",
+   "Bu örnek projede gerçek sipariş ve fatura oluşturulmaz."
+  ]
+ },
+ "siparis-iptali": {
+  "title": "Sipariş İptali",
+  "body": [
+   "Kargoya verilmemiş siparişlerinizi Hesabım > Siparişlerim bölümünden iptal edebilirsiniz."
+  ]
+ },
+ "iade-islemleri": {
+  "title": "İade İşlemleri",
+  "body": [
+   "Teslim aldığınız ürünü 14 gün içinde iade edebilirsiniz.",
+   "İade talebi oluşturmak için Hesabım > Siparişlerim bölümünü kullanabilirsiniz."
+  ]
+ },
+ "e-kitap": {
+  "title": "e-Kitap",
+  "body": [
+   "e-Kitaplar satın alındıktan sonra hesabınızdaki kitaplığa eklenir ve e-kitap okuyucularda okunabilir."
+  ]
+ },
+ "odeme-yontemleri": {
+  "title": "Ödeme Yöntemleri",
+  "body": [
+   "Kredi kartı, banka kartı ve hediye kartı ile ödeme yapılabilir.",
+   "Bu örnek projede hiçbir ödeme bilgisi alınmaz; sipariş yalnızca tarayıcıda örnek olarak kaydedilir."
+  ]
+ },
+ "islem-rehberi": {
+  "title": "İşlem Rehberi",
+  "body": [
+   "1. Ürünü sepete ekleyin.",
+   "2. Sepetim sayfasından siparişi tamamlayın.",
+   "3. Siparişinizi Hesabım sayfasından takip edin."
+  ]
+ },
+ "odullu-kitaplar": {
+  "title": "Ödüllü Kitaplar",
+  "body": [
+   "Edebiyat ödülü almış kitaplardan seçkiler için Edebiyat kategorisine göz atın."
+  ]
+ },
+ "dr-hakkinda": {
+  "title": "D&R Hakkında",
+  "body": [
+   "Bu sayfa, D&R ana sayfasının bir ders ödevi için yapılmış örnek kopyasıdır.",
+   "Vue.js ile atomik tasarım (atom, molekül, organizma, şablon, sayfa) yapısı kullanılarak hazırlanmıştır. Ticari amaç taşımaz."
+  ]
+ },
+ "urun-yorum-degerlendirme-politikasi": {
+  "title": "Ürün Yorum Değerlendirme Politikası",
+  "body": [
+   "Yorumlar yayınlanmadan önce incelenir. Hakaret, reklam ve kişisel bilgi içeren yorumlar yayınlanmaz."
+  ]
+ },
+ "uyelik-sozlesmesi": {
+  "title": "Üyelik Sözleşmesi",
+  "body": [
+   "Bu örnek projede üyelik yalnızca kendi tarayıcınızda tutulur; bilgiler hiçbir sunucuya gönderilmez.",
+   "Üye olarak bu örnek sitenin yalnızca ödev amaçlı olduğunu kabul etmiş olursunuz."
+  ]
+ },
+ "aydinlatma-metni": {
+  "title": "Üyelik Aydınlatma Metni",
+  "body": [
+   "Girdiğiniz ad, soyad ve e-posta yalnızca tarayıcınızın yerel depolamasında (localStorage) saklanır.",
+   "Şifreniz açık metin olarak değil, SHA-256 özeti olarak saklanır. Tarayıcı verilerini silerek tüm bilgileri kaldırabilirsiniz."
+  ]
+ },
+ "gizlilik-ilkesi": {
+  "title": "Gizlilik İlkesi",
+  "body": [
+   "Bu örnek site hiçbir kişisel veriyi dışarı göndermez. Sepet, favoriler ve üyelik bilgileri yalnızca tarayıcınızda tutulur."
+  ]
+ },
+ "cerez-politikasi": {
+  "title": "Çerez Politikası",
+  "body": [
+   "Bu örnek site çerez yerine tarayıcının yerel depolamasını kullanır: sepet, favoriler, üyelik ve çerez tercihiniz orada saklanır.",
+   "Tercihinizi sayfanın altındaki çerez çubuğundan değiştirebilirsiniz."
+  ]
+ },
+ "mobil-uygulama": {
+  "title": "D&R Mobil Uygulama",
+  "body": [
+   "D&R uygulaması App Store ve Google Play'de yer almaktadır.",
+   "Bu örnek projede uygulama mağazalarına bağlantı verilmemiştir."
+  ]
+ },
+ "troy-indirim": {
+  "title": "Troy ile 200 TL İndirim",
+  "body": [
+   "Troy logolu kartlarla yapılan seçili alışverişlerde 200 TL indirim kampanyası. (Örnek kampanya metni.)"
+  ]
+ },
+ "iletisim": {
+  "title": "İletişim / Whatsapp",
+  "body": [
+   "Bu örnek projede Whatsapp hattı yoktur. Sorularınız için ödev sahibine ulaşabilirsiniz."
+  ]
+ },
+ "bilgi-toplumu-hizmetleri": {
+  "title": "Bilgi Toplumu Hizmetleri",
+  "body": [
+   "Bu sayfa ders ödevi için hazırlanmış örnek bir sitedir; şirket bilgisi içermez."
+  ]
+ },
+ "sosyal-medya": {
+  "title": "Bizi Takip Edin",
+  "body": [
+   "Bu örnek projede sosyal medya hesaplarına bağlantı verilmemiştir."
+  ]
+ },
+ "guvenlik-sertifikalari": {
+  "title": "Güvenlik Sertifikaları",
+  "body": [
+   "Bu örnek site hiçbir kişisel veya ödeme bilgisi toplamaz."
+  ]
+ },
+ "internet-sitesi-uyeligi-aydinlatma-metni": {
+  "title": "Aydınlatma Metni",
+  "body": [
+   "Girdiğiniz ad, soyad ve e-posta yalnızca tarayıcınızın yerel depolamasında (localStorage) saklanır.",
+   "Şifreniz açık metin olarak değil, SHA-256 özeti olarak saklanır. Tarayıcı verilerini silerek tüm bilgileri kaldırabilirsiniz."
+  ]
+ },
+ "dr-uyeligi-aydinlatma-metni": {
+  "title": "Aydınlatma Metni",
+  "body": [
+   "Girdiğiniz ad, soyad ve e-posta yalnızca tarayıcınızın yerel depolamasında (localStorage) saklanır.",
+   "Şifreniz açık metin olarak değil, SHA-256 özeti olarak saklanır. Tarayıcı verilerini silerek tüm bilgileri kaldırabilirsiniz."
+  ]
+ },
+ "magaza-dijital-kart-aydinlatma-metni": {
+  "title": "Aydınlatma Metni",
+  "body": [
+   "Girdiğiniz ad, soyad ve e-posta yalnızca tarayıcınızın yerel depolamasında (localStorage) saklanır.",
+   "Şifreniz açık metin olarak değil, SHA-256 özeti olarak saklanır. Tarayıcı verilerini silerek tüm bilgileri kaldırabilirsiniz."
+  ]
+ },
+ "internet-sitesi-cerez-bilgilendirme-metni": {
+  "title": "Çerez Politikası",
+  "body": [
+   "Bu örnek site çerez yerine tarayıcının yerel depolamasını kullanır: sepet, favoriler, üyelik ve çerez tercihiniz orada saklanır.",
+   "Tercihinizi sayfanın altındaki çerez çubuğundan değiştirebilirsiniz."
+  ]
+ },
+ "magaza-dijital-kart-uyeligi": {
+  "title": "Mağaza Dijital Kart Üyeliği",
+  "body": [
+   "Mağaza dijital kart üyeliği bu örnek projede yoktur."
+  ]
+ },
+ "magaza-dijital-kart-uyelik-sozlesmesi": {
+  "title": "Mağaza Dijital Kart Üyelik Sözleşmesi",
+  "body": [
+   "Bu örnek projede üyelik yalnızca kendi tarayıcınızda tutulur; bilgiler hiçbir sunucuya gönderilmez.",
+   "Üye olarak bu örnek sitenin yalnızca ödev amaçlı olduğunu kabul etmiş olursunuz."
+  ]
+ }
 }

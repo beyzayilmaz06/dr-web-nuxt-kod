@@ -1,0 +1,58 @@
+[
+ {
+  "title": "Sipariş ve Teslimat",
+  "items": [
+   {
+    "question": "Siparişim ne zaman kargoya verilir?",
+    "answer": "Stokta bulunan ürünler 1-2 iş günü içinde kargoya verilir. Bu örnek projede kargo simüle edilir."
+   },
+   {
+    "question": "Kargo ücreti ne kadar?",
+    "answer": "1.000 TL altı siparişlerde 89,90 TL, 1.000-1.500 TL arası 29,90 TL, 1.500 TL ve üzeri siparişlerde kargo ücretsizdir."
+   },
+   {
+    "question": "Siparişimi nasıl takip ederim?",
+    "answer": "Hesabım > Siparişlerim sayfasından siparişinin durumunu görebilirsin."
+   }
+  ]
+ },
+ {
+  "title": "İade ve Değişim",
+  "items": [
+   {
+    "question": "İade süresi kaç gün?",
+    "answer": "Teslim tarihinden itibaren 14 gün içinde iade talebi oluşturabilirsin."
+   },
+   {
+    "question": "İade kargo ücreti kime ait?",
+    "answer": "Anlaşmalı kargo ile gönderilen iadelerde kargo ücreti alınmaz."
+   }
+  ]
+ },
+ {
+  "title": "Üyelik ve Hesap",
+  "items": [
+   {
+    "question": "Şifremi unuttum, ne yapmalıyım?",
+    "answer": "Giriş sayfasındaki \"Şifremi Unuttum\" bağlantısından e-posta adresine sıfırlama bağlantısı gönderebilirsin."
+   },
+   {
+    "question": "Adres bilgilerimi nasıl değiştiririm?",
+    "answer": "Hesabım > Adreslerim sayfasından yeni adres ekleyebilir, var olanı düzenleyebilir veya silebilirsin."
+   }
+  ]
+ },
+ {
+  "title": "Ödeme",
+  "items": [
+   {
+    "question": "Hangi ödeme yöntemleri geçerli?",
+    "answer": "Kredi kartı, havale/EFT ve kapıda ödeme seçenekleri bulunur. Bu projede ödeme alınmaz, adımlar simüle edilir."
+   },
+   {
+    "question": "Kart bilgilerim saklanıyor mu?",
+    "answer": "Hayır. Kart bilgileri sadece formda doğrulanır, hiçbir yere kaydedilmez."
+   }
+  ]
+ }
+]

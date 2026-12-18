@@ -1,0 +1,26 @@
+[
+ {
+  "id": "standard",
+  "title": "Standart Teslimat",
+  "description": "Kargo ile adrese teslim",
+  "price": 89.9,
+  "freeOver": 1500,
+  "days": "2-4 iş günü"
+ },
+ {
+  "id": "express",
+  "title": "Hızlı Teslimat",
+  "description": "Ertesi gün kapında (saat 14:00'e kadar verilen siparişler)",
+  "price": 149.9,
+  "freeOver": null,
+  "days": "1 iş günü"
+ },
+ {
+  "id": "store",
+  "title": "Mağazadan Teslim Al",
+  "description": "Seçtiğin D&R mağazasından ücretsiz teslim al",
+  "price": 0,
+  "freeOver": null,
+  "days": "3-5 iş günü"
+ }
+]

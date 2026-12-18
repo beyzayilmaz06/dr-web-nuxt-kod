@@ -1,52 +1,52 @@
 [
-  {
-    "id": 1,
-    "events": [
-      {
-        "name": "Örnek Yazar 1",
-        "place": "D&R Mağaza A",
-        "date": "05.12 Cumartesi · 15:00"
-      },
-      {
-        "name": "Örnek Yazar 2",
-        "place": "D&R Mağaza B",
-        "date": "05.12 Cumartesi · 15:00"
-      },
-      {
-        "name": "Örnek Yazar 3",
-        "place": "D&R Mağaza C",
-        "date": "05.12 Cumartesi · 15:00"
-      },
-      {
-        "name": "Örnek Yazar 4",
-        "place": "D&R Mağaza D",
-        "date": "06.12 Pazar · 15:00"
-      }
-    ]
-  },
-  {
-    "id": 2,
-    "events": [
-      {
-        "name": "Örnek Yazar 5",
-        "place": "D&R Mağaza E",
-        "date": "12.12 Cumartesi · 14:00"
-      },
-      {
-        "name": "Örnek Yazar 6",
-        "place": "D&R Mağaza F",
-        "date": "12.12 Cumartesi · 16:00"
-      },
-      {
-        "name": "Örnek Yazar 7",
-        "place": "D&R Mağaza G",
-        "date": "13.12 Pazar · 15:00"
-      },
-      {
-        "name": "Örnek Yazar 8",
-        "place": "D&R Mağaza H",
-        "date": "13.12 Pazar · 17:00"
-      }
-    ]
-  }
+ {
+  "id": 1,
+  "events": [
+   {
+    "name": "Örnek Yazar 1",
+    "place": "D&R Mağaza A",
+    "date": "05.12 Cumartesi · 15:00"
+   },
+   {
+    "name": "Örnek Yazar 2",
+    "place": "D&R Mağaza B",
+    "date": "05.12 Cumartesi · 15:00"
+   },
+   {
+    "name": "Örnek Yazar 3",
+    "place": "D&R Mağaza C",
+    "date": "05.12 Cumartesi · 15:00"
+   },
+   {
+    "name": "Örnek Yazar 4",
+    "place": "D&R Mağaza D",
+    "date": "06.12 Pazar · 15:00"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "events": [
+   {
+    "name": "Örnek Yazar 5",
+    "place": "D&R Mağaza E",
+    "date": "12.12 Cumartesi · 14:00"
+   },
+   {
+    "name": "Örnek Yazar 6",
+    "place": "D&R Mağaza F",
+    "date": "12.12 Cumartesi · 16:00"
+   },
+   {
+    "name": "Örnek Yazar 7",
+    "place": "D&R Mağaza G",
+    "date": "13.12 Pazar · 15:00"
+   },
+   {
+    "name": "Örnek Yazar 8",
+    "place": "D&R Mağaza H",
+    "date": "13.12 Pazar · 17:00"
+   }
+  ]
+ }
 ]

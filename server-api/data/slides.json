@@ -1,146 +1,146 @@
 [
-  {
-    "id": 3,
-    "title": "D&R Hediye Kartı",
-    "banner": "/images/banners/slide-3.gif",
-    "color": "#c8102e",
-    "to": "/sayfa/hediye-karti"
-  },
-  {
-    "id": 2,
-    "title": "Troy ile 200 TL İndirim",
-    "banner": "/images/banners/slide-2.webp",
-    "color": "#0d3b75",
-    "to": "/sayfa/troy-indirim"
-  },
-  {
-    "id": 1,
-    "title": "Yılbaşına Özel Stanley Ürünleri",
-    "banner": "/images/banners/slide-1.webp",
-    "color": "#b3001b",
-    "to": "/kategori/spor-outdoor/stanley"
-  },
-  {
-    "id": 5,
-    "title": "Can Yayın Grubunda %40 İndirim",
-    "banner": "/images/banners/slide-5.webp",
-    "color": "#c62828",
-    "to": {
-      "path": "/arama",
-      "query": {
-        "q": "Can Yayınları"
-      }
-    }
-  },
-  {
-    "id": 6,
-    "title": "En Yeni PlayStation Ürünleri",
-    "banner": "/images/banners/slide-6.webp",
-    "color": "#003791",
-    "to": "/kategori/oyun-konsol"
-  },
-  {
-    "id": 7,
-    "title": "Epsilon Yayın Grubunda %40",
-    "banner": "/images/banners/slide-7.webp",
-    "color": "#084793",
-    "to": {
-      "path": "/arama",
-      "query": {
-        "q": "Epsilon"
-      }
-    }
-  },
-  {
-    "id": 8,
-    "title": "Kutu Oyunlarında Yılbaşı Fırsatı",
-    "banner": "/images/banners/slide-8.webp",
-    "color": "#084793",
-    "to": "/kategori/hobi-oyuncak/kutu-oyunlari"
-  },
-  {
-    "id": 9,
-    "title": "Doğan Çocukta %35",
-    "banner": "/images/banners/slide-9.webp",
-    "color": "#084793",
-    "to": {
-      "path": "/arama",
-      "query": {
-        "q": "Doğan Çocuk"
-      }
-    }
-  },
-  {
-    "id": 10,
-    "title": "Tüm Oyuncaklarda %25",
-    "banner": "/images/banners/slide-10.webp",
-    "color": "#084793",
-    "to": "/kategori/hobi-oyuncak"
-  },
-  {
-    "id": 11,
-    "title": "Seçili 3 Kitap 250 TL",
-    "banner": "/images/banners/slide-11.webp",
-    "color": "#084793",
-    "to": "/kategori/kitap/3-kitap-250-tl"
-  },
-  {
-    "id": 12,
-    "title": "Ev Yaşam Ürünlerinde %50",
-    "banner": "/images/banners/slide-12.webp",
-    "color": "#084793",
-    "to": "/kategori/ev-ve-yasam"
-  },
-  {
-    "id": 13,
-    "title": "Minika Çocuk Kitapları",
-    "banner": "/images/banners/slide-13.webp",
-    "color": "#084793",
-    "to": {
-      "path": "/arama",
-      "query": {
-        "q": "Minika"
-      }
-    }
-  },
-  {
-    "id": 14,
-    "title": "Araç İçi Kameralar",
-    "banner": "/images/banners/slide-14.webp",
-    "color": "#084793",
-    "to": {
-      "path": "/arama",
-      "query": {
-        "q": "Araç Kamera"
-      }
-    }
-  },
-  {
-    "id": 15,
-    "title": "Eğitim ve Sınav Kitapları",
-    "banner": "/images/banners/slide-15.webp",
-    "color": "#084793",
-    "to": "/kategori/egitim-kitaplari"
-  },
-  {
-    "id": 16,
-    "title": "Sony Kulaklıkları",
-    "banner": "/images/banners/slide-16.webp",
-    "color": "#084793",
-    "to": "/kategori/elektronik/sony"
-  },
-  {
-    "id": 4,
-    "title": "e-Kitaplarda %25 İndirim",
-    "banner": "/images/banners/slide-4.webp",
-    "color": "#084793",
-    "to": "/kategori/kitap/e-kitaplar"
-  },
-  {
-    "id": 17,
-    "title": "15 Temmuz Kitabı",
-    "banner": "/images/banners/slide-17.webp",
-    "color": "#084793",
-    "to": "/kategori/kitap"
+ {
+  "id": 3,
+  "title": "D&R Hediye Kartı",
+  "banner": "",
+  "color": "#c8102e",
+  "to": "/sayfa/hediye-karti"
+ },
+ {
+  "id": 2,
+  "title": "Troy ile 200 TL İndirim",
+  "banner": "",
+  "color": "#0d3b75",
+  "to": "/sayfa/troy-indirim"
+ },
+ {
+  "id": 1,
+  "title": "Yılbaşına Özel Stanley Ürünleri",
+  "banner": "",
+  "color": "#b3001b",
+  "to": "/kategori/spor-outdoor/stanley"
+ },
+ {
+  "id": 5,
+  "title": "Can Yayın Grubunda %40 İndirim",
+  "banner": "",
+  "color": "#c62828",
+  "to": {
+   "path": "/arama",
+   "query": {
+    "q": "Can Yayınları"
+   }
   }
+ },
+ {
+  "id": 6,
+  "title": "En Yeni PlayStation Ürünleri",
+  "banner": "",
+  "color": "#003791",
+  "to": "/kategori/oyun-konsol"
+ },
+ {
+  "id": 7,
+  "title": "Epsilon Yayın Grubunda %40",
+  "banner": "",
+  "color": "#084793",
+  "to": {
+   "path": "/arama",
+   "query": {
+    "q": "Epsilon"
+   }
+  }
+ },
+ {
+  "id": 8,
+  "title": "Kutu Oyunlarında Yılbaşı Fırsatı",
+  "banner": "",
+  "color": "#084793",
+  "to": "/kategori/hobi-oyuncak/kutu-oyunlari"
+ },
+ {
+  "id": 9,
+  "title": "Doğan Çocukta %35",
+  "banner": "",
+  "color": "#084793",
+  "to": {
+   "path": "/arama",
+   "query": {
+    "q": "Doğan Çocuk"
+   }
+  }
+ },
+ {
+  "id": 10,
+  "title": "Tüm Oyuncaklarda %25",
+  "banner": "",
+  "color": "#084793",
+  "to": "/kategori/hobi-oyuncak"
+ },
+ {
+  "id": 11,
+  "title": "Seçili 3 Kitap 250 TL",
+  "banner": "",
+  "color": "#084793",
+  "to": "/kategori/kitap/3-kitap-250-tl"
+ },
+ {
+  "id": 12,
+  "title": "Ev Yaşam Ürünlerinde %50",
+  "banner": "",
+  "color": "#084793",
+  "to": "/kategori/ev-ve-yasam"
+ },
+ {
+  "id": 13,
+  "title": "Minika Çocuk Kitapları",
+  "banner": "",
+  "color": "#084793",
+  "to": {
+   "path": "/arama",
+   "query": {
+    "q": "Minika"
+   }
+  }
+ },
+ {
+  "id": 14,
+  "title": "Araç İçi Kameralar",
+  "banner": "",
+  "color": "#084793",
+  "to": {
+   "path": "/arama",
+   "query": {
+    "q": "Araç Kamera"
+   }
+  }
+ },
+ {
+  "id": 15,
+  "title": "Eğitim ve Sınav Kitapları",
+  "banner": "",
+  "color": "#084793",
+  "to": "/kategori/egitim-kitaplari"
+ },
+ {
+  "id": 16,
+  "title": "Sony Kulaklıkları",
+  "banner": "",
+  "color": "#084793",
+  "to": "/kategori/elektronik/sony"
+ },
+ {
+  "id": 4,
+  "title": "e-Kitaplarda %25 İndirim",
+  "banner": "",
+  "color": "#084793",
+  "to": "/kategori/kitap/e-kitaplar"
+ },
+ {
+  "id": 17,
+  "title": "15 Temmuz Kitabı",
+  "banner": "",
+  "color": "#084793",
+  "to": "/kategori/kitap"
+ }
 ]

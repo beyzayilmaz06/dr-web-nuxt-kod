@@ -1,0 +1,100 @@
+[
+ {
+  "slug": "samsung",
+  "name": "Samsung",
+  "type": "brand",
+  "description": "Telefon, tablet ve akıllı saatlerde öne çıkan elektronik markası.",
+  "color": "#1428a0"
+ },
+ {
+  "slug": "philips",
+  "name": "Philips",
+  "type": "brand",
+  "description": "Küçük ev aletleri ve kişisel bakım ürünleri.",
+  "color": "#0b5ed7"
+ },
+ {
+  "slug": "faber-castell",
+  "name": "Faber-Castell",
+  "type": "brand",
+  "description": "Kalem, boya ve sanat malzemelerinde köklü marka.",
+  "color": "#00703c"
+ },
+ {
+  "slug": "jbl",
+  "name": "JBL",
+  "type": "brand",
+  "description": "Kulaklık ve taşınabilir hoparlörler.",
+  "color": "#ff3300"
+ },
+ {
+  "slug": "tefal",
+  "name": "Tefal",
+  "type": "brand",
+  "description": "Mutfak ve ev aletleri.",
+  "color": "#c8102e"
+ },
+ {
+  "slug": "barbie",
+  "name": "Barbie",
+  "type": "brand",
+  "description": "Oyuncak bebekler ve aksesuarları.",
+  "color": "#e0218a"
+ },
+ {
+  "slug": "hot-wheels",
+  "name": "Hot Wheels",
+  "type": "brand",
+  "description": "Oyuncak arabalar ve yarış pistleri.",
+  "color": "#ff6a13"
+ },
+ {
+  "slug": "sony",
+  "name": "Sony",
+  "type": "brand",
+  "description": "Ses sistemleri ve oyun konsolları.",
+  "color": "#111111"
+ },
+ {
+  "slug": "victorinox",
+  "name": "Victorinox",
+  "type": "brand",
+  "description": "Çakılar, termoslar ve outdoor ürünleri.",
+  "color": "#d52b1e"
+ },
+ {
+  "slug": "havit",
+  "name": "Havit",
+  "type": "brand",
+  "description": "Bilgisayar ve oyuncu aksesuarları.",
+  "color": "#222c3c"
+ },
+ {
+  "slug": "is-bankasi-kultur-yayinlari",
+  "name": "İş Bankası Kültür Yayınları",
+  "type": "publisher",
+  "description": "Hasan Âli Yücel Klasikler dizisiyle tanınan yayınevi.",
+  "color": "#003b7a"
+ },
+ {
+  "slug": "yapi-kredi-yayinlari",
+  "name": "Yapı Kredi Yayınları",
+  "type": "publisher",
+  "description": "Edebiyat, sanat ve düşünce kitapları.",
+  "color": "#00539b"
+ },
+ {
+  "slug": "kronik-kitap",
+  "name": "Kronik Kitap",
+  "type": "publisher",
+  "description": "Tarih ve araştırma kitapları.",
+  "color": "#7b1f1f"
+ },
+ {
+  "slug": "profil-kitap",
+  "name": "Profil Kitap",
+  "type": "publisher",
+  "description": "Popüler bilim, tarih ve kişisel gelişim.",
+  "color": "#e65100"
+ }
+]

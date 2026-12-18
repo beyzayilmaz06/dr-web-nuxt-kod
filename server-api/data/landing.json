@@ -1,1216 +1,1216 @@
 {
-  "_aciklama": "Ana kategori giriş sayfaları (dr.com.tr/kategori/... düzenine göre). Banner görselleri yerine metinli renkli kutular var; 'pick' alanı kutuda gösterilecek ürün görselini seçer (catalog tags veya arama kelimesi). Orijinal banner görseli eklenirse 'image' alanına /images/banners/... yazılır.",
-  "kitap": {
-    "cats": [
-      [
-        "Edebiyat",
-        "/kategori/kitap/edebiyat"
-      ],
-      [
-        "Çocuk ve Gençlik",
-        "/kategori/kitap/cocuk-ve-genclik"
-      ],
-      [
-        "Başvuru",
-        "/kategori/kitap/kisisel-gelisim"
-      ],
-      [
-        "Eğitim ve Sınav Kitapları",
-        "/kategori/egitim-kitaplari"
-      ],
-      [
-        "Araştırma - Tarih",
-        "/kategori/kitap/arastirma-tarih"
-      ],
-      [
-        "Foreign Languages",
-        "/kategori/yabanci-dilde-kitaplar"
-      ],
-      [
-        "Din Tasavvuf",
-        "/kategori/kitap/din-tasavvuf"
-      ],
-      [
-        "Felsefe",
-        "/kategori/kitap/felsefe"
-      ],
-      [
-        "Sanat - Tasarım",
-        "/kategori/kitap/sanat-tasarim"
-      ],
-      [
-        "Bilim",
-        "/kategori/kitap/bilim"
-      ],
-      [
-        "Hobi",
-        "/kategori/kitap/hobi"
-      ],
-      [
-        "Çizgi Roman",
-        "/kategori/kitap/cizgi-roman"
-      ],
-      [
-        "Manga",
-        "/kategori/kitap/manga"
-      ],
-      [
-        "Mizah",
-        "/kategori/kitap/mizah"
-      ],
-      [
-        "Prestij Kitapları",
-        "/kategori/kitap/indirimli-kitap-setleri"
-      ]
-    ],
-    "featured": [
-      [
-        "Çocuk/Gençlik",
-        "/kategori/cocuk-kitaplari",
-        "cocuk-kitaplari/genclik-10-yas"
-      ],
-      [
-        "Ders/Sınav",
-        "/kategori/egitim-kitaplari",
-        "egitim-kitaplari/kpss"
-      ],
-      [
-        "Yabancı Dil",
-        "/kategori/yabanci-dilde-kitaplar",
-        "kitap/cok-satan-ingilizce-kitaplar"
-      ],
-      [
-        "Roman",
-        "/kategori/kitap/roman",
-        "kitap/roman"
-      ],
-      [
-        "Kişisel Gelişim",
-        "/kategori/kitap/kisisel-gelisim",
-        "kitap/kisisel-gelisim"
-      ],
-      [
-        "Manga",
-        "/kategori/kitap/manga",
-        "kitap/manga"
-      ],
-      [
-        "Çizgi Roman",
-        "/kategori/kitap/cizgi-roman",
-        "kitap/cizgi-roman"
-      ]
-    ],
-    "slides": [
-      [
-        "Destek Yayın Grubunda",
-        "%40'a varan indirim",
-        "/arama?q=Destek",
-        "#f2c200",
-        "q:Destek"
-      ],
-      [
-        "Kronik Kitap'ta",
-        "%40 indirim",
-        "/arama?q=Kronik",
-        "#1f3a5f",
-        "q:Kronik"
-      ],
-      [
-        "Can Yayın Grubunda",
-        "%40 indirim",
-        "/arama?q=Can Yayınları",
-        "#c62828",
-        "q:Can Yayınları",
-        "/images/banners/slide-5.webp"
-      ],
-      [
-        "Alfa Yayın Grubunda",
-        "Sepette %35 indirim",
-        "/arama?q=Alfa",
-        "#0d47a1",
-        "q:Alfa"
-      ],
-      [
-        "Athica Yayınlarında",
-        "%37 indirim",
-        "/arama?q=Athica",
-        "#4a148c",
-        "q:Athica"
-      ],
-      [
-        "Tudem Yayın Grubunda",
-        "%35'e varan indirim",
-        "/arama?q=Tudem",
-        "#2e7d32",
-        "q:Tudem"
-      ]
-    ],
-    "wide": [
-      [
-        "Doğan Hızlan Kitapları",
-        "Usta kalemden seçkiler",
-        "/kategori/kitap/edebiyat",
-        "#263238",
-        "kitap/edebiyat"
-      ],
-      [
-        "Seçili Yayınevlerinde 3 Kitap 250 TL",
-        "Çok al az öde",
-        "/kategori/kitap/3-kitap-250-tl",
-        "#b71c1c",
-        "kitap/3-kitap-250-tl"
-      ]
-    ],
-    "sections": [
-      [
-        "Haftanın Öne Çıkan Kitapları",
-        "/kategori/kitap/son-1-ayda-cikmis-kitaplar",
-        "kitap/son-1-ayda-cikmis-kitaplar"
-      ]
-    ],
-    "tiles": [
-      [
-        "Çok Satan İngilizce Kitaplarda Özel Fiyatlar",
-        "/kategori/kitap/cok-satan-ingilizce-kitaplar",
-        "#0d47a1",
-        "kitap/cok-satan-ingilizce-kitaplar"
-      ],
-      [
-        "0'dan Başlayan Eğitim Serilerinde Avantajlı Fiyatlar",
-        "/kategori/egitim-kitaplari/universiteye-hazirlik",
-        "#6a1b9a",
-        "egitim-kitaplari/universiteye-hazirlik"
-      ],
-      [
-        "Eğitim ve Sınav Kitaplarında 150 TL İndirim",
-        "/kategori/egitim-kitaplari",
-        "#1565c0",
-        "egitim-kitaplari/kpss"
-      ],
-      [
-        "İthal Kitaplarda %40 İndirim",
-        "/kategori/yabanci-dilde-kitaplar/ithal-kitaplarda-40-a-varan-indirim",
-        "#e65100",
-        "yabanci-dilde-kitaplar/ithal-kitaplarda-40-a-varan-indirim"
-      ],
-      [
-        "Seçili 3 Kitap 250 TL",
-        "/kategori/kitap/3-kitap-250-tl",
-        "#c62828",
-        "kitap/3-kitap-250-tl"
-      ],
-      [
-        "Ebeveynler İçin Çocuk Psikolojisi",
-        "/kategori/cocuk-kitaplari/cocuk-gelisim-kitaplari",
-        "#00838f",
-        "cocuk-kitaplari/cocuk-gelisim-kitaplari"
-      ],
-      [
-        "Ünlülerin Yazdığı Çocuk Kitapları",
-        "/kategori/cocuk-kitaplari/okul-cagi-6-10-yas",
-        "#ad1457",
-        "cocuk-kitaplari/okul-cagi-6-10-yas"
-      ],
-      [
-        "Dizilere Uyarlanmış Kitapları Keşfet",
-        "/kategori/kitap/roman",
-        "#37474f",
-        "kitap/roman"
-      ],
-      [
-        "Ünlü İsimlerin Kaleminden Kitaplar",
-        "/kategori/kitap/yazar-imzali-kitaplar",
-        "#5d4037",
-        "kitap/yazar-imzali-kitaplar"
-      ],
-      [
-        "İngilizce Çocuk Kitaplarında %30 İndirim",
-        "/kategori/yabanci-dilde-kitaplar/cocuk-ve-genclik",
-        "#2e7d32",
-        "yabanci-dilde-kitaplar/100-tl-alti-kitaplar"
-      ],
-      [
-        "İthal Kitaplarda Sabit Fiyatlar",
-        "/kategori/yabanci-dilde-kitaplar/100-tl-alti-kitaplar",
-        "#f9a825",
-        "yabanci-dilde-kitaplar/ingilizce-kitaplar"
-      ],
-      [
-        "Taschen Yayınevinde 2.ye %40",
-        "/kategori/yabanci-dilde-kitaplar/tarih-politika",
-        "#212121",
-        "yabanci-dilde-kitaplar/tarih-politika"
-      ]
-    ],
-    "lists": [
-      [
-        "Sizin İçin Seçtiğimiz Kitaplar",
-        "/kategori/kitap/roman",
-        "forYou"
-      ],
-      [
-        "Çok Satan Kitaplar",
-        "/kategori/kitap/cok-satanlar",
-        "popular"
-      ],
-      [
-        "En Yeniler",
-        "/kategori/kitap/yeni-cikanlar",
-        "newest"
-      ]
-    ]
-  },
-  "elektronik": {
-    "cats": [
-      [
-        "Ev Elektroniği",
-        "/kategori/elektronik/bluetooth-hoparlor"
-      ],
-      [
-        "Foto & Kamera",
-        "/kategori/elektronik/foto-kamera-ve-aksesuarlari"
-      ],
-      [
-        "Tablet & PC Aksesuarları",
-        "/kategori/elektronik/tablet-pc-aksesuarlari"
-      ],
-      [
-        "Oyun & Konsol",
-        "/kategori/oyun-konsol"
-      ],
-      [
-        "Telefon Aksesuarları",
-        "/kategori/elektronik/cep-telefonu-aksesuarlari"
-      ],
-      [
-        "Küçük Ev Aletleri",
-        "/kategori/ev-ve-yasam/kucuk-ev-aletleri"
-      ],
-      [
-        "Giyilebilir Teknoloji",
-        "/kategori/elektronik/giyilebilir-teknolojiler"
-      ],
-      [
-        "Kişisel Bakım & Sağlık",
-        "/kategori/ev-ve-yasam/kisisel-bakim"
-      ],
-      [
-        "Kobo E-kitap Okuyucular",
-        "/kategori/elektronik/e-kitap-okuyucular"
-      ],
-      [
-        "Isıtma ve Soğutma",
-        "/kategori/elektronik/akilli-ev-sistemleri"
-      ],
-      [
-        "Outdoor",
-        "/kategori/spor-outdoor/outdoor-urunler"
-      ],
-      [
-        "Telefon",
-        "/kategori/elektronik/cep-telefonlari"
-      ]
-    ],
-    "featured": [
-      [
-        "Akıllı Saatler",
-        "/kategori/elektronik/akilli-saatler",
-        "elektronik/akilli-saatler"
-      ],
-      [
-        "Küçük Ev Aletleri",
-        "/kategori/ev-ve-yasam/kucuk-ev-aletleri",
-        "ev-ve-yasam/kucuk-ev-aletleri"
-      ],
-      [
-        "Taşınabilir Şarj Cihazları",
-        "/kategori/elektronik/cep-telefonu-aksesuarlari",
-        "q:Powerbank"
-      ],
-      [
-        "Kulaklıklar",
-        "/kategori/elektronik/kulakliklar",
-        "elektronik/kulakliklar"
-      ],
-      [
-        "Kobo E-Kitap",
-        "/kategori/elektronik/e-kitap-okuyucular",
-        "elektronik/e-kitap-okuyucular"
-      ],
-      [
-        "Foto & Kamera",
-        "/kategori/elektronik/foto-kamera-ve-aksesuarlari",
-        "q:Instax"
-      ],
-      [
-        "Kahve Makineleri",
-        "/arama?q=Kahve Makinesi",
-        "q:Kahve Makinesi"
-      ]
-    ],
-    "slides": [
-      [
-        "En Yeni PlayStation Ürünleri",
-        "Seni bekliyor!",
-        "/arama?q=Sony",
-        "#003791",
-        "q:Playstation",
-        "/images/banners/slide-6.webp"
-      ],
-      [
-        "Sony Kulaklıkları Keşfet!",
-        "Sesin en net hali",
-        "/arama?q=Sony",
-        "#111111",
-        "q:DualSense"
-      ],
-      [
-        "Taşınabilir Şarj Cihazları",
-        "Her an dolu batarya",
-        "/kategori/elektronik/cep-telefonu-aksesuarlari",
-        "#00695c",
-        "q:Powerbank"
-      ],
-      [
-        "Kärcher Şimdi D&R'da",
-        "Keşfet",
-        "/arama?q=Karcher",
-        "#f9c000",
-        "q:Karcher"
-      ],
-      [
-        "Elektrikli Scooterlar",
-        "Şehirde özgürce dolaş",
-        "/kategori/elektronik/elektrikli-scooterlar",
-        "#212121",
-        "elektronik/elektrikli-scooterlar"
-      ],
-      [
-        "Akıllı Saatler",
-        "Sağlığın bileğinde",
-        "/kategori/elektronik/akilli-saatler",
-        "#1a237e",
-        "elektronik/akilli-saatler"
-      ]
-    ],
-    "four": [
-      [
-        "Segway Scooterlar",
-        "Yeni sezon modelleri",
-        "/arama?q=SEGWAY",
-        "#263238",
-        "q:SEGWAY"
-      ],
-      [
-        "Şarj Aksesuarları",
-        "",
-        "/kategori/elektronik/cep-telefonu-aksesuarlari",
-        "#ef6c00",
-        "q:Powerbank"
-      ],
-      [
-        "Instax ile her karede renkli bir anı!",
-        "",
-        "/kategori/elektronik/foto-kamera-ve-aksesuarlari",
-        "#e91e63",
-        "q:Instax"
-      ],
-      [
-        "Direksiyon Setleri ve Konsol Aksesuarları",
-        "",
-        "/kategori/oyun-konsol/oyun-aksesuarlari",
-        "#1565c0",
-        "oyun-konsol/oyun-aksesuarlari"
-      ]
-    ],
-    "lists": [
-      [
-        "Elektronik",
-        "/kategori/elektronik/cok-satanlar",
-        "category",
-        "Teknolojinin en yenisi",
-        "#0d47a1"
-      ],
-      [
-        "Sizin İçin Seçtiğimiz Elektronik Ürünler",
-        "/kategori/elektronik/yeni-gelenler",
-        "forYou",
-        "Sizin için seçtik",
-        "#37474f"
-      ],
-      [
-        "Çok Satanlar",
-        "/kategori/elektronik/cok-satanlar",
-        "popular",
-        "En çok tercih edilenler",
-        "#b71c1c"
-      ],
-      [
-        "En Yeniler",
-        "/kategori/elektronik/yeni-gelenler",
-        "newest"
-      ]
-    ]
-  },
-  "hobi-oyuncak": {
-    "cats": [
-      [
-        "Puzzlelar",
-        "/kategori/hobi-oyuncak/puzzlelar"
-      ],
-      [
-        "Hobi",
-        "/kategori/hobi-oyuncak/maketler"
-      ],
-      [
-        "Oyuncaklar",
-        "/kategori/hobi-oyuncak/erkek-cocuk-oyuncaklari"
-      ],
-      [
-        "Birleştir Oyna Setler",
-        "/kategori/hobi-oyuncak/yapi-oyuncaklari"
-      ],
-      [
-        "Figürler",
-        "/kategori/hobi-oyuncak/figurler"
-      ],
-      [
-        "Eğitim Oyuncakları",
-        "/kategori/hobi-oyuncak/egitici-oyuncaklar"
-      ],
-      [
-        "Kutu Oyunları",
-        "/kategori/hobi-oyuncak/kutu-oyunlari"
-      ],
-      [
-        "Hobi & Oyuncak Diğer",
-        "/kategori/hobi-oyuncak/model-tasitlar"
-      ],
-      [
-        "İlk Yaş Oyuncakları",
-        "/kategori/hobi-oyuncak/peluslar"
-      ],
-      [
-        "Akıllı Oyuncaklar",
-        "/kategori/hobi-oyuncak/kiz-cocuk-oyuncaklari"
-      ],
-      [
-        "Uzaktan Kumandalı Araçlar",
-        "/kategori/hobi-oyuncak/uzaktan-kumandali-araclar"
-      ],
-      [
-        "Bahçe ve Yaz Oyuncakları",
-        "/kategori/hobi-oyuncak/nerf"
-      ]
-    ],
-    "featured": [
-      [
-        "Kutu Oyunları",
-        "/kategori/hobi-oyuncak/kutu-oyunlari",
-        "hobi-oyuncak/kutu-oyunlari"
-      ],
-      [
-        "Figürler",
-        "/kategori/hobi-oyuncak/figurler",
-        "hobi-oyuncak/figurler"
-      ],
-      [
-        "Bebekler",
-        "/kategori/hobi-oyuncak/oyuncak-bebekler",
-        "hobi-oyuncak/oyuncak-bebekler"
-      ],
-      [
-        "Puzzlelar",
-        "/kategori/hobi-oyuncak/puzzlelar",
-        "hobi-oyuncak/puzzlelar"
-      ],
-      [
-        "Legolar",
-        "/kategori/hobi-oyuncak/lego",
-        "hobi-oyuncak/lego"
-      ],
-      [
-        "Peluş Oyuncaklar",
-        "/kategori/hobi-oyuncak/peluslar",
-        "hobi-oyuncak/peluslar"
-      ],
-      [
-        "Oyun Hamurları",
-        "/kategori/hobi-oyuncak/oyun-hamurlari",
-        "hobi-oyuncak/play-doh"
-      ]
-    ],
-    "slides": [
-      [
-        "Tüm Kutu Oyunlarında",
-        "%40 indirim",
-        "/kategori/hobi-oyuncak/kutu-oyunlari",
-        "#c62828",
-        "hobi-oyuncak/kutu-oyunlari"
-      ],
-      [
-        "Peluş Oyuncaklarda",
-        "Yılbaşına özel fiyatlar",
-        "/kategori/hobi-oyuncak/peluslar",
-        "#ad1457",
-        "hobi-oyuncak/peluslar"
-      ],
-      [
-        "Puzzlelarda",
-        "Yılbaşına özel fiyatlar",
-        "/kategori/hobi-oyuncak/puzzlelar",
-        "#1565c0",
-        "hobi-oyuncak/puzzlelar"
-      ],
-      [
-        "Tüm Oyuncaklarda",
-        "%25 indirim",
-        "/kategori/hobi-oyuncak/yeni-gelenler",
-        "#f9a825",
-        "hobi-oyuncak/lego"
-      ],
-      [
-        "Oyuncak Figürlerde",
-        "%25 indirim",
-        "/kategori/hobi-oyuncak/figurler",
-        "#4a148c",
-        "hobi-oyuncak/figurler"
-      ],
-      [
-        "Mini GT Koleksiyon",
-        "Yeni modeller",
-        "/arama?q=Mini GT",
-        "#212121",
-        "q:Mini GT"
-      ]
-    ],
-    "three": [
-      [
-        "İlk Yaş Oyuncakları",
-        "/kategori/hobi-oyuncak/peluslar",
-        "#fde2e4",
-        "hobi-oyuncak/peluslar"
-      ],
-      [
-        "Kutu Oyunları",
-        "/kategori/hobi-oyuncak/kutu-oyunlari",
-        "#e3f2fd",
-        "hobi-oyuncak/kutu-oyunlari"
-      ],
-      [
-        "Oyuncak Bebekler",
-        "/kategori/hobi-oyuncak/oyuncak-bebekler",
-        "#fff3e0",
-        "hobi-oyuncak/oyuncak-bebekler"
-      ]
-    ],
-    "three2": [
-      [
-        "Uzaktan Kumandalı Araçlar",
-        "/kategori/hobi-oyuncak/uzaktan-kumandali-araclar",
-        "#e8f5e9",
-        "hobi-oyuncak/uzaktan-kumandali-araclar"
-      ],
-      [
-        "Eğitici Oyunlar",
-        "/kategori/hobi-oyuncak/egitici-oyuncaklar",
-        "#fffde7",
-        "hobi-oyuncak/egitici-oyuncaklar"
-      ],
-      [
-        "Oyun Hamurları",
-        "/kategori/hobi-oyuncak/oyun-hamurlari",
-        "#f3e5f5",
-        "hobi-oyuncak/play-doh"
-      ]
-    ],
-    "lists": [
-      [
-        "Oyuncak",
-        "/kategori/hobi-oyuncak/lego",
-        "category",
-        "Parçaları Birleştir, Eğlenceyi Başlat",
-        "#f9a825"
-      ],
-      [
-        "Sizin İçin Seçtiğimiz Oyuncaklar",
-        "/kategori/hobi-oyuncak/yeni-gelenler",
-        "forYou",
-        "Sizin için seçtik",
-        "#c62828"
-      ],
-      [
-        "Çok Satanlar",
-        "/kategori/hobi-oyuncak/cok-satanlar",
-        "popular",
-        "En çok tercih edilenler",
-        "#1565c0"
-      ],
-      [
-        "En Yeniler",
-        "/kategori/hobi-oyuncak/yeni-gelenler",
-        "newest"
-      ]
-    ]
-  },
-  "ofis-kirtasiye": {
-    "cats": [
-      [
-        "Kalemler",
-        "/kategori/ofis-kirtasiye/kalemler"
-      ],
-      [
-        "Çantalar & Mataralar",
-        "/kategori/ofis-kirtasiye/termos-ve-mataralar"
-      ],
-      [
-        "Defterler",
-        "/kategori/ofis-kirtasiye/defterler"
-      ],
-      [
-        "Organizasyon Ürünleri",
-        "/kategori/ofis-kirtasiye/okul-defterleri"
-      ],
-      [
-        "Sanatsal Malzemeler",
-        "/kategori/ofis-kirtasiye/sulu-boyalar"
-      ],
-      [
-        "Boya ve Resim Malzemeleri",
-        "/kategori/ofis-kirtasiye/boya-ve-resim-malzemeleri"
-      ],
-      [
-        "Ofis Teknolojileri",
-        "/kategori/ofis-kirtasiye/ofis-teknolojileri"
-      ],
-      [
-        "Masaüstü Gereçleri",
-        "/kategori/ofis-kirtasiye/kalem-kutusu"
-      ],
-      [
-        "Kırtasiye Setleri",
-        "/kategori/ofis-kirtasiye/kuru-boyalar"
-      ],
-      [
-        "Yazı Tahtası & Çalışma Masası",
-        "/kategori/ofis-kirtasiye/pastel-boyalar"
-      ],
-      [
-        "Dürbün, Mikroskop, Teleskop",
-        "/kategori/ofis-kirtasiye/canson"
-      ],
-      [
-        "Kağıt Ürünleri",
-        "/kategori/ofis-kirtasiye/canson"
-      ],
-      [
-        "Ofis Mobilyaları",
-        "/kategori/ofis-kirtasiye/ofis-teknolojileri"
-      ]
-    ],
-    "featured": [
-      [
-        "Okul Çantaları",
-        "/kategori/ofis-kirtasiye/ilk-ve-ortaokul-cantalari",
-        "ofis-kirtasiye/ilk-ve-ortaokul-cantalari"
-      ],
-      [
-        "Defterler",
-        "/kategori/ofis-kirtasiye/defterler",
-        "ofis-kirtasiye/defterler"
-      ],
-      [
-        "Kalemler",
-        "/kategori/ofis-kirtasiye/kalemler",
-        "ofis-kirtasiye/kalemler"
-      ],
-      [
-        "Boya Kalemleri",
-        "/kategori/ofis-kirtasiye/kuru-boyalar",
-        "ofis-kirtasiye/kuru-boyalar"
-      ],
-      [
-        "Ajandalar",
-        "/kategori/ofis-kirtasiye/okul-defterleri",
-        "ofis-kirtasiye/okul-defterleri"
-      ],
-      [
-        "Prestij Kalemler",
-        "/kategori/ofis-kirtasiye/rotring",
-        "ofis-kirtasiye/rotring"
-      ],
-      [
-        "Sanatsal Malzemeler",
-        "/kategori/ofis-kirtasiye/sulu-boyalar",
-        "ofis-kirtasiye/sulu-boyalar"
-      ]
-    ],
-    "slides": [
-      [
-        "Belmil Çantalarında",
-        "ve kalem kutularında özel fiyatlar!",
-        "/arama?q=Belmil",
-        "#00897b",
-        "q:Belmil"
-      ],
-      [
-        "Okul Çantalarında",
-        "%30 indirim",
-        "/kategori/ofis-kirtasiye/ilk-ve-ortaokul-cantalari",
-        "#1565c0",
-        "ofis-kirtasiye/ilk-ve-ortaokul-cantalari"
-      ],
-      [
-        "Kırtasiye Ürünlerinde",
-        "%40'a varan indirim",
-        "/kategori/ofis-kirtasiye/cok-satanlar",
-        "#c62828",
-        "ofis-kirtasiye/kalemler"
-      ],
-      [
-        "Faber-Castell Ürünlerinde",
-        "%30 indirim",
-        "/kategori/ofis-kirtasiye/faber-castell",
-        "#1b5e20",
-        "ofis-kirtasiye/faber-castell"
-      ],
-      [
-        "Tüm Eastpak Çantalarda",
-        "%30 indirim",
-        "/arama?q=Eastpak",
-        "#212121",
-        "q:Eastpak"
-      ],
-      [
-        "Prestij Kalemlerde",
-        "%40 indirim",
-        "/kategori/ofis-kirtasiye/rotring",
-        "#4e342e",
-        "ofis-kirtasiye/rotring"
-      ]
-    ],
-    "three": [
-      [
-        "Okul Çantaları",
-        "/kategori/ofis-kirtasiye/ilk-ve-ortaokul-cantalari",
-        "#e3f2fd",
-        "ofis-kirtasiye/ilk-ve-ortaokul-cantalari"
-      ],
-      [
-        "Sanatsal Malzemeler",
-        "/kategori/ofis-kirtasiye/sulu-boyalar",
-        "#fce4ec",
-        "ofis-kirtasiye/sulu-boyalar"
-      ],
-      [
-        "Boya ve Resim Malzemeleri",
-        "/kategori/ofis-kirtasiye/boya-ve-resim-malzemeleri",
-        "#fff8e1",
-        "ofis-kirtasiye/boya-ve-resim-malzemeleri"
-      ]
-    ],
-    "three2": [
-      [
-        "Pusula, Büyüteç, Mikroskop",
-        "/kategori/ofis-kirtasiye/kalem-kutusu",
-        "#ede7f6",
-        "ofis-kirtasiye/kalem-kutusu"
-      ],
-      [
-        "Ofis Teknolojileri",
-        "/kategori/ofis-kirtasiye/ofis-teknolojileri",
-        "#e0f2f1",
-        "ofis-kirtasiye/ofis-teknolojileri"
-      ],
-      [
-        "Kırtasiye Setleri",
-        "/kategori/ofis-kirtasiye/kuru-boyalar",
-        "#fbe9e7",
-        "ofis-kirtasiye/kuru-boyalar"
-      ]
-    ],
-    "lists": [
-      [
-        "Kırtasiye",
-        "/kategori/ofis-kirtasiye/cok-satanlar",
-        "category",
-        "Okula hazır mısın?",
-        "#1565c0"
-      ],
-      [
-        "Sizin İçin Seçtiğimiz Kırtasiye Ürünleri",
-        "/kategori/ofis-kirtasiye/yeni-gelenler",
-        "forYou",
-        "Sizin için seçtik",
-        "#00897b"
-      ],
-      [
-        "Çok Satanlar",
-        "/kategori/ofis-kirtasiye/cok-satanlar",
-        "popular",
-        "En çok tercih edilenler",
-        "#c62828"
-      ],
-      [
-        "En Yeniler",
-        "/kategori/ofis-kirtasiye/yeni-gelenler",
-        "newest"
-      ]
-    ]
-  },
-  "ev-ve-yasam": {
-    "cats": [
-      [
-        "Kişisel Bakım",
-        "/kategori/ev-ve-yasam/kisisel-bakim"
-      ],
-      [
-        "Dekorasyon Ürünleri",
-        "/kategori/ev-ve-yasam/dekorasyon-urunleri"
-      ],
-      [
-        "Mutfak Ürünleri",
-        "/kategori/ev-ve-yasam/mutfak-urunleri"
-      ],
-      [
-        "Kişisel Aksesuarlar",
-        "/kategori/ev-ve-yasam/kisisel-aksesuarlar"
-      ],
-      [
-        "Anne & Bebek",
-        "/kategori/ev-ve-yasam/anne-ve-bebek"
-      ],
-      [
-        "Pet Shop",
-        "/kategori/ev-ve-yasam/pet-shop"
-      ],
-      [
-        "Parti ve Süslemeler",
-        "/kategori/ev-ve-yasam/parti-ve-suslemeler"
-      ],
-      [
-        "Tekstil Ürünleri",
-        "/kategori/ev-ve-yasam/tekstil-urunleri"
-      ],
-      [
-        "Yılbaşı Ürünleri",
-        "/kategori/ev-ve-yasam/parti-ve-suslemeler"
-      ],
-      [
-        "Müzik Kutuları",
-        "/kategori/ev-ve-yasam/dekorasyon-urunleri"
-      ]
-    ],
-    "slides": [
-      [
-        "Yılbaşına Özel Parfümler",
-        "Sevdiklerine en güzel hediye",
-        "/kategori/ev-ve-yasam/parfum",
-        "#880e4f",
-        "ev-ve-yasam/parfum"
-      ],
-      [
-        "Ev & Yaşam Ürünlerinde",
-        "%50'ye varan indirim",
-        "/kategori/ev-ve-yasam/cok-satanlar",
-        "#c62828",
-        "ev-ve-yasam/mutfak-urunleri"
-      ],
-      [
-        "Sevimli Figürler, Renkli Dokunuşlar",
-        "",
-        "/kategori/ev-ve-yasam/dekorasyon-urunleri",
-        "#6a1b9a",
-        "ev-ve-yasam/dekorasyon-urunleri"
-      ],
-      [
-        "Anne & Bebek Ürünleri",
-        "",
-        "/kategori/ev-ve-yasam/anne-ve-bebek",
-        "#4fc3f7",
-        "ev-ve-yasam/anne-ve-bebek"
-      ]
-    ],
-    "four": [
-      [
-        "Anne & Bebek",
-        "Bebeğiniz için her şey",
-        "/kategori/ev-ve-yasam/anne-ve-bebek",
-        "#81d4fa",
-        "ev-ve-yasam/anne-ve-bebek"
-      ],
-      [
-        "Mutfak Ürünleri",
-        "",
-        "/kategori/ev-ve-yasam/mutfak-urunleri",
-        "#ffb74d",
-        "ev-ve-yasam/tencereler-ve-tavalar"
-      ],
-      [
-        "Küçük Ev Aletleri",
-        "",
-        "/kategori/ev-ve-yasam/kucuk-ev-aletleri",
-        "#90a4ae",
-        "ev-ve-yasam/kucuk-ev-aletleri"
-      ],
-      [
-        "Stanley ile her yolculuk sıcak",
-        "",
-        "/kategori/ev-ve-yasam/stanley",
-        "#2e7d32",
-        "ev-ve-yasam/stanley"
-      ]
-    ],
-    "lists": [
-      [
-        "Ev ve Yaşam",
-        "/kategori/ev-ve-yasam/cok-satanlar",
-        "category"
-      ],
-      [
-        "Sizin İçin Seçtiğimiz Ev ve Yaşam Ürünleri",
-        "/kategori/ev-ve-yasam/yeni-gelenler",
-        "forYou"
-      ],
-      [
-        "Çok Satanlar",
-        "/kategori/ev-ve-yasam/cok-satanlar",
-        "popular"
-      ],
-      [
-        "En Yeniler",
-        "/kategori/ev-ve-yasam/yeni-gelenler",
-        "newest"
-      ]
-    ]
-  },
-  "spor-outdoor": {
-    "cats": [
-      [
-        "Outdoor Ürünler",
-        "/kategori/spor-outdoor/outdoor-urunler"
-      ],
-      [
-        "Spor Malzemeleri",
-        "/kategori/spor-outdoor/spor-malzemeleri"
-      ],
-      [
-        "Spor Giyim",
-        "/kategori/spor-outdoor/spor-giyim"
-      ],
-      [
-        "Spor, Outdoor Diğer",
-        "/kategori/spor-outdoor/kamp-kampcilik"
-      ],
-      [
-        "Spor Ayakkabıları",
-        "/kategori/spor-outdoor/spor-giyim"
-      ]
-    ],
-    "slides": [
-      [
-        "Seçili Ürünlerde",
-        "%50'ye varan indirimi keşfet",
-        "/kategori/spor-outdoor/cok-satanlar",
-        "#c62828",
-        "spor-outdoor/spor-malzemeleri"
-      ],
-      [
-        "Asobu Termoslarda",
-        "Yeni sezon",
-        "/arama?q=Asobu",
-        "#00838f",
-        "q:Asobu"
-      ],
-      [
-        "Stanley",
-        "Yılbaşına özel",
-        "/kategori/spor-outdoor/stanley",
-        "#1b5e20",
-        "spor-outdoor/stanley"
-      ]
-    ],
-    "four": [
-      [
-        "Çelik Termoslar",
-        "Sıcak da soğuk da",
-        "/kategori/spor-outdoor/termoslar",
-        "#37474f",
-        "spor-outdoor/termoslar"
-      ],
-      [
-        "En İyi Kamp Ekipmanları",
-        "",
-        "/kategori/spor-outdoor/kamp-kampcilik",
-        "#5d4037",
-        "spor-outdoor/kamp-kampcilik"
-      ],
-      [
-        "Yaza Formda Gir",
-        "",
-        "/kategori/spor-outdoor/spor-malzemeleri",
-        "#ef6c00",
-        "spor-outdoor/spor-malzemeleri"
-      ],
-      [
-        "Termos & Mataralar",
-        "",
-        "/kategori/spor-outdoor/termoslar",
-        "#0277bd",
-        "spor-outdoor/outdoor-urunler"
-      ]
-    ],
-    "lists": [
-      [
-        "Sizin İçin Seçtiğimiz Ürünler",
-        "/kategori/spor-outdoor/yeni-gelenler",
-        "forYou"
-      ],
-      [
-        "Çok Satanlar",
-        "/kategori/spor-outdoor/cok-satanlar",
-        "popular"
-      ],
-      [
-        "En Yeniler",
-        "/kategori/spor-outdoor/yeni-gelenler",
-        "newest"
-      ]
-    ]
-  },
-  "muzik": {
-    "cats": [
-      [
-        "Yabancı Albümler",
-        "/kategori/muzik/yabanci-plaklar"
-      ],
-      [
-        "Yerli Albümler",
-        "/kategori/muzik/yerli-plaklar"
-      ],
-      [
-        "Müzik Aletleri",
-        "/kategori/muzik/telli-muzik-aletleri"
-      ],
-      [
-        "Bebek - Çocuk Müzikleri",
-        "/kategori/muzik/yerli-cd-ler"
-      ]
-    ],
-    "featured": [
-      [
-        "Türkçe Pop",
-        "/kategori/muzik/yerli-plaklar",
-        "muzik/sezen-aksu"
-      ],
-      [
-        "Türkçe Rock",
-        "/kategori/muzik/baris-manco",
-        "muzik/baris-manco"
-      ],
-      [
-        "Türk Sanat Müziği",
-        "/kategori/muzik/zeki-muren",
-        "muzik/zeki-muren"
-      ],
-      [
-        "Pop",
-        "/kategori/muzik/yabanci-plaklar",
-        "muzik/yabanci-plaklar"
-      ],
-      [
-        "Rock",
-        "/kategori/muzik/queen",
-        "muzik/queen"
-      ],
-      [
-        "Jazz",
-        "/kategori/muzik/yabanci-cd-ler",
-        "muzik/yabanci-plaklar"
-      ],
-      [
-        "Classic",
-        "/kategori/muzik/the-beatles",
-        "muzik/the-beatles"
-      ]
-    ],
-    "slides": [
-      [
-        "Renkli Plaklarda",
-        "%35 indirim",
-        "/kategori/muzik/renkli-plaklar",
-        "#6a1b9a",
-        "muzik/renkli-plaklar"
-      ],
-      [
-        "Plaklarda",
-        "%80'e varan indirim",
-        "/kategori/muzik/cok-satan-plaklar",
-        "#212121",
-        "muzik/cok-satan-plaklar"
-      ],
-      [
-        "Tüm CD'lerde",
-        "%35 indirim",
-        "/kategori/muzik/yerli-cd-ler",
-        "#c62828",
-        "muzik/yerli-cd-ler"
-      ],
-      [
-        "Aradığın Müzik Aletleri Burada",
-        "",
-        "/kategori/muzik/telli-muzik-aletleri",
-        "#1565c0",
-        "muzik/telli-muzik-aletleri"
-      ]
-    ],
-    "three": [
-      [
-        "En Yeni Plaklar",
-        "/kategori/muzik/yeni-cikan-plaklar",
-        "#ede7f6",
-        "muzik/yeni-cikan-plaklar"
-      ],
-      [
-        "Müzik Aletleri",
-        "/kategori/muzik/telli-muzik-aletleri",
-        "#e0f7fa",
-        "muzik/telli-muzik-aletleri"
-      ],
-      [
-        "Yerli & Yabancı Plaklar",
-        "/kategori/muzik/yerli-plaklar",
-        "#fff3e0",
-        "muzik/yerli-plaklar"
-      ]
-    ],
-    "lists": [
-      [
-        "Öne Çıkanlar",
-        "/kategori/muzik/pikaplar",
-        "category",
-        "Pikaplarda yeni sezon",
-        "#4e342e"
-      ],
-      [
-        "Sizin İçin Seçtiklerimiz",
-        "/kategori/muzik/yeni-cikan-plaklar",
-        "forYou",
-        "Sizin için seçtik",
-        "#6a1b9a"
-      ],
-      [
-        "Çok Satanlar",
-        "/kategori/muzik/cok-satan-plaklar",
-        "popular",
-        "En çok dinlenenler",
-        "#c62828"
-      ],
-      [
-        "En Yeniler",
-        "/kategori/muzik/yeni-cikan-plaklar",
-        "newest"
-      ]
-    ]
-  }
+ "_aciklama": "Ana kategori giriş sayfaları (dr.com.tr/kategori/... düzenine göre). Banner görselleri yerine metinli renkli kutular var; 'pick' alanı kutuda gösterilecek ürün görselini seçer (catalog tags veya arama kelimesi). Orijinal banner görseli eklenirse 'image' alanına /images/banners/... yazılır.",
+ "kitap": {
+  "cats": [
+   [
+    "Edebiyat",
+    "/kategori/kitap/edebiyat"
+   ],
+   [
+    "Çocuk ve Gençlik",
+    "/kategori/kitap/cocuk-ve-genclik"
+   ],
+   [
+    "Başvuru",
+    "/kategori/kitap/kisisel-gelisim"
+   ],
+   [
+    "Eğitim ve Sınav Kitapları",
+    "/kategori/egitim-kitaplari"
+   ],
+   [
+    "Araştırma - Tarih",
+    "/kategori/kitap/arastirma-tarih"
+   ],
+   [
+    "Foreign Languages",
+    "/kategori/yabanci-dilde-kitaplar"
+   ],
+   [
+    "Din Tasavvuf",
+    "/kategori/kitap/din-tasavvuf"
+   ],
+   [
+    "Felsefe",
+    "/kategori/kitap/felsefe"
+   ],
+   [
+    "Sanat - Tasarım",
+    "/kategori/kitap/sanat-tasarim"
+   ],
+   [
+    "Bilim",
+    "/kategori/kitap/bilim"
+   ],
+   [
+    "Hobi",
+    "/kategori/kitap/hobi"
+   ],
+   [
+    "Çizgi Roman",
+    "/kategori/kitap/cizgi-roman"
+   ],
+   [
+    "Manga",
+    "/kategori/kitap/manga"
+   ],
+   [
+    "Mizah",
+    "/kategori/kitap/mizah"
+   ],
+   [
+    "Prestij Kitapları",
+    "/kategori/kitap/indirimli-kitap-setleri"
+   ]
+  ],
+  "featured": [
+   [
+    "Çocuk/Gençlik",
+    "/kategori/cocuk-kitaplari",
+    "cocuk-kitaplari/genclik-10-yas"
+   ],
+   [
+    "Ders/Sınav",
+    "/kategori/egitim-kitaplari",
+    "egitim-kitaplari/kpss"
+   ],
+   [
+    "Yabancı Dil",
+    "/kategori/yabanci-dilde-kitaplar",
+    "kitap/cok-satan-ingilizce-kitaplar"
+   ],
+   [
+    "Roman",
+    "/kategori/kitap/roman",
+    "kitap/roman"
+   ],
+   [
+    "Kişisel Gelişim",
+    "/kategori/kitap/kisisel-gelisim",
+    "kitap/kisisel-gelisim"
+   ],
+   [
+    "Manga",
+    "/kategori/kitap/manga",
+    "kitap/manga"
+   ],
+   [
+    "Çizgi Roman",
+    "/kategori/kitap/cizgi-roman",
+    "kitap/cizgi-roman"
+   ]
+  ],
+  "slides": [
+   [
+    "Destek Yayın Grubunda",
+    "%40'a varan indirim",
+    "/arama?q=Destek",
+    "#f2c200",
+    "q:Destek"
+   ],
+   [
+    "Kronik Kitap'ta",
+    "%40 indirim",
+    "/arama?q=Kronik",
+    "#1f3a5f",
+    "q:Kronik"
+   ],
+   [
+    "Can Yayın Grubunda",
+    "%40 indirim",
+    "/arama?q=Can Yayınları",
+    "#c62828",
+    "q:Can Yayınları",
+    ""
+   ],
+   [
+    "Alfa Yayın Grubunda",
+    "Sepette %35 indirim",
+    "/arama?q=Alfa",
+    "#0d47a1",
+    "q:Alfa"
+   ],
+   [
+    "Athica Yayınlarında",
+    "%37 indirim",
+    "/arama?q=Athica",
+    "#4a148c",
+    "q:Athica"
+   ],
+   [
+    "Tudem Yayın Grubunda",
+    "%35'e varan indirim",
+    "/arama?q=Tudem",
+    "#2e7d32",
+    "q:Tudem"
+   ]
+  ],
+  "wide": [
+   [
+    "Doğan Hızlan Kitapları",
+    "Usta kalemden seçkiler",
+    "/kategori/kitap/edebiyat",
+    "#263238",
+    "kitap/edebiyat"
+   ],
+   [
+    "Seçili Yayınevlerinde 3 Kitap 250 TL",
+    "Çok al az öde",
+    "/kategori/kitap/3-kitap-250-tl",
+    "#b71c1c",
+    "kitap/3-kitap-250-tl"
+   ]
+  ],
+  "sections": [
+   [
+    "Haftanın Öne Çıkan Kitapları",
+    "/kategori/kitap/son-1-ayda-cikmis-kitaplar",
+    "kitap/son-1-ayda-cikmis-kitaplar"
+   ]
+  ],
+  "tiles": [
+   [
+    "Çok Satan İngilizce Kitaplarda Özel Fiyatlar",
+    "/kategori/kitap/cok-satan-ingilizce-kitaplar",
+    "#0d47a1",
+    "kitap/cok-satan-ingilizce-kitaplar"
+   ],
+   [
+    "0'dan Başlayan Eğitim Serilerinde Avantajlı Fiyatlar",
+    "/kategori/egitim-kitaplari/universiteye-hazirlik",
+    "#6a1b9a",
+    "egitim-kitaplari/universiteye-hazirlik"
+   ],
+   [
+    "Eğitim ve Sınav Kitaplarında 150 TL İndirim",
+    "/kategori/egitim-kitaplari",
+    "#1565c0",
+    "egitim-kitaplari/kpss"
+   ],
+   [
+    "İthal Kitaplarda %40 İndirim",
+    "/kategori/yabanci-dilde-kitaplar/ithal-kitaplarda-40-a-varan-indirim",
+    "#e65100",
+    "yabanci-dilde-kitaplar/ithal-kitaplarda-40-a-varan-indirim"
+   ],
+   [
+    "Seçili 3 Kitap 250 TL",
+    "/kategori/kitap/3-kitap-250-tl",
+    "#c62828",
+    "kitap/3-kitap-250-tl"
+   ],
+   [
+    "Ebeveynler İçin Çocuk Psikolojisi",
+    "/kategori/cocuk-kitaplari/cocuk-gelisim-kitaplari",
+    "#00838f",
+    "cocuk-kitaplari/cocuk-gelisim-kitaplari"
+   ],
+   [
+    "Ünlülerin Yazdığı Çocuk Kitapları",
+    "/kategori/cocuk-kitaplari/okul-cagi-6-10-yas",
+    "#ad1457",
+    "cocuk-kitaplari/okul-cagi-6-10-yas"
+   ],
+   [
+    "Dizilere Uyarlanmış Kitapları Keşfet",
+    "/kategori/kitap/roman",
+    "#37474f",
+    "kitap/roman"
+   ],
+   [
+    "Ünlü İsimlerin Kaleminden Kitaplar",
+    "/kategori/kitap/yazar-imzali-kitaplar",
+    "#5d4037",
+    "kitap/yazar-imzali-kitaplar"
+   ],
+   [
+    "İngilizce Çocuk Kitaplarında %30 İndirim",
+    "/kategori/yabanci-dilde-kitaplar/cocuk-ve-genclik",
+    "#2e7d32",
+    "yabanci-dilde-kitaplar/100-tl-alti-kitaplar"
+   ],
+   [
+    "İthal Kitaplarda Sabit Fiyatlar",
+    "/kategori/yabanci-dilde-kitaplar/100-tl-alti-kitaplar",
+    "#f9a825",
+    "yabanci-dilde-kitaplar/ingilizce-kitaplar"
+   ],
+   [
+    "Taschen Yayınevinde 2.ye %40",
+    "/kategori/yabanci-dilde-kitaplar/tarih-politika",
+    "#212121",
+    "yabanci-dilde-kitaplar/tarih-politika"
+   ]
+  ],
+  "lists": [
+   [
+    "Sizin İçin Seçtiğimiz Kitaplar",
+    "/kategori/kitap/roman",
+    "forYou"
+   ],
+   [
+    "Çok Satan Kitaplar",
+    "/kategori/kitap/cok-satanlar",
+    "popular"
+   ],
+   [
+    "En Yeniler",
+    "/kategori/kitap/yeni-cikanlar",
+    "newest"
+   ]
+  ]
+ },
+ "elektronik": {
+  "cats": [
+   [
+    "Ev Elektroniği",
+    "/kategori/elektronik/bluetooth-hoparlor"
+   ],
+   [
+    "Foto & Kamera",
+    "/kategori/elektronik/foto-kamera-ve-aksesuarlari"
+   ],
+   [
+    "Tablet & PC Aksesuarları",
+    "/kategori/elektronik/tablet-pc-aksesuarlari"
+   ],
+   [
+    "Oyun & Konsol",
+    "/kategori/oyun-konsol"
+   ],
+   [
+    "Telefon Aksesuarları",
+    "/kategori/elektronik/cep-telefonu-aksesuarlari"
+   ],
+   [
+    "Küçük Ev Aletleri",
+    "/kategori/ev-ve-yasam/kucuk-ev-aletleri"
+   ],
+   [
+    "Giyilebilir Teknoloji",
+    "/kategori/elektronik/giyilebilir-teknolojiler"
+   ],
+   [
+    "Kişisel Bakım & Sağlık",
+    "/kategori/ev-ve-yasam/kisisel-bakim"
+   ],
+   [
+    "Kobo E-kitap Okuyucular",
+    "/kategori/elektronik/e-kitap-okuyucular"
+   ],
+   [
+    "Isıtma ve Soğutma",
+    "/kategori/elektronik/akilli-ev-sistemleri"
+   ],
+   [
+    "Outdoor",
+    "/kategori/spor-outdoor/outdoor-urunler"
+   ],
+   [
+    "Telefon",
+    "/kategori/elektronik/cep-telefonlari"
+   ]
+  ],
+  "featured": [
+   [
+    "Akıllı Saatler",
+    "/kategori/elektronik/akilli-saatler",
+    "elektronik/akilli-saatler"
+   ],
+   [
+    "Küçük Ev Aletleri",
+    "/kategori/ev-ve-yasam/kucuk-ev-aletleri",
+    "ev-ve-yasam/kucuk-ev-aletleri"
+   ],
+   [
+    "Taşınabilir Şarj Cihazları",
+    "/kategori/elektronik/cep-telefonu-aksesuarlari",
+    "q:Powerbank"
+   ],
+   [
+    "Kulaklıklar",
+    "/kategori/elektronik/kulakliklar",
+    "elektronik/kulakliklar"
+   ],
+   [
+    "Kobo E-Kitap",
+    "/kategori/elektronik/e-kitap-okuyucular",
+    "elektronik/e-kitap-okuyucular"
+   ],
+   [
+    "Foto & Kamera",
+    "/kategori/elektronik/foto-kamera-ve-aksesuarlari",
+    "q:Instax"
+   ],
+   [
+    "Kahve Makineleri",
+    "/arama?q=Kahve Makinesi",
+    "q:Kahve Makinesi"
+   ]
+  ],
+  "slides": [
+   [
+    "En Yeni PlayStation Ürünleri",
+    "Seni bekliyor!",
+    "/arama?q=Sony",
+    "#003791",
+    "q:Playstation",
+    ""
+   ],
+   [
+    "Sony Kulaklıkları Keşfet!",
+    "Sesin en net hali",
+    "/arama?q=Sony",
+    "#111111",
+    "q:DualSense"
+   ],
+   [
+    "Taşınabilir Şarj Cihazları",
+    "Her an dolu batarya",
+    "/kategori/elektronik/cep-telefonu-aksesuarlari",
+    "#00695c",
+    "q:Powerbank"
+   ],
+   [
+    "Kärcher Şimdi D&R'da",
+    "Keşfet",
+    "/arama?q=Karcher",
+    "#f9c000",
+    "q:Karcher"
+   ],
+   [
+    "Elektrikli Scooterlar",
+    "Şehirde özgürce dolaş",
+    "/kategori/elektronik/elektrikli-scooterlar",
+    "#212121",
+    "elektronik/elektrikli-scooterlar"
+   ],
+   [
+    "Akıllı Saatler",
+    "Sağlığın bileğinde",
+    "/kategori/elektronik/akilli-saatler",
+    "#1a237e",
+    "elektronik/akilli-saatler"
+   ]
+  ],
+  "four": [
+   [
+    "Segway Scooterlar",
+    "Yeni sezon modelleri",
+    "/arama?q=SEGWAY",
+    "#263238",
+    "q:SEGWAY"
+   ],
+   [
+    "Şarj Aksesuarları",
+    "",
+    "/kategori/elektronik/cep-telefonu-aksesuarlari",
+    "#ef6c00",
+    "q:Powerbank"
+   ],
+   [
+    "Instax ile her karede renkli bir anı!",
+    "",
+    "/kategori/elektronik/foto-kamera-ve-aksesuarlari",
+    "#e91e63",
+    "q:Instax"
+   ],
+   [
+    "Direksiyon Setleri ve Konsol Aksesuarları",
+    "",
+    "/kategori/oyun-konsol/oyun-aksesuarlari",
+    "#1565c0",
+    "oyun-konsol/oyun-aksesuarlari"
+   ]
+  ],
+  "lists": [
+   [
+    "Elektronik",
+    "/kategori/elektronik/cok-satanlar",
+    "category",
+    "Teknolojinin en yenisi",
+    "#0d47a1"
+   ],
+   [
+    "Sizin İçin Seçtiğimiz Elektronik Ürünler",
+    "/kategori/elektronik/yeni-gelenler",
+    "forYou",
+    "Sizin için seçtik",
+    "#37474f"
+   ],
+   [
+    "Çok Satanlar",
+    "/kategori/elektronik/cok-satanlar",
+    "popular",
+    "En çok tercih edilenler",
+    "#b71c1c"
+   ],
+   [
+    "En Yeniler",
+    "/kategori/elektronik/yeni-gelenler",
+    "newest"
+   ]
+  ]
+ },
+ "hobi-oyuncak": {
+  "cats": [
+   [
+    "Puzzlelar",
+    "/kategori/hobi-oyuncak/puzzlelar"
+   ],
+   [
+    "Hobi",
+    "/kategori/hobi-oyuncak/maketler"
+   ],
+   [
+    "Oyuncaklar",
+    "/kategori/hobi-oyuncak/erkek-cocuk-oyuncaklari"
+   ],
+   [
+    "Birleştir Oyna Setler",
+    "/kategori/hobi-oyuncak/yapi-oyuncaklari"
+   ],
+   [
+    "Figürler",
+    "/kategori/hobi-oyuncak/figurler"
+   ],
+   [
+    "Eğitim Oyuncakları",
+    "/kategori/hobi-oyuncak/egitici-oyuncaklar"
+   ],
+   [
+    "Kutu Oyunları",
+    "/kategori/hobi-oyuncak/kutu-oyunlari"
+   ],
+   [
+    "Hobi & Oyuncak Diğer",
+    "/kategori/hobi-oyuncak/model-tasitlar"
+   ],
+   [
+    "İlk Yaş Oyuncakları",
+    "/kategori/hobi-oyuncak/peluslar"
+   ],
+   [
+    "Akıllı Oyuncaklar",
+    "/kategori/hobi-oyuncak/kiz-cocuk-oyuncaklari"
+   ],
+   [
+    "Uzaktan Kumandalı Araçlar",
+    "/kategori/hobi-oyuncak/uzaktan-kumandali-araclar"
+   ],
+   [
+    "Bahçe ve Yaz Oyuncakları",
+    "/kategori/hobi-oyuncak/nerf"
+   ]
+  ],
+  "featured": [
+   [
+    "Kutu Oyunları",
+    "/kategori/hobi-oyuncak/kutu-oyunlari",
+    "hobi-oyuncak/kutu-oyunlari"
+   ],
+   [
+    "Figürler",
+    "/kategori/hobi-oyuncak/figurler",
+    "hobi-oyuncak/figurler"
+   ],
+   [
+    "Bebekler",
+    "/kategori/hobi-oyuncak/oyuncak-bebekler",
+    "hobi-oyuncak/oyuncak-bebekler"
+   ],
+   [
+    "Puzzlelar",
+    "/kategori/hobi-oyuncak/puzzlelar",
+    "hobi-oyuncak/puzzlelar"
+   ],
+   [
+    "Legolar",
+    "/kategori/hobi-oyuncak/lego",
+    "hobi-oyuncak/lego"
+   ],
+   [
+    "Peluş Oyuncaklar",
+    "/kategori/hobi-oyuncak/peluslar",
+    "hobi-oyuncak/peluslar"
+   ],
+   [
+    "Oyun Hamurları",
+    "/kategori/hobi-oyuncak/oyun-hamurlari",
+    "hobi-oyuncak/play-doh"
+   ]
+  ],
+  "slides": [
+   [
+    "Tüm Kutu Oyunlarında",
+    "%40 indirim",
+    "/kategori/hobi-oyuncak/kutu-oyunlari",
+    "#c62828",
+    "hobi-oyuncak/kutu-oyunlari"
+   ],
+   [
+    "Peluş Oyuncaklarda",
+    "Yılbaşına özel fiyatlar",
+    "/kategori/hobi-oyuncak/peluslar",
+    "#ad1457",
+    "hobi-oyuncak/peluslar"
+   ],
+   [
+    "Puzzlelarda",
+    "Yılbaşına özel fiyatlar",
+    "/kategori/hobi-oyuncak/puzzlelar",
+    "#1565c0",
+    "hobi-oyuncak/puzzlelar"
+   ],
+   [
+    "Tüm Oyuncaklarda",
+    "%25 indirim",
+    "/kategori/hobi-oyuncak/yeni-gelenler",
+    "#f9a825",
+    "hobi-oyuncak/lego"
+   ],
+   [
+    "Oyuncak Figürlerde",
+    "%25 indirim",
+    "/kategori/hobi-oyuncak/figurler",
+    "#4a148c",
+    "hobi-oyuncak/figurler"
+   ],
+   [
+    "Mini GT Koleksiyon",
+    "Yeni modeller",
+    "/arama?q=Mini GT",
+    "#212121",
+    "q:Mini GT"
+   ]
+  ],
+  "three": [
+   [
+    "İlk Yaş Oyuncakları",
+    "/kategori/hobi-oyuncak/peluslar",
+    "#fde2e4",
+    "hobi-oyuncak/peluslar"
+   ],
+   [
+    "Kutu Oyunları",
+    "/kategori/hobi-oyuncak/kutu-oyunlari",
+    "#e3f2fd",
+    "hobi-oyuncak/kutu-oyunlari"
+   ],
+   [
+    "Oyuncak Bebekler",
+    "/kategori/hobi-oyuncak/oyuncak-bebekler",
+    "#fff3e0",
+    "hobi-oyuncak/oyuncak-bebekler"
+   ]
+  ],
+  "three2": [
+   [
+    "Uzaktan Kumandalı Araçlar",
+    "/kategori/hobi-oyuncak/uzaktan-kumandali-araclar",
+    "#e8f5e9",
+    "hobi-oyuncak/uzaktan-kumandali-araclar"
+   ],
+   [
+    "Eğitici Oyunlar",
+    "/kategori/hobi-oyuncak/egitici-oyuncaklar",
+    "#fffde7",
+    "hobi-oyuncak/egitici-oyuncaklar"
+   ],
+   [
+    "Oyun Hamurları",
+    "/kategori/hobi-oyuncak/oyun-hamurlari",
+    "#f3e5f5",
+    "hobi-oyuncak/play-doh"
+   ]
+  ],
+  "lists": [
+   [
+    "Oyuncak",
+    "/kategori/hobi-oyuncak/lego",
+    "category",
+    "Parçaları Birleştir, Eğlenceyi Başlat",
+    "#f9a825"
+   ],
+   [
+    "Sizin İçin Seçtiğimiz Oyuncaklar",
+    "/kategori/hobi-oyuncak/yeni-gelenler",
+    "forYou",
+    "Sizin için seçtik",
+    "#c62828"
+   ],
+   [
+    "Çok Satanlar",
+    "/kategori/hobi-oyuncak/cok-satanlar",
+    "popular",
+    "En çok tercih edilenler",
+    "#1565c0"
+   ],
+   [
+    "En Yeniler",
+    "/kategori/hobi-oyuncak/yeni-gelenler",
+    "newest"
+   ]
+  ]
+ },
+ "ofis-kirtasiye": {
+  "cats": [
+   [
+    "Kalemler",
+    "/kategori/ofis-kirtasiye/kalemler"
+   ],
+   [
+    "Çantalar & Mataralar",
+    "/kategori/ofis-kirtasiye/termos-ve-mataralar"
+   ],
+   [
+    "Defterler",
+    "/kategori/ofis-kirtasiye/defterler"
+   ],
+   [
+    "Organizasyon Ürünleri",
+    "/kategori/ofis-kirtasiye/okul-defterleri"
+   ],
+   [
+    "Sanatsal Malzemeler",
+    "/kategori/ofis-kirtasiye/sulu-boyalar"
+   ],
+   [
+    "Boya ve Resim Malzemeleri",
+    "/kategori/ofis-kirtasiye/boya-ve-resim-malzemeleri"
+   ],
+   [
+    "Ofis Teknolojileri",
+    "/kategori/ofis-kirtasiye/ofis-teknolojileri"
+   ],
+   [
+    "Masaüstü Gereçleri",
+    "/kategori/ofis-kirtasiye/kalem-kutusu"
+   ],
+   [
+    "Kırtasiye Setleri",
+    "/kategori/ofis-kirtasiye/kuru-boyalar"
+   ],
+   [
+    "Yazı Tahtası & Çalışma Masası",
+    "/kategori/ofis-kirtasiye/pastel-boyalar"
+   ],
+   [
+    "Dürbün, Mikroskop, Teleskop",
+    "/kategori/ofis-kirtasiye/canson"
+   ],
+   [
+    "Kağıt Ürünleri",
+    "/kategori/ofis-kirtasiye/canson"
+   ],
+   [
+    "Ofis Mobilyaları",
+    "/kategori/ofis-kirtasiye/ofis-teknolojileri"
+   ]
+  ],
+  "featured": [
+   [
+    "Okul Çantaları",
+    "/kategori/ofis-kirtasiye/ilk-ve-ortaokul-cantalari",
+    "ofis-kirtasiye/ilk-ve-ortaokul-cantalari"
+   ],
+   [
+    "Defterler",
+    "/kategori/ofis-kirtasiye/defterler",
+    "ofis-kirtasiye/defterler"
+   ],
+   [
+    "Kalemler",
+    "/kategori/ofis-kirtasiye/kalemler",
+    "ofis-kirtasiye/kalemler"
+   ],
+   [
+    "Boya Kalemleri",
+    "/kategori/ofis-kirtasiye/kuru-boyalar",
+    "ofis-kirtasiye/kuru-boyalar"
+   ],
+   [
+    "Ajandalar",
+    "/kategori/ofis-kirtasiye/okul-defterleri",
+    "ofis-kirtasiye/okul-defterleri"
+   ],
+   [
+    "Prestij Kalemler",
+    "/kategori/ofis-kirtasiye/rotring",
+    "ofis-kirtasiye/rotring"
+   ],
+   [
+    "Sanatsal Malzemeler",
+    "/kategori/ofis-kirtasiye/sulu-boyalar",
+    "ofis-kirtasiye/sulu-boyalar"
+   ]
+  ],
+  "slides": [
+   [
+    "Belmil Çantalarında",
+    "ve kalem kutularında özel fiyatlar!",
+    "/arama?q=Belmil",
+    "#00897b",
+    "q:Belmil"
+   ],
+   [
+    "Okul Çantalarında",
+    "%30 indirim",
+    "/kategori/ofis-kirtasiye/ilk-ve-ortaokul-cantalari",
+    "#1565c0",
+    "ofis-kirtasiye/ilk-ve-ortaokul-cantalari"
+   ],
+   [
+    "Kırtasiye Ürünlerinde",
+    "%40'a varan indirim",
+    "/kategori/ofis-kirtasiye/cok-satanlar",
+    "#c62828",
+    "ofis-kirtasiye/kalemler"
+   ],
+   [
+    "Faber-Castell Ürünlerinde",
+    "%30 indirim",
+    "/kategori/ofis-kirtasiye/faber-castell",
+    "#1b5e20",
+    "ofis-kirtasiye/faber-castell"
+   ],
+   [
+    "Tüm Eastpak Çantalarda",
+    "%30 indirim",
+    "/arama?q=Eastpak",
+    "#212121",
+    "q:Eastpak"
+   ],
+   [
+    "Prestij Kalemlerde",
+    "%40 indirim",
+    "/kategori/ofis-kirtasiye/rotring",
+    "#4e342e",
+    "ofis-kirtasiye/rotring"
+   ]
+  ],
+  "three": [
+   [
+    "Okul Çantaları",
+    "/kategori/ofis-kirtasiye/ilk-ve-ortaokul-cantalari",
+    "#e3f2fd",
+    "ofis-kirtasiye/ilk-ve-ortaokul-cantalari"
+   ],
+   [
+    "Sanatsal Malzemeler",
+    "/kategori/ofis-kirtasiye/sulu-boyalar",
+    "#fce4ec",
+    "ofis-kirtasiye/sulu-boyalar"
+   ],
+   [
+    "Boya ve Resim Malzemeleri",
+    "/kategori/ofis-kirtasiye/boya-ve-resim-malzemeleri",
+    "#fff8e1",
+    "ofis-kirtasiye/boya-ve-resim-malzemeleri"
+   ]
+  ],
+  "three2": [
+   [
+    "Pusula, Büyüteç, Mikroskop",
+    "/kategori/ofis-kirtasiye/kalem-kutusu",
+    "#ede7f6",
+    "ofis-kirtasiye/kalem-kutusu"
+   ],
+   [
+    "Ofis Teknolojileri",
+    "/kategori/ofis-kirtasiye/ofis-teknolojileri",
+    "#e0f2f1",
+    "ofis-kirtasiye/ofis-teknolojileri"
+   ],
+   [
+    "Kırtasiye Setleri",
+    "/kategori/ofis-kirtasiye/kuru-boyalar",
+    "#fbe9e7",
+    "ofis-kirtasiye/kuru-boyalar"
+   ]
+  ],
+  "lists": [
+   [
+    "Kırtasiye",
+    "/kategori/ofis-kirtasiye/cok-satanlar",
+    "category",
+    "Okula hazır mısın?",
+    "#1565c0"
+   ],
+   [
+    "Sizin İçin Seçtiğimiz Kırtasiye Ürünleri",
+    "/kategori/ofis-kirtasiye/yeni-gelenler",
+    "forYou",
+    "Sizin için seçtik",
+    "#00897b"
+   ],
+   [
+    "Çok Satanlar",
+    "/kategori/ofis-kirtasiye/cok-satanlar",
+    "popular",
+    "En çok tercih edilenler",
+    "#c62828"
+   ],
+   [
+    "En Yeniler",
+    "/kategori/ofis-kirtasiye/yeni-gelenler",
+    "newest"
+   ]
+  ]
+ },
+ "ev-ve-yasam": {
+  "cats": [
+   [
+    "Kişisel Bakım",
+    "/kategori/ev-ve-yasam/kisisel-bakim"
+   ],
+   [
+    "Dekorasyon Ürünleri",
+    "/kategori/ev-ve-yasam/dekorasyon-urunleri"
+   ],
+   [
+    "Mutfak Ürünleri",
+    "/kategori/ev-ve-yasam/mutfak-urunleri"
+   ],
+   [
+    "Kişisel Aksesuarlar",
+    "/kategori/ev-ve-yasam/kisisel-aksesuarlar"
+   ],
+   [
+    "Anne & Bebek",
+    "/kategori/ev-ve-yasam/anne-ve-bebek"
+   ],
+   [
+    "Pet Shop",
+    "/kategori/ev-ve-yasam/pet-shop"
+   ],
+   [
+    "Parti ve Süslemeler",
+    "/kategori/ev-ve-yasam/parti-ve-suslemeler"
+   ],
+   [
+    "Tekstil Ürünleri",
+    "/kategori/ev-ve-yasam/tekstil-urunleri"
+   ],
+   [
+    "Yılbaşı Ürünleri",
+    "/kategori/ev-ve-yasam/parti-ve-suslemeler"
+   ],
+   [
+    "Müzik Kutuları",
+    "/kategori/ev-ve-yasam/dekorasyon-urunleri"
+   ]
+  ],
+  "slides": [
+   [
+    "Yılbaşına Özel Parfümler",
+    "Sevdiklerine en güzel hediye",
+    "/kategori/ev-ve-yasam/parfum",
+    "#880e4f",
+    "ev-ve-yasam/parfum"
+   ],
+   [
+    "Ev & Yaşam Ürünlerinde",
+    "%50'ye varan indirim",
+    "/kategori/ev-ve-yasam/cok-satanlar",
+    "#c62828",
+    "ev-ve-yasam/mutfak-urunleri"
+   ],
+   [
+    "Sevimli Figürler, Renkli Dokunuşlar",
+    "",
+    "/kategori/ev-ve-yasam/dekorasyon-urunleri",
+    "#6a1b9a",
+    "ev-ve-yasam/dekorasyon-urunleri"
+   ],
+   [
+    "Anne & Bebek Ürünleri",
+    "",
+    "/kategori/ev-ve-yasam/anne-ve-bebek",
+    "#4fc3f7",
+    "ev-ve-yasam/anne-ve-bebek"
+   ]
+  ],
+  "four": [
+   [
+    "Anne & Bebek",
+    "Bebeğiniz için her şey",
+    "/kategori/ev-ve-yasam/anne-ve-bebek",
+    "#81d4fa",
+    "ev-ve-yasam/anne-ve-bebek"
+   ],
+   [
+    "Mutfak Ürünleri",
+    "",
+    "/kategori/ev-ve-yasam/mutfak-urunleri",
+    "#ffb74d",
+    "ev-ve-yasam/tencereler-ve-tavalar"
+   ],
+   [
+    "Küçük Ev Aletleri",
+    "",
+    "/kategori/ev-ve-yasam/kucuk-ev-aletleri",
+    "#90a4ae",
+    "ev-ve-yasam/kucuk-ev-aletleri"
+   ],
+   [
+    "Stanley ile her yolculuk sıcak",
+    "",
+    "/kategori/ev-ve-yasam/stanley",
+    "#2e7d32",
+    "ev-ve-yasam/stanley"
+   ]
+  ],
+  "lists": [
+   [
+    "Ev ve Yaşam",
+    "/kategori/ev-ve-yasam/cok-satanlar",
+    "category"
+   ],
+   [
+    "Sizin İçin Seçtiğimiz Ev ve Yaşam Ürünleri",
+    "/kategori/ev-ve-yasam/yeni-gelenler",
+    "forYou"
+   ],
+   [
+    "Çok Satanlar",
+    "/kategori/ev-ve-yasam/cok-satanlar",
+    "popular"
+   ],
+   [
+    "En Yeniler",
+    "/kategori/ev-ve-yasam/yeni-gelenler",
+    "newest"
+   ]
+  ]
+ },
+ "spor-outdoor": {
+  "cats": [
+   [
+    "Outdoor Ürünler",
+    "/kategori/spor-outdoor/outdoor-urunler"
+   ],
+   [
+    "Spor Malzemeleri",
+    "/kategori/spor-outdoor/spor-malzemeleri"
+   ],
+   [
+    "Spor Giyim",
+    "/kategori/spor-outdoor/spor-giyim"
+   ],
+   [
+    "Spor, Outdoor Diğer",
+    "/kategori/spor-outdoor/kamp-kampcilik"
+   ],
+   [
+    "Spor Ayakkabıları",
+    "/kategori/spor-outdoor/spor-giyim"
+   ]
+  ],
+  "slides": [
+   [
+    "Seçili Ürünlerde",
+    "%50'ye varan indirimi keşfet",
+    "/kategori/spor-outdoor/cok-satanlar",
+    "#c62828",
+    "spor-outdoor/spor-malzemeleri"
+   ],
+   [
+    "Asobu Termoslarda",
+    "Yeni sezon",
+    "/arama?q=Asobu",
+    "#00838f",
+    "q:Asobu"
+   ],
+   [
+    "Stanley",
+    "Yılbaşına özel",
+    "/kategori/spor-outdoor/stanley",
+    "#1b5e20",
+    "spor-outdoor/stanley"
+   ]
+  ],
+  "four": [
+   [
+    "Çelik Termoslar",
+    "Sıcak da soğuk da",
+    "/kategori/spor-outdoor/termoslar",
+    "#37474f",
+    "spor-outdoor/termoslar"
+   ],
+   [
+    "En İyi Kamp Ekipmanları",
+    "",
+    "/kategori/spor-outdoor/kamp-kampcilik",
+    "#5d4037",
+    "spor-outdoor/kamp-kampcilik"
+   ],
+   [
+    "Yaza Formda Gir",
+    "",
+    "/kategori/spor-outdoor/spor-malzemeleri",
+    "#ef6c00",
+    "spor-outdoor/spor-malzemeleri"
+   ],
+   [
+    "Termos & Mataralar",
+    "",
+    "/kategori/spor-outdoor/termoslar",
+    "#0277bd",
+    "spor-outdoor/outdoor-urunler"
+   ]
+  ],
+  "lists": [
+   [
+    "Sizin İçin Seçtiğimiz Ürünler",
+    "/kategori/spor-outdoor/yeni-gelenler",
+    "forYou"
+   ],
+   [
+    "Çok Satanlar",
+    "/kategori/spor-outdoor/cok-satanlar",
+    "popular"
+   ],
+   [
+    "En Yeniler",
+    "/kategori/spor-outdoor/yeni-gelenler",
+    "newest"
+   ]
+  ]
+ },
+ "muzik": {
+  "cats": [
+   [
+    "Yabancı Albümler",
+    "/kategori/muzik/yabanci-plaklar"
+   ],
+   [
+    "Yerli Albümler",
+    "/kategori/muzik/yerli-plaklar"
+   ],
+   [
+    "Müzik Aletleri",
+    "/kategori/muzik/telli-muzik-aletleri"
+   ],
+   [
+    "Bebek - Çocuk Müzikleri",
+    "/kategori/muzik/yerli-cd-ler"
+   ]
+  ],
+  "featured": [
+   [
+    "Türkçe Pop",
+    "/kategori/muzik/yerli-plaklar",
+    "muzik/sezen-aksu"
+   ],
+   [
+    "Türkçe Rock",
+    "/kategori/muzik/baris-manco",
+    "muzik/baris-manco"
+   ],
+   [
+    "Türk Sanat Müziği",
+    "/kategori/muzik/zeki-muren",
+    "muzik/zeki-muren"
+   ],
+   [
+    "Pop",
+    "/kategori/muzik/yabanci-plaklar",
+    "muzik/yabanci-plaklar"
+   ],
+   [
+    "Rock",
+    "/kategori/muzik/queen",
+    "muzik/queen"
+   ],
+   [
+    "Jazz",
+    "/kategori/muzik/yabanci-cd-ler",
+    "muzik/yabanci-plaklar"
+   ],
+   [
+    "Classic",
+    "/kategori/muzik/the-beatles",
+    "muzik/the-beatles"
+   ]
+  ],
+  "slides": [
+   [
+    "Renkli Plaklarda",
+    "%35 indirim",
+    "/kategori/muzik/renkli-plaklar",
+    "#6a1b9a",
+    "muzik/renkli-plaklar"
+   ],
+   [
+    "Plaklarda",
+    "%80'e varan indirim",
+    "/kategori/muzik/cok-satan-plaklar",
+    "#212121",
+    "muzik/cok-satan-plaklar"
+   ],
+   [
+    "Tüm CD'lerde",
+    "%35 indirim",
+    "/kategori/muzik/yerli-cd-ler",
+    "#c62828",
+    "muzik/yerli-cd-ler"
+   ],
+   [
+    "Aradığın Müzik Aletleri Burada",
+    "",
+    "/kategori/muzik/telli-muzik-aletleri",
+    "#1565c0",
+    "muzik/telli-muzik-aletleri"
+   ]
+  ],
+  "three": [
+   [
+    "En Yeni Plaklar",
+    "/kategori/muzik/yeni-cikan-plaklar",
+    "#ede7f6",
+    "muzik/yeni-cikan-plaklar"
+   ],
+   [
+    "Müzik Aletleri",
+    "/kategori/muzik/telli-muzik-aletleri",
+    "#e0f7fa",
+    "muzik/telli-muzik-aletleri"
+   ],
+   [
+    "Yerli & Yabancı Plaklar",
+    "/kategori/muzik/yerli-plaklar",
+    "#fff3e0",
+    "muzik/yerli-plaklar"
+   ]
+  ],
+  "lists": [
+   [
+    "Öne Çıkanlar",
+    "/kategori/muzik/pikaplar",
+    "category",
+    "Pikaplarda yeni sezon",
+    "#4e342e"
+   ],
+   [
+    "Sizin İçin Seçtiklerimiz",
+    "/kategori/muzik/yeni-cikan-plaklar",
+    "forYou",
+    "Sizin için seçtik",
+    "#6a1b9a"
+   ],
+   [
+    "Çok Satanlar",
+    "/kategori/muzik/cok-satan-plaklar",
+    "popular",
+    "En çok dinlenenler",
+    "#c62828"
+   ],
+   [
+    "En Yeniler",
+    "/kategori/muzik/yeni-cikan-plaklar",
+    "newest"
+   ]
+  ]
+ }
 }

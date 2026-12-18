@@ -1,42 +1,82 @@
 [
-  {
-    "id": 1,
-    "title": "Kitaplarda 3 Al 2 Öde",
-    "subtitle": "Tüm roman kategorisinde",
-    "color": "#e30613",
-    "image": "/images/campaigns/c1.svg",
-    "to": "/kategori/kitap/roman"
+ {
+  "slug": "kitaplarda-3-al-2-ode",
+  "title": "Kitaplarda 3 Al 2 Öde",
+  "subtitle": "Tüm roman kategorisinde",
+  "color": "#e30613",
+  "filter": {
+   "tag": "kitap/roman"
   },
-  {
-    "id": 2,
-    "title": "Plaklarda %25",
-    "subtitle": "Seçili albümler",
-    "color": "#1d1d1b",
-    "image": "/images/campaigns/c2.svg",
-    "to": "/kategori/muzik/yerli-plaklar"
+  "endsAt": "2027-01-31"
+ },
+ {
+  "slug": "plaklarda-yuzde-25",
+  "title": "Plaklarda %25",
+  "subtitle": "Seçili albümler",
+  "color": "#1d1d1b",
+  "filter": {
+   "tag": "muzik"
   },
-  {
-    "id": 3,
-    "title": "Kırtasiye",
-    "subtitle": "Okula dönüş",
-    "color": "#f39200",
-    "image": "/images/campaigns/c3.svg",
-    "to": "/kategori/ofis-kirtasiye"
+  "endsAt": "2027-01-15"
+ },
+ {
+  "slug": "okula-donus-kirtasiye",
+  "title": "Okula Dönüş Kırtasiye",
+  "subtitle": "Kalem, defter ve çantalar",
+  "color": "#f39200",
+  "filter": {
+   "tag": "ofis-kirtasiye"
   },
-  {
-    "id": 4,
-    "title": "Hediye Kartı",
-    "subtitle": "Sevdiklerine",
-    "color": "#6a1b9a",
-    "image": "/images/campaigns/c4.svg",
-    "to": "/sayfa/hediye-karti"
+  "endsAt": "2027-02-10"
+ },
+ {
+  "slug": "oyuncakta-yeni-gelenler",
+  "title": "Oyuncakta Yeni Gelenler",
+  "subtitle": "Yılbaşı hediyeleri",
+  "color": "#2e9b48",
+  "filter": {
+   "tag": "hobi-oyuncak"
   },
-  {
-    "id": 5,
-    "title": "Oyuncak",
-    "subtitle": "Yeni gelenler",
-    "color": "#2e9b48",
-    "image": "/images/campaigns/c5.svg",
-    "to": "/kategori/hobi-oyuncak/yeni-gelenler"
-  }
+  "endsAt": "2027-01-05"
+ },
+ {
+  "slug": "indirimli-urunler",
+  "title": "Süper Fırsatlar",
+  "subtitle": "Sepette indirimli ürünler",
+  "color": "#084793",
+  "filter": {
+   "discounted": true
+  },
+  "endsAt": "2027-01-31"
+ },
+ {
+  "slug": "kulakliklarda-firsat",
+  "title": "Sesin Ötesine Geç",
+  "subtitle": "Kulaklıklarda fırsat",
+  "color": "#8a1538",
+  "filter": {
+   "tag": "elektronik/kulakliklar"
+  },
+  "endsAt": "2027-01-20"
+ },
+ {
+  "slug": "kalemlerde-yuzde-40",
+  "title": "Kalemlerde %40 İndirim",
+  "subtitle": "Seçili markalarda",
+  "color": "#c2185b",
+  "filter": {
+   "tag": "ofis-kirtasiye/kalemler"
+  },
+  "endsAt": "2027-01-25"
+ },
+ {
+  "slug": "harry-potter-25-yil",
+  "title": "Harry Potter 25. Yıl",
+  "subtitle": "Kitaplar ve hediyelikler",
+  "color": "#5d4037",
+  "filter": {
+   "q": "Harry Potter"
+  },
+  "endsAt": "2027-03-01"
+ }
 ]
