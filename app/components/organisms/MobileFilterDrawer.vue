@@ -10,19 +10,17 @@ defineEmits<{ close: []; clear: [] }>()
 
 <template>
   <DrawerShell :open="open" title="Filtrele" side="left" :width="340" @close="$emit('close')">
-    <div class="mfilter">
-      <div class="mfilter__body"><slot /></div>
+    <div class="mfilter"><slot /></div>
+    <template #footer>
       <div class="mfilter__foot">
         <BaseButton variant="outline" @click="$emit('clear')">Temizle</BaseButton>
         <BaseButton @click="$emit('close')">{{ resultCount }} Ürünü Göster</BaseButton>
       </div>
-    </div>
+    </template>
   </DrawerShell>
 </template>
 
 <style scoped>
-.mfilter { display: flex; flex-direction: column; min-height: 100%; }
-.mfilter__body { flex: 1; padding: 0 16px; }
-.mfilter__body :deep(.filters) { width: 100%; margin: 0; }
-.mfilter__foot { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 2fr; gap: 10px; padding: 12px 16px; border-top: 1px solid #e6eaef; background: #fff; }
+.mfilter :deep(.filters) { width: 100%; margin: 0; }
+.mfilter__foot { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
 </style>
