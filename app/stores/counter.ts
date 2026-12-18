@@ -1,7 +1,7 @@
 // COUNTER STORE: Pinia'nın en basit örneği (setup store / Composition API yazımı).
 //   state -> ref()  |  getter -> computed()  |  action -> function
-// Bu projede "bu oturumda gezilen sayfa sayısı": layout her sayfa değişiminde increment() çağırır,
-// Hesabım > Profilim sayfası count'u gösterir. İki farklı yer AYNI store'u paylaşır.
+// Bu projede "bu oturumda gezilen sayfa sayısı": app.vue her sayfa değişiminde increment() çağırır,
+// Hesabım > Kullanıcı Bilgilerim sayfası count'u gösterir. İki farklı yer AYNI store'u paylaşır.
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 
