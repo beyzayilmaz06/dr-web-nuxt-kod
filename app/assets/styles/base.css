@@ -21,3 +21,16 @@ button { font-family: inherit; cursor: pointer; }
   margin: 0 auto;
   padding: 0 8px;
 }
+
+/* Erişilebilirlik: klavyeyle gezenler için "İçeriğe geç" bağlantısı (Tab'a basınca görünür) */
+.skip-link { position: absolute; left: 8px; top: -60px; z-index: 100; padding: 10px 14px; border-radius: 6px; background: var(--color-primary); color: #fff; font-weight: 600; }
+.skip-link:focus { top: 8px; }
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* Sayfa geçişi (nuxt.config app.pageTransition: 'page') */
+.page-enter-active, .page-leave-active { transition: opacity .15s ease; }
+.page-enter-from, .page-leave-to { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active, .page-leave-active { transition: none; }
+  *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; }
+}
