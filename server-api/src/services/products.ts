@@ -190,17 +190,18 @@ function subOf (category: Category | undefined, subSlug: string): CategoryLink |
   return null
 }
 
-/** Kitapta kapak türleri, diğer ürünlerde renk seçenekleri (örnek veri: ürün id'sinden üretilir) */
+/** Kitapta kapak türleri, diğer ürünlerde renk seçenekleri (örnek veri: ürün id'sinden üretilir).
+ *  Varyantlar aynı fiyattadır; sadece stok durumu değişir. */
 function variantsFor (p: Product): ProductVariant[] {
   if (p.format) {
     return [
-      { id: 'ince', label: 'İnce Kapak', priceDiff: 0, inStock: true },
-      { id: 'ciltli', label: 'Ciltli', priceDiff: Math.round(p.price * 0.35), inStock: p.id % 3 !== 0 },
-      { id: 'ekitap', label: 'e-Kitap', priceDiff: -Math.round(p.price * 0.4), inStock: true }
+      { id: 'ince', label: 'İnce Kapak', inStock: true },
+      { id: 'ciltli', label: 'Ciltli', inStock: p.id % 3 !== 0 },
+      { id: 'buyuk-boy', label: 'Büyük Boy', inStock: p.id % 4 !== 1 }
     ]
   }
   const colors = ['Siyah', 'Beyaz', 'Mavi', 'Kırmızı']
-  return colors.slice(0, 2 + (p.id % 3)).map((c, i) => ({ id: `renk-${i}`, label: p.color && i === 0 ? p.color : c, priceDiff: 0, inStock: (p.id + i) % 5 !== 0 }))
+  return colors.slice(0, 2 + (p.id % 3)).map((c, i) => ({ id: `renk-${i}`, label: p.color && i === 0 ? p.color : c, inStock: (p.id + i) % 5 !== 0 }))
 }
 
 function descriptionFor (p: Product): string {

@@ -48,8 +48,6 @@ export type ProductSummary = Pick<Product, 'id' | 'title' | 'author' | 'publishe
 export interface ProductVariant {
   id: string
   label: string
-  /** Bu varyantın fiyat farkı (TL) */
-  priceDiff: number
   inStock: boolean
 }
 
