@@ -48,10 +48,20 @@ export interface DiscoverItem {
   color: string
 }
 
+/** Ana sayfa etkinlik şeridindeki etkinlik */
 export interface StoreEvent {
   name: string
   place: string
   date: string
+}
+
+/** Mağaza Etkinlikleri sayfasındaki etkinlik (imza günü, söyleşi ...) */
+export interface StoreEventDetail {
+  type: string
+  name: string
+  store: string
+  date: string
+  time: string
 }
 
 /** Ana sayfa vitrin verisi (home.json) */
@@ -91,7 +101,7 @@ export interface InfoPageContent {
   body: string[]
   list?: 'brands' | 'publishers' | 'authors' | 'events' | 'stores' | 'giftcards'
   stores?: StoreInfo[]
-  events?: StoreEvent[]
+  events?: StoreEventDetail[]
 }
 
 /** /api/pages/:slug cevabı */
