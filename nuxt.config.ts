@@ -90,7 +90,9 @@ export default defineNuxtConfig({
     '/hesabim/**': { ssr: false },
     '/login': { ssr: false },
     '/uyeol': { ssr: false },
-    '/sifremi-unuttum': { ssr: false }
+    '/sifremi-unuttum': { ssr: false },
+    // Eski adres yeni favoriler sayfasına yönlenir
+    '/favori-listem': { redirect: '/hesabim/favorilerim' }
   },
 
   nitro: {
