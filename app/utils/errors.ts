@@ -9,3 +9,7 @@ export function toPageError (err: unknown, notFoundMessage = 'Sayfa bulunamadı'
     fatal: true
   })
 }
+
+/** ?yonlendir= adresi sadece site içi olabilir ("//baska-site.com" gibi dış adresler reddedilir) */
+export const safeRedirect = (value: unknown, fallback = '/hesabim'): string =>
+  typeof value === 'string' && value.startsWith('/') && !value.startsWith('//') ? value : fallback
