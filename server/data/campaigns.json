@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "title": "Kitaplarda 3 Al 2 Öde",
+    "subtitle": "Tüm roman kategorisinde",
+    "color": "#e30613",
+    "image": "/images/campaigns/c1.svg",
+    "to": "/kategori/kitap/roman"
+  },
+  {
+    "id": 2,
+    "title": "Plaklarda %25",
+    "subtitle": "Seçili albümler",
+    "color": "#1d1d1b",
+    "image": "/images/campaigns/c2.svg",
+    "to": "/kategori/muzik/yerli-plaklar"
+  },
+  {
+    "id": 3,
+    "title": "Kırtasiye",
+    "subtitle": "Okula dönüş",
+    "color": "#f39200",
+    "image": "/images/campaigns/c3.svg",
+    "to": "/kategori/ofis-kirtasiye"
+  },
+  {
+    "id": 4,
+    "title": "Hediye Kartı",
+    "subtitle": "Sevdiklerine",
+    "color": "#6a1b9a",
+    "image": "/images/campaigns/c4.svg",
+    "to": "/sayfa/hediye-karti"
+  },
+  {
+    "id": 5,
+    "title": "Oyuncak",
+    "subtitle": "Yeni gelenler",
+    "color": "#2e9b48",
+    "image": "/images/campaigns/c5.svg",
+    "to": "/kategori/hobi-oyuncak/yeni-gelenler"
+  }
+]

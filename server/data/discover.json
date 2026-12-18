@@ -1,0 +1,96 @@
+[
+  {
+    "id": 1,
+    "label": "Troy ile 200 TL indirim",
+    "image": "/images/discover/yy-konsept-2027-troy-200tl.webp",
+    "to": "/sayfa/troy-indirim",
+    "color": "#f3f6fa"
+  },
+  {
+    "id": 2,
+    "label": "Dijital Hediye Kartı",
+    "image": "/images/discover/yy-konsept-2027-dijital-hediye-karti.webp",
+    "to": "/sayfa/hediye-karti",
+    "color": "#f3f6fa"
+  },
+  {
+    "id": 3,
+    "label": "2027 Ajandalar",
+    "image": "/images/discover/yy-konsept-2027-ajandalar.webp",
+    "to": {
+      "path": "/arama",
+      "query": {
+        "q": "Ajanda"
+      }
+    },
+    "color": "#f3f6fa"
+  },
+  {
+    "id": 4,
+    "label": "Manyetik Puzzlelar",
+    "image": "/images/discover/yy-konsept-2027-manyetik-puzzlelar.webp",
+    "to": "/kategori/hobi-oyuncak/puzzlelar",
+    "color": "#f3f6fa"
+  },
+  {
+    "id": 5,
+    "label": "Harry Potter 25. Yıl Özel",
+    "image": "/images/discover/yy-konsept-2027-harry-potter-25-yil.webp",
+    "to": "/kategori/kitap/harry-potter-kitaplari",
+    "color": "#f3f6fa"
+  },
+  {
+    "id": 6,
+    "label": "Samsung",
+    "image": "/images/discover/samsung_banner_135x135.webp",
+    "to": "/kategori/elektronik/samsung",
+    "color": "#f3f6fa"
+  },
+  {
+    "id": 7,
+    "label": "İthal Kitaplar",
+    "image": "/images/discover/ithal-kitaplar-yilbasi-135x135.webp",
+    "to": "/kategori/yabanci-dilde-kitaplar",
+    "color": "#f3f6fa"
+  },
+  {
+    "id": 8,
+    "label": "Çocuk Elektroniği",
+    "image": "/images/discover/yy-konsept-2027-cocuk-elektronigi.webp",
+    "to": "/kategori/elektronik",
+    "color": "#f3f6fa"
+  },
+  {
+    "id": 9,
+    "label": "Termoslar",
+    "image": "/images/discover/yy-konsept-2027-termoslar.webp",
+    "to": "/kategori/spor-outdoor/termoslar",
+    "color": "#f3f6fa"
+  },
+  {
+    "id": 10,
+    "label": "Murdle Cinayet Bulmacaları",
+    "image": "/images/discover/yy-konsept-2027-murdle-cinayet-bulmacalari.webp",
+    "to": {
+      "path": "/arama",
+      "query": {
+        "q": "Murdle"
+      }
+    },
+    "color": "#f3f6fa"
+  },
+  {
+    "id": 11,
+    "label": "Elektrikli Scooterlar",
+    "image": "/images/discover/elektrikli-scooter.webp",
+    "to": "/kategori/elektronik/elektrikli-scooterlar",
+    "color": "#f3f6fa"
+  },
+  {
+    "id": 12,
+    "label": "Çizgi Roman",
+    "image": "/images/discover/cizgi_roman_manga300.webp",
+    "to": "/kategori/kitap/cizgi-roman",
+    "color": "#f3f6fa"
+  }
+]

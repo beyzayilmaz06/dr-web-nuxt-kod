@@ -1,0 +1,36 @@
+{
+  "announcement": "Yılbaşı Fırsatları Başladı! Seçili ürünlerde %50'ye varan indirim",
+  "topLinks": [
+    "Hediye Kartı",
+    "Markalar",
+    "Yayınevleri",
+    "Yazarlar",
+    "Mağaza Etkinlikleri",
+    "Mağazalar",
+    "D&R Cafe",
+    "Sipariş Takip"
+  ],
+  "announcementBars": [
+    {
+      "src": "/images/banners/hello-bar.webp",
+      "to": "/kategori/kampanyalar",
+      "bg": "#6f95a8",
+      "alt": "Türk Telekom kampanyası",
+      "bgRight": "#78a6bd"
+    },
+    {
+      "src": "/images/banners/hello-bar-2.webp",
+      "to": "/sayfa/troy-indirim",
+      "bg": "#1d4978",
+      "alt": "Troy ile 200 TL indirim",
+      "bgRight": "#1e4373"
+    },
+    {
+      "src": "/images/banners/hello-bar-3.webp",
+      "to": "/kategori/kampanyalar/super-firsatlar",
+      "bg": "#bf1717",
+      "alt": "Yılbaşı fırsatları",
+      "bgRight": "#bf1717"
+    }
+  ]
+}

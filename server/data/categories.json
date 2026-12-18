@@ -1,0 +1,1042 @@
+[
+  {
+    "id": 1,
+    "label": "KİTAP",
+    "columns": [
+      {
+        "title": "Kategoriler",
+        "links": [
+          {
+            "label": "Yeni Çıkanlar",
+            "slug": "yeni-cikanlar"
+          },
+          {
+            "label": "Çok Satanlar",
+            "slug": "cok-satanlar"
+          },
+          {
+            "label": "Yazarlar",
+            "slug": "yazarlar"
+          },
+          {
+            "label": "Yayınevleri",
+            "slug": "yayinevleri"
+          },
+          {
+            "label": "Edebiyat",
+            "slug": "edebiyat"
+          },
+          {
+            "label": "Roman",
+            "slug": "roman"
+          },
+          {
+            "label": "Kişisel Gelişim",
+            "slug": "kisisel-gelisim"
+          },
+          {
+            "label": "Çocuk ve Gençlik",
+            "slug": "cocuk-ve-genclik"
+          },
+          {
+            "label": "Araştırma - Tarih",
+            "slug": "arastirma-tarih"
+          },
+          {
+            "label": "Yabancı Dilde Kitaplar",
+            "slug": "yabanci-dilde-kitaplar"
+          },
+          {
+            "label": "Çizgi Roman",
+            "slug": "cizgi-roman"
+          },
+          {
+            "label": "Manga",
+            "slug": "manga"
+          },
+          {
+            "label": "e-Kitaplar",
+            "slug": "e-kitaplar"
+          }
+        ]
+      },
+      {
+        "title": "Öne Çıkanlar",
+        "links": [
+          {
+            "label": "Çok Satan İngilizce Kitaplar",
+            "slug": "cok-satan-ingilizce-kitaplar"
+          },
+          {
+            "label": "Ön Siparişli Kitaplar",
+            "slug": "on-siparisli-kitaplar"
+          },
+          {
+            "label": "Son 1 Ayda Çıkmış Kitaplar",
+            "slug": "son-1-ayda-cikmis-kitaplar"
+          },
+          {
+            "label": "Yazar İmzalı Kitaplar",
+            "slug": "yazar-imzali-kitaplar"
+          },
+          {
+            "label": "İndirimli Kitap Setleri",
+            "slug": "indirimli-kitap-setleri"
+          },
+          {
+            "label": "Ödüllü Kitaplar",
+            "slug": "odullu-kitaplar"
+          },
+          {
+            "label": "Harry Potter Kitapları",
+            "slug": "harry-potter-kitaplari"
+          }
+        ]
+      },
+      {
+        "title": "Kampanyalar",
+        "links": [
+          {
+            "label": "Tüm Kitap Kampanyaları",
+            "slug": "tum-kitap-kampanyalari"
+          },
+          {
+            "label": "Son 10 Günün En Düşük Fiyatları",
+            "slug": "son-10-gunun-en-dusuk-fiyatlari"
+          },
+          {
+            "label": "50 TL Altı Kitaplar",
+            "slug": "50-tl-alti-kitaplar"
+          },
+          {
+            "label": "Çok Satan Kitap Setlerinde İndirim!",
+            "slug": "cok-satan-kitap-setlerinde-indirim"
+          },
+          {
+            "label": "3 Kitap 250 TL!",
+            "slug": "3-kitap-250-tl"
+          }
+        ]
+      }
+    ],
+    "title": "Kitap",
+    "slug": "kitap"
+  },
+  {
+    "id": 2,
+    "label": "EĞİTİM\nKİTAPLARI",
+    "columns": [
+      {
+        "title": "Kategoriler",
+        "links": [
+          {
+            "label": "Yeni Çıkanlar",
+            "slug": "yeni-cikanlar"
+          },
+          {
+            "label": "Çok Satanlar",
+            "slug": "cok-satanlar"
+          },
+          {
+            "label": "Üniversiteye Hazırlık",
+            "slug": "universiteye-hazirlik"
+          },
+          {
+            "label": "Liselere Geçiş Sınavı",
+            "slug": "liselere-gecis-sinavi"
+          },
+          {
+            "label": "Lise Ders Kitapları",
+            "slug": "lise-ders-kitaplari"
+          },
+          {
+            "label": "Ortaokul Ders Kitapları",
+            "slug": "ortaokul-ders-kitaplari"
+          },
+          {
+            "label": "İlköğretim Ders Kitapları",
+            "slug": "ilkogretim-ders-kitaplari"
+          },
+          {
+            "label": "Sözlük, Atlas, İmla Kılavuzu",
+            "slug": "sozluk-atlas-imla-kilavuzu"
+          },
+          {
+            "label": "Akademik Kitaplar",
+            "slug": "akademik-kitaplar"
+          },
+          {
+            "label": "Dil Öğrenim Kitapları",
+            "slug": "dil-ogrenim-kitaplari"
+          }
+        ]
+      },
+      {
+        "title": "Öne Çıkanlar",
+        "links": [
+          {
+            "label": "ALES",
+            "slug": "ales"
+          },
+          {
+            "label": "KPSS",
+            "slug": "kpss"
+          },
+          {
+            "label": "YDS",
+            "slug": "yds"
+          },
+          {
+            "label": "YÖKDİL",
+            "slug": "yokdil"
+          },
+          {
+            "label": "DGS",
+            "slug": "dgs"
+          },
+          {
+            "label": "TYT Soru Bankası Kitapları",
+            "slug": "tyt-soru-bankasi-kitaplari"
+          },
+          {
+            "label": "AYT Soru Bankası Kitapları",
+            "slug": "ayt-soru-bankasi-kitaplari"
+          }
+        ]
+      },
+      {
+        "title": "Yayınevleri",
+        "links": [
+          {
+            "label": "Yargı Yayınları",
+            "slug": "yargi-yayinlari"
+          },
+          {
+            "label": "Pegem Akademi Yayıncılık",
+            "slug": "pegem-akademi-yayincilik"
+          },
+          {
+            "label": "Hız Yayınları",
+            "slug": "hiz-yayinlari"
+          },
+          {
+            "label": "Karekök Yayıncılık",
+            "slug": "karekok-yayincilik"
+          },
+          {
+            "label": "Tonguç Akademi",
+            "slug": "tonguc-akademi"
+          }
+        ]
+      }
+    ],
+    "title": "Eğitim Kitapları",
+    "slug": "egitim-kitaplari"
+  },
+  {
+    "id": 3,
+    "label": "ÇOCUK\nKİTAPLARI",
+    "columns": [
+      {
+        "title": "Kategoriler",
+        "links": [
+          {
+            "label": "Yeni Çıkanlar",
+            "slug": "yeni-cikanlar"
+          },
+          {
+            "label": "Çok Satanlar",
+            "slug": "cok-satanlar"
+          },
+          {
+            "label": "Okul Öncesi",
+            "slug": "okul-oncesi"
+          },
+          {
+            "label": "Okul Çağı 6-10 Yaş",
+            "slug": "okul-cagi-6-10-yas"
+          },
+          {
+            "label": "Gençlik 10+ Yaş",
+            "slug": "genclik-10-yas"
+          },
+          {
+            "label": "Klasikler",
+            "slug": "klasikler"
+          },
+          {
+            "label": "Çocuk Fantastik",
+            "slug": "cocuk-fantastik"
+          },
+          {
+            "label": "Masal & Hikaye Kitapları",
+            "slug": "masal-hikaye-kitaplari"
+          },
+          {
+            "label": "Çocuk Gelişim Kitapları",
+            "slug": "cocuk-gelisim-kitaplari"
+          }
+        ]
+      },
+      {
+        "title": "Öne Çıkanlar",
+        "links": [
+          {
+            "label": "Boyama Kitapları",
+            "slug": "boyama-kitaplari"
+          },
+          {
+            "label": "Tübitak Kitapları",
+            "slug": "tubitak-kitaplari"
+          },
+          {
+            "label": "Harry Potter",
+            "slug": "harry-potter"
+          },
+          {
+            "label": "LEGO Kitapları",
+            "slug": "lego-kitaplari"
+          },
+          {
+            "label": "e-Kitaplar",
+            "slug": "e-kitaplar"
+          }
+        ]
+      },
+      {
+        "title": "Kampanyalar",
+        "links": [
+          {
+            "label": "İndirimli Çocuk Kitapları",
+            "slug": "indirimli-cocuk-kitaplari"
+          },
+          {
+            "label": "Çocuklar İçin Kitap Setleri",
+            "slug": "cocuklar-icin-kitap-setleri"
+          },
+          {
+            "label": "Futbol Kitapları",
+            "slug": "futbol-kitaplari"
+          }
+        ]
+      }
+    ],
+    "title": "Çocuk Kitapları",
+    "slug": "cocuk-kitaplari"
+  },
+  {
+    "id": 4,
+    "label": "YABANCI DİLDE\nKİTAPLAR",
+    "columns": [
+      {
+        "title": "Kategoriler",
+        "links": [
+          {
+            "label": "Yeni Çıkanlar",
+            "slug": "yeni-cikanlar"
+          },
+          {
+            "label": "Çok Satanlar",
+            "slug": "cok-satanlar"
+          },
+          {
+            "label": "İş Dünyası",
+            "slug": "is-dunyasi"
+          },
+          {
+            "label": "Çocuk ve Gençlik",
+            "slug": "cocuk-ve-genclik"
+          },
+          {
+            "label": "Edebiyat",
+            "slug": "edebiyat"
+          },
+          {
+            "label": "Dil Eğitim",
+            "slug": "dil-egitim"
+          },
+          {
+            "label": "Kişisel Gelişim",
+            "slug": "kisisel-gelisim"
+          },
+          {
+            "label": "Tarih - Politika",
+            "slug": "tarih-politika"
+          },
+          {
+            "label": "Çizgi Roman - Manga",
+            "slug": "cizgi-roman-manga"
+          }
+        ]
+      },
+      {
+        "title": "Öne Çıkanlar",
+        "links": [
+          {
+            "label": "İngilizce Kitaplar",
+            "slug": "ingilizce-kitaplar"
+          },
+          {
+            "label": "Almanca Kitaplar",
+            "slug": "almanca-kitaplar"
+          },
+          {
+            "label": "Fransızca Kitaplar",
+            "slug": "fransizca-kitaplar"
+          },
+          {
+            "label": "İspanyolca Kitaplar",
+            "slug": "ispanyolca-kitaplar"
+          },
+          {
+            "label": "Rusça Kitaplar",
+            "slug": "rusca-kitaplar"
+          },
+          {
+            "label": "Diğer Diller",
+            "slug": "diger-diller"
+          }
+        ]
+      },
+      {
+        "title": "Kampanyalar",
+        "links": [
+          {
+            "label": "İthal Kitaplarda %40'a Varan İndirim",
+            "slug": "ithal-kitaplarda-40-a-varan-indirim"
+          },
+          {
+            "label": "100 TL Altı Kitaplar",
+            "slug": "100-tl-alti-kitaplar"
+          },
+          {
+            "label": "Son 30 Günde Fiyatı Düşenler",
+            "slug": "son-30-gunde-fiyati-dusenler"
+          }
+        ]
+      }
+    ],
+    "title": "Yabancı Dilde Kitaplar",
+    "slug": "yabanci-dilde-kitaplar"
+  },
+  {
+    "id": 5,
+    "label": "ELEKTRONİK",
+    "columns": [
+      {
+        "title": "Kategoriler",
+        "links": [
+          {
+            "label": "Yeni Gelenler",
+            "slug": "yeni-gelenler"
+          },
+          {
+            "label": "Çok Satanlar",
+            "slug": "cok-satanlar"
+          },
+          {
+            "label": "Akıllı Saatler",
+            "slug": "akilli-saatler"
+          },
+          {
+            "label": "Kulaklıklar",
+            "slug": "kulakliklar"
+          },
+          {
+            "label": "Elektrikli Scooterlar",
+            "slug": "elektrikli-scooterlar"
+          },
+          {
+            "label": "Bluetooth Hoparlör",
+            "slug": "bluetooth-hoparlor"
+          },
+          {
+            "label": "Cep Telefonları",
+            "slug": "cep-telefonlari"
+          },
+          {
+            "label": "Cep Telefonu Aksesuarları",
+            "slug": "cep-telefonu-aksesuarlari"
+          },
+          {
+            "label": "Foto Kamera ve Aksesuarları",
+            "slug": "foto-kamera-ve-aksesuarlari"
+          },
+          {
+            "label": "Akıllı Ev Sistemleri",
+            "slug": "akilli-ev-sistemleri"
+          }
+        ]
+      },
+      {
+        "title": "Öne Çıkanlar",
+        "links": [
+          {
+            "label": "E-kitap Okuyucular",
+            "slug": "e-kitap-okuyucular"
+          },
+          {
+            "label": "Projeksiyon Cihazları",
+            "slug": "projeksiyon-cihazlari"
+          },
+          {
+            "label": "Giyilebilir Teknolojiler",
+            "slug": "giyilebilir-teknolojiler"
+          },
+          {
+            "label": "Usb Bellek",
+            "slug": "usb-bellek"
+          },
+          {
+            "label": "Tablet & PC Aksesuarları",
+            "slug": "tablet-pc-aksesuarlari"
+          },
+          {
+            "label": "Pikaplar",
+            "slug": "pikaplar"
+          }
+        ]
+      },
+      {
+        "title": "Markalar",
+        "links": [
+          {
+            "label": "Apple",
+            "slug": "apple"
+          },
+          {
+            "label": "Samsung",
+            "slug": "samsung"
+          },
+          {
+            "label": "Xiaomi",
+            "slug": "xiaomi"
+          },
+          {
+            "label": "Sony",
+            "slug": "sony"
+          },
+          {
+            "label": "JBL",
+            "slug": "jbl"
+          },
+          {
+            "label": "Philips",
+            "slug": "philips"
+          }
+        ]
+      }
+    ],
+    "title": "Elektronik",
+    "slug": "elektronik"
+  },
+  {
+    "id": 6,
+    "label": "OYUN & KONSOL",
+    "columns": [
+      {
+        "title": "Kategoriler",
+        "links": [
+          {
+            "label": "Konsollar",
+            "slug": "konsollar"
+          },
+          {
+            "label": "Konsol Oyunları",
+            "slug": "konsol-oyunlari"
+          },
+          {
+            "label": "Oyun Aksesuarları",
+            "slug": "oyun-aksesuarlari"
+          },
+          {
+            "label": "Oyuncu Kulaklıkları",
+            "slug": "oyuncu-kulakliklari"
+          }
+        ]
+      }
+    ],
+    "title": "Oyun & Konsol",
+    "slug": "oyun-konsol"
+  },
+  {
+    "id": 7,
+    "label": "HOBİ,\nOYUNCAK",
+    "columns": [
+      {
+        "title": "Kategoriler",
+        "links": [
+          {
+            "label": "Yeni Gelenler",
+            "slug": "yeni-gelenler"
+          },
+          {
+            "label": "Çok Satanlar",
+            "slug": "cok-satanlar"
+          },
+          {
+            "label": "Kız Çocuk Oyuncakları",
+            "slug": "kiz-cocuk-oyuncaklari"
+          },
+          {
+            "label": "Erkek Çocuk Oyuncakları",
+            "slug": "erkek-cocuk-oyuncaklari"
+          },
+          {
+            "label": "Eğitici Oyuncaklar",
+            "slug": "egitici-oyuncaklar"
+          },
+          {
+            "label": "Oyuncak Bebekler",
+            "slug": "oyuncak-bebekler"
+          },
+          {
+            "label": "Yapı Oyuncakları",
+            "slug": "yapi-oyuncaklari"
+          },
+          {
+            "label": "Puzzlelar",
+            "slug": "puzzlelar"
+          },
+          {
+            "label": "Uzaktan Kumandalı Araçlar",
+            "slug": "uzaktan-kumandali-araclar"
+          }
+        ]
+      },
+      {
+        "title": "Öne Çıkanlar",
+        "links": [
+          {
+            "label": "Kutu Oyunları",
+            "slug": "kutu-oyunlari"
+          },
+          {
+            "label": "Figürler",
+            "slug": "figurler"
+          },
+          {
+            "label": "Maketler",
+            "slug": "maketler"
+          },
+          {
+            "label": "Peluşlar",
+            "slug": "peluslar"
+          },
+          {
+            "label": "Oyun Hamurları",
+            "slug": "oyun-hamurlari"
+          },
+          {
+            "label": "Model Taşıtlar",
+            "slug": "model-tasitlar"
+          }
+        ]
+      },
+      {
+        "title": "Markalar",
+        "links": [
+          {
+            "label": "LEGO",
+            "slug": "lego"
+          },
+          {
+            "label": "Hot Wheels",
+            "slug": "hot-wheels"
+          },
+          {
+            "label": "Barbie",
+            "slug": "barbie"
+          },
+          {
+            "label": "Nerf",
+            "slug": "nerf"
+          },
+          {
+            "label": "Play-Doh",
+            "slug": "play-doh"
+          },
+          {
+            "label": "Hasbro Games",
+            "slug": "hasbro-games"
+          }
+        ]
+      }
+    ],
+    "title": "Hobi, Oyuncak",
+    "slug": "hobi-oyuncak"
+  },
+  {
+    "id": 8,
+    "label": "OFİS,\nKIRTASİYE",
+    "columns": [
+      {
+        "title": "Kategoriler",
+        "links": [
+          {
+            "label": "Yeni Gelenler",
+            "slug": "yeni-gelenler"
+          },
+          {
+            "label": "Çok Satanlar",
+            "slug": "cok-satanlar"
+          },
+          {
+            "label": "İlk ve Ortaokul Çantaları",
+            "slug": "ilk-ve-ortaokul-cantalari"
+          },
+          {
+            "label": "Boya ve Resim Malzemeleri",
+            "slug": "boya-ve-resim-malzemeleri"
+          },
+          {
+            "label": "Beslenme Çantaları",
+            "slug": "beslenme-cantalari"
+          },
+          {
+            "label": "Ofis Teknolojileri",
+            "slug": "ofis-teknolojileri"
+          },
+          {
+            "label": "Kalem Kutusu",
+            "slug": "kalem-kutusu"
+          },
+          {
+            "label": "Termos ve Mataralar",
+            "slug": "termos-ve-mataralar"
+          }
+        ]
+      },
+      {
+        "title": "Öne Çıkanlar",
+        "links": [
+          {
+            "label": "Kuru Boyalar",
+            "slug": "kuru-boyalar"
+          },
+          {
+            "label": "Pastel Boyalar",
+            "slug": "pastel-boyalar"
+          },
+          {
+            "label": "Sulu Boyalar",
+            "slug": "sulu-boyalar"
+          },
+          {
+            "label": "Okul Defterleri",
+            "slug": "okul-defterleri"
+          },
+          {
+            "label": "Kalemler",
+            "slug": "kalemler"
+          },
+          {
+            "label": "Defterler",
+            "slug": "defterler"
+          }
+        ]
+      },
+      {
+        "title": "Markalar",
+        "links": [
+          {
+            "label": "Faber-Castell",
+            "slug": "faber-castell"
+          },
+          {
+            "label": "Maped",
+            "slug": "maped"
+          },
+          {
+            "label": "Bic",
+            "slug": "bic"
+          },
+          {
+            "label": "Rotring",
+            "slug": "rotring"
+          },
+          {
+            "label": "Canson",
+            "slug": "canson"
+          }
+        ]
+      }
+    ],
+    "title": "Ofis, Kırtasiye",
+    "slug": "ofis-kirtasiye"
+  },
+  {
+    "id": 9,
+    "label": "EV VE\nYAŞAM",
+    "columns": [
+      {
+        "title": "Kategoriler",
+        "links": [
+          {
+            "label": "Yeni Gelenler",
+            "slug": "yeni-gelenler"
+          },
+          {
+            "label": "Çok Satanlar",
+            "slug": "cok-satanlar"
+          },
+          {
+            "label": "Anne ve Bebek",
+            "slug": "anne-ve-bebek"
+          },
+          {
+            "label": "Dekorasyon Ürünleri",
+            "slug": "dekorasyon-urunleri"
+          },
+          {
+            "label": "Mutfak Ürünleri",
+            "slug": "mutfak-urunleri"
+          },
+          {
+            "label": "Kişisel Aksesuarlar",
+            "slug": "kisisel-aksesuarlar"
+          },
+          {
+            "label": "Kişisel Bakım",
+            "slug": "kisisel-bakim"
+          },
+          {
+            "label": "Tekstil Ürünleri",
+            "slug": "tekstil-urunleri"
+          },
+          {
+            "label": "Parti ve Süslemeler",
+            "slug": "parti-ve-suslemeler"
+          }
+        ]
+      },
+      {
+        "title": "Öne Çıkanlar",
+        "links": [
+          {
+            "label": "Ütüler",
+            "slug": "utuler"
+          },
+          {
+            "label": "Küçük Ev Aletleri",
+            "slug": "kucuk-ev-aletleri"
+          },
+          {
+            "label": "Tencereler ve Tavalar",
+            "slug": "tencereler-ve-tavalar"
+          },
+          {
+            "label": "Pet Shop",
+            "slug": "pet-shop"
+          }
+        ]
+      },
+      {
+        "title": "Markalar",
+        "links": [
+          {
+            "label": "Tefal",
+            "slug": "tefal"
+          },
+          {
+            "label": "Stanley",
+            "slug": "stanley"
+          },
+          {
+            "label": "Victorinox",
+            "slug": "victorinox"
+          }
+        ]
+      }
+    ],
+    "title": "Ev ve Yaşam",
+    "slug": "ev-ve-yasam"
+  },
+  {
+    "id": 10,
+    "label": "SPOR,\nOUTDOOR",
+    "columns": [
+      {
+        "title": "Kategoriler",
+        "links": [
+          {
+            "label": "Yeni Gelenler",
+            "slug": "yeni-gelenler"
+          },
+          {
+            "label": "Çok Satanlar",
+            "slug": "cok-satanlar"
+          },
+          {
+            "label": "Outdoor Ürünler",
+            "slug": "outdoor-urunler"
+          },
+          {
+            "label": "Spor Giyim",
+            "slug": "spor-giyim"
+          }
+        ]
+      },
+      {
+        "title": "Öne Çıkanlar",
+        "links": [
+          {
+            "label": "Termoslar",
+            "slug": "termoslar"
+          },
+          {
+            "label": "Spor Malzemeleri",
+            "slug": "spor-malzemeleri"
+          },
+          {
+            "label": "Kamp & Kampçılık",
+            "slug": "kamp-kampcilik"
+          }
+        ]
+      },
+      {
+        "title": "Markalar",
+        "links": [
+          {
+            "label": "Stanley",
+            "slug": "stanley"
+          }
+        ]
+      }
+    ],
+    "title": "Spor, Outdoor",
+    "slug": "spor-outdoor"
+  },
+  {
+    "id": 11,
+    "label": "MÜZİK",
+    "columns": [
+      {
+        "title": "Kategoriler",
+        "links": [
+          {
+            "label": "Yeni Çıkan Plaklar",
+            "slug": "yeni-cikan-plaklar"
+          },
+          {
+            "label": "Çok Satan Plaklar",
+            "slug": "cok-satan-plaklar"
+          },
+          {
+            "label": "Yerli Plaklar",
+            "slug": "yerli-plaklar"
+          },
+          {
+            "label": "Yabancı Plaklar",
+            "slug": "yabanci-plaklar"
+          },
+          {
+            "label": "Renkli Plaklar",
+            "slug": "renkli-plaklar"
+          },
+          {
+            "label": "Yerli CD'ler",
+            "slug": "yerli-cd-ler"
+          },
+          {
+            "label": "Yabancı CD'ler",
+            "slug": "yabanci-cd-ler"
+          },
+          {
+            "label": "Telli Müzik Aletleri",
+            "slug": "telli-muzik-aletleri"
+          },
+          {
+            "label": "Pikaplar",
+            "slug": "pikaplar"
+          },
+          {
+            "label": "Kulaklıklar",
+            "slug": "kulakliklar"
+          }
+        ]
+      },
+      {
+        "title": "Öne Çıkanlar",
+        "links": [
+          {
+            "label": "Barış Manço",
+            "slug": "baris-manco"
+          },
+          {
+            "label": "Zeki Müren",
+            "slug": "zeki-muren"
+          },
+          {
+            "label": "Sezen Aksu",
+            "slug": "sezen-aksu"
+          },
+          {
+            "label": "Ajda Pekkan",
+            "slug": "ajda-pekkan"
+          },
+          {
+            "label": "The Beatles",
+            "slug": "the-beatles"
+          },
+          {
+            "label": "Queen",
+            "slug": "queen"
+          }
+        ]
+      },
+      {
+        "title": "Markalar",
+        "links": [
+          {
+            "label": "Marshall",
+            "slug": "marshall"
+          },
+          {
+            "label": "JBL",
+            "slug": "jbl"
+          },
+          {
+            "label": "Lenco",
+            "slug": "lenco"
+          },
+          {
+            "label": "Ernie Ball",
+            "slug": "ernie-ball"
+          }
+        ]
+      }
+    ],
+    "title": "Müzik",
+    "slug": "muzik"
+  },
+  {
+    "id": 12,
+    "label": "HEDİYE\nDÜNYASI",
+    "columns": [],
+    "title": "Hediye Dünyası",
+    "slug": "hediye-dunyasi"
+  },
+  {
+    "id": 13,
+    "label": "KAMPANYALAR",
+    "columns": [
+      {
+        "title": "Kategoriler",
+        "links": [
+          {
+            "label": "Süper Fırsatlar",
+            "slug": "super-firsatlar"
+          },
+          {
+            "label": "Güncel Kampanyalar",
+            "slug": "guncel-kampanyalar"
+          }
+        ]
+      }
+    ],
+    "title": "Kampanyalar",
+    "highlight": true,
+    "slug": "kampanyalar"
+  }
+]

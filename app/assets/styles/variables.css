@@ -1,0 +1,41 @@
+/* Tüm sitede kullanılacak ortak değerler.
+   Değerler dr.com.tr'de 1440px genişlikte "Öğeyi Denetle" (computed style) ile ölçüldü. */
+:root {
+  /* Renkler */
+  --color-primary: #084793;     /* lacivert: sepete ekle, arama, linkler */
+  --color-accent: #e20714;      /* kırmızı: sepet sayısı, favori sayısı */
+  --color-red-menu: #ff0000;    /* menüde KAMPANYALAR yazısı */
+  --color-dark: #253d4e;        /* ürün adı/yazar */
+  --color-text: #212529;        /* normal yazı, başlıklar */
+  --color-top-link: #737373;    /* en üstteki küçük linkler */
+  --color-muted: #a2a2a2;       /* eski fiyat */
+  --color-publisher: #adadad;   /* yayınevi */
+  --color-border: #f1f1f3;      /* kart çerçevesi */
+  --color-input-border: #e6eaef;
+  --color-input-bg: #f7f8f9;
+  --color-bg: #ffffff;
+  --color-bg-soft: #f7f7f8;     /* ürün resmi arka planı */
+  --color-success: #009319;     /* yeşil "Sepette" fiyatı */
+  --color-success-bg: #e4f5e2;
+  --color-success-border: #b9e5b4;
+
+  /* Yazı tipi: D&R kendi "SFProDisplay" web fontunu kullanıyor, yedeği arial */
+  --font-family: 'SFProDisplay', 'SF Pro Display', -apple-system, 'Inter', arial, sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 13px;
+  --font-size-md: 14px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+
+  /* Boşluk ve köşe */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --radius: 6px;
+  --radius-card: 16px;
+
+  /* Sayfa genişliği: içerik 1200px + 8px iç boşluk */
+  --container-width: 1216px;
+}

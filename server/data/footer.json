@@ -1,0 +1,146 @@
+{
+  "columns": [
+    {
+      "title": "Kitap",
+      "links": [
+        "e-Kitap",
+        "Edebiyat",
+        "Çocuk ve Gençlik",
+        "Eğitim Başvuru",
+        "Araştırma ve Tarih",
+        "Ders ve Sınav Kitapları",
+        "Çizgi Roman",
+        "Yabancı Dilde Kitaplar"
+      ]
+    },
+    {
+      "title": "Elektronik",
+      "links": [
+        "Kulaklıklar",
+        "Bluetooth Hoparlör",
+        "Cep Telefonu Aksesuarları",
+        "Oyun & Konsol",
+        "Foto Kamera ve Aksesuarları",
+        "e-Kitap Okuyucular"
+      ]
+    },
+    {
+      "title": "Hobi Oyuncak",
+      "links": [
+        "Puzzlelar",
+        "Eğitim Oyuncakları",
+        "Birleştir ve Oyna Setleri",
+        "Figürler",
+        "0-3 Yaş Oyuncakları",
+        "Hobi",
+        "Kutu Oyunları"
+      ]
+    },
+    {
+      "title": "Kırtasiye",
+      "links": [
+        "Kalemler",
+        "Defterler",
+        "Okul Çantası & Matara",
+        "Sanatsal Malzemeler",
+        "Ofis Teknolojileri"
+      ]
+    },
+    {
+      "title": "Müzik",
+      "links": [
+        "Yerli Plaklar",
+        "Yabancı Plaklar",
+        "Kulaklıklar",
+        "Bluetooth Hoparlör"
+      ]
+    },
+    {
+      "title": "Yardım / İletişim",
+      "links": [
+        "Siparişler",
+        "Teslimat ve Kargo",
+        "Fatura",
+        "Sipariş İptali",
+        "İade İşlemleri",
+        "e-Kitap",
+        "Ödeme Yöntemleri",
+        "İşlem Rehberi",
+        "Hediye Kartları"
+      ]
+    },
+    {
+      "title": "Editörden Seçimler",
+      "links": [
+        "Keşfet",
+        "Harry Potter",
+        "1001 kitap",
+        "Ödüllü kitaplar",
+        "Sizin İçin Seçtiklerimiz"
+      ]
+    },
+    {
+      "title": "Kurumsal",
+      "links": [
+        "D&R Hakkında",
+        "İnternet Sitesi Üyeliği Aydınlatma Metni",
+        "İnternet Sitesi Çerez Bilgilendirme Metni",
+        "D&R Mağazalar",
+        "Mağaza Dijital Kart Üyeliği",
+        "Mağaza Dijital Kart Aydınlatma Metni",
+        "Mağaza Dijital Kart Üyelik Sözleşmesi",
+        "D&R Mağaza Etkinlikleri",
+        "D&R Üyeliği Aydınlatma Metni",
+        "Ürün Yorum Değerlendirme Politikası"
+      ]
+    }
+  ],
+  "contact": [
+    {
+      "icon": "store",
+      "label": "Mağazalar",
+      "to": "/sayfa/magazalar",
+      "img": "/images/footer/contact-store.svg"
+    },
+    {
+      "icon": "cup",
+      "label": "D&R Cafe",
+      "to": "/sayfa/dr-cafe",
+      "img": "/images/footer/contact-cafe.svg"
+    },
+    {
+      "icon": "phone",
+      "label": "0850 000 00 00",
+      "href": "tel:08500000000",
+      "img": "/images/footer/contact-phone.svg"
+    },
+    {
+      "icon": "box",
+      "label": "Sipariş Takip",
+      "to": "/hesabim",
+      "img": "/images/footer/contact-order.svg"
+    },
+    {
+      "icon": "chat",
+      "label": "Whatsapp",
+      "to": "/sayfa/iletisim",
+      "img": "/images/footer/contact-whatsapp.svg"
+    }
+  ],
+  "social": [
+    "instagram",
+    "tiktok",
+    "youtube",
+    "twitter",
+    "facebook"
+  ],
+  "payments": [
+    "payment-logo-09",
+    "payment-logo-01",
+    "payment-logo-02",
+    "payment-logo-03",
+    "payment-logo-04",
+    "payment-logo-05",
+    "payment-logo-06"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "_aciklama": "Ana sayfanın gerçek siteden alınan bölümleri (görseller kullanıcının kaydettiği dosyalar, public/images/home/...).",
+  "heroBackground": "/images/home/hediye-slider-bg.png",
+  "dealBackground": "/images/home/gunun-firsati-bg.webp",
+  "brands": {
+    "title": "Evine Güç Katan Markalar",
+    "background": "/images/home/markalar-bg.webp",
+    "to": "/kategori/ev-ve-yasam/kucuk-ev-aletleri",
+    "items": [
+      [
+        "Shark Ninja",
+        "/images/home/brands/MARKALAR_300-x-3007-1.webp",
+        {
+          "path": "/arama",
+          "query": {
+            "q": "Shark"
+          }
+        }
+      ],
+      [
+        "Philips",
+        "/images/home/brands/MARKALAR_300-x-3006-2.webp",
+        "/kategori/elektronik/philips"
+      ],
+      [
+        "Pirantech",
+        "/images/home/brands/MARKALAR_300-x-3002-3.webp",
+        {
+          "path": "/arama",
+          "query": {
+            "q": "Pirantech"
+          }
+        }
+      ],
+      [
+        "Arçelik",
+        "/images/home/brands/MARKALAR_300-x-3004-4.webp",
+        {
+          "path": "/arama",
+          "query": {
+            "q": "Arçelik"
+          }
+        }
+      ],
+      [
+        "Tefal",
+        "/images/home/brands/MARKALAR_300-x-300-8.webp",
+        "/kategori/ev-ve-yasam/tefal"
+      ],
+      [
+        "King",
+        "/images/home/brands/MARKALAR_300-x-3005-5.webp",
+        {
+          "path": "/arama",
+          "query": {
+            "q": "King"
+          }
+        }
+      ]
+    ]
+  },
+  "perfumeBanner": {
+    "image": "/images/home/parfum-banner.webp",
+    "to": "/kategori/ev-ve-yasam/parfum"
+  },
+  "stories": [
+    [
+      "Troy İş Birliği",
+      "300x300-troy.webp",
+      "/sayfa/troy-indirim"
+    ],
+    [
+      "Popüler Ürünler",
+      "POPULER-URUNLER300.webp",
+      "/kategori/kitap/cok-satanlar"
+    ],
+    [
+      "Haftanın Yazarı",
+      "HAFTANIN-YAZARI300.webp",
+      {
+        "path": "/arama",
+        "query": {
+          "q": "Freida McFadden"
+        }
+      }
+    ],
+    [
+      "Kargo Bedava",
+      "KARGO-BEDAVA-URUNLER300.webp",
+      "/kategori/kitap"
+    ],
+    [
+      "Kitap Kampanyaları",
+      "EDITORUN-SECIMI300.webp",
+      "/kategori/kitap/tum-kitap-kampanyalari"
+    ],
+    [
+      "Prestij Kalemler",
+      "SOMESTIR-OZEL300.webp",
+      "/kategori/ofis-kirtasiye/kalemler"
+    ],
+    [
+      "Ödeme Yöntemleri",
+      "ODEME-ALTERNATIFLERI300.webp",
+      "/sayfa/odeme-yontemleri"
+    ],
+    [
+      "Türk Telekom'lulara Özel",
+      "2026-SUBAT-TURK-TELEKOM-OK-2.webp",
+      "/kategori/kampanyalar"
+    ]
+  ],
+  "tiles": [
+    [
+      [
+        "Puzzlelar",
+        "YILBASI-27-BANNER-PUZZLE_398-x-195.webp",
+        "/kategori/hobi-oyuncak/puzzlelar"
+      ],
+      [
+        "Parfümler",
+        "YILBASI-27-BANNER-PARFUM_398-x-195.webp",
+        "/kategori/ev-ve-yasam/parfum"
+      ],
+      [
+        "Peluşlar",
+        "YILBASI-27-BANNER-PELUS_398-x-195.webp",
+        "/kategori/hobi-oyuncak/peluslar"
+      ],
+      [
+        "Kristin Hannah Kitapları",
+        "Kristin-Hannah-Kitaplari-Sepette-_40-Indirim_398-x-195.webp",
+        {
+          "path": "/arama",
+          "query": {
+            "q": "Kristin Hannah"
+          }
+        }
+      ],
+      [
+        "İthal Kitaplarda Sabit Fiyatlar",
+        "Ithal-Kitaplarda-Sabit-Fiyatlar_398-x-195.webp",
+        "/kategori/yabanci-dilde-kitaplar"
+      ],
+      [
+        "Çok Satan Kitap Setleri",
+        "Cok-Satan-Kitap-Setlerinde-y50_398-x-195_Guncel.webp",
+        "/kategori/kitap/cok-satan-kitap-setlerinde-indirim"
+      ]
+    ],
+    [
+      [
+        "İthal Kitaplarda %40",
+        "Ithal-Kitaplarda-y40_398-x-195.webp",
+        "/kategori/yabanci-dilde-kitaplar/ithal-kitaplarda-40-a-varan-indirim"
+      ],
+      [
+        "Beta Kids",
+        "Beta-Kids-Secili-Cocuk-Kitaplari_398-x-195_Ekim.webp",
+        {
+          "path": "/arama",
+          "query": {
+            "q": "Beta"
+          }
+        }
+      ],
+      [
+        "İngilizce Koleksiyon Kitapları",
+        "Ingilizce-Koleksiyon-Kitaplarinda-y50_398-x-195_Guncel.webp",
+        "/kategori/kitap/cok-satan-ingilizce-kitaplar"
+      ],
+      [
+        "Kırtasiye Ürünlerinde %40",
+        "Kirtasiye-Urunlerinde-_40a-Varan-Indirim_398-x-195.webp",
+        "/kategori/ofis-kirtasiye"
+      ],
+      [
+        "Plaklarda İndirim",
+        "Plaklarda-y80-Indirim_398-x-195.webp",
+        "/kategori/muzik/yerli-plaklar"
+      ],
+      [
+        "Mini GT Koleksiyon",
+        "Mini-GTA-Koleksiyon_398-x-195.webp",
+        "/kategori/hobi-oyuncak/model-tasitlar"
+      ]
+    ],
+    [
+      [
+        "Taschen Yayınevi",
+        "Taschen-Yayinevinde-2.ye-y40_398-x-195.webp",
+        {
+          "path": "/arama",
+          "query": {
+            "q": "Taschen"
+          }
+        }
+      ],
+      [
+        "LEGO Kitapları",
+        "2026-TEMMUZ-LEGO-YENI_398-x-195.webp",
+        "/kategori/cocuk-kitaplari/lego-kitaplari"
+      ],
+      [
+        "e-Kitaplarda %25",
+        "E-Kitaplarda-_25-Indirim_398-x-195.webp",
+        "/kategori/kitap/e-kitaplar"
+      ],
+      [
+        "Prestij Kalemler",
+        "Prestij-Kalemlerde-40_398-x-195.webp",
+        "/kategori/ofis-kirtasiye/kalemler"
+      ],
+      [
+        "Bose",
+        "Bose_398-x-195.webp",
+        {
+          "path": "/arama",
+          "query": {
+            "q": "Bose"
+          }
+        }
+      ],
+      [
+        "Butik Defterler",
+        "Butik-Defterlerde-25-Indirim_398-x-195.webp",
+        "/kategori/ofis-kirtasiye/defterler"
+      ]
+    ]
+  ]
+}
