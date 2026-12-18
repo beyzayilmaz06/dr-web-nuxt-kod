@@ -28,6 +28,8 @@ defineEmits<{ click: [] }>()
   display: flex; align-items: center; gap: 5px;
   font-size: 13px; font-weight: 600; line-height: 19.5px;
   color: #000;
+  /* buton olarak çizildiğinde (sepet çekmecesi) tarayıcının varsayılan kenarlığı olmasın */
+  padding: 0; border: none; background: none; font-family: inherit; cursor: pointer;
 }
 .action:hover { color: var(--color-primary); }
 .action__icon { position: relative; display: flex; }
