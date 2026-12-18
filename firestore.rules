@@ -1,0 +1,68 @@
+rules_version = '2';
+// Firestore güvenlik kuralları (Firebase konsolu > Firestore > Rules'a yapıştırılır ya da "firebase deploy --only firestore:rules").
+// Temel ilke: herkes sadece KENDİ verisini okur/yazar. Ürün kataloğu Firestore'da değil, Express API'de.
+//
+// Koleksiyonlar:
+//   users/{uid}        profil (belge kimliği = kullanıcı uid'si)
+//   carts/{uid}        sepet
+//   favorites/{uid}    favoriler
+//   addresses/{id}     adresler (uid alanı sahibini gösterir)
+//   orders/{id}        siparişler (uid alanı; oluşturulduktan sonra değiştirilemez/silinemez)
+//   reviews/{id}       ürün yorumları (herkes okur, sadece sahibi yazar/siler)
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    // Yeni yazılan belgedeki uid alanı giriş yapan kullanıcı olmalı (başkası adına kayıt açılamaz)
+    function createsOwn() { return signedIn() && request.resource.data.uid == request.auth.uid; }
+    // Var olan belgenin sahibi mi
+    function ownsExisting() { return signedIn() && resource.data.uid == request.auth.uid; }
+
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /carts/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /favorites/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /addresses/{id} {
+      allow read, delete: if ownsExisting();
+      allow create: if createsOwn()
+        && request.resource.data.title is string && request.resource.data.title.size() <= 30
+        && request.resource.data.line is string && request.resource.data.line.size() <= 300;
+      // Güncellemede sahiplik değiştirilemez
+      allow update: if ownsExisting() && request.resource.data.uid == resource.data.uid;
+    }
+
+    match /orders/{id} {
+      allow read: if ownsExisting();
+      allow create: if createsOwn()
+        && request.resource.data.status == 'preparing'
+        && request.resource.data.total is number && request.resource.data.total >= 0
+        && request.resource.data.items is list && request.resource.data.items.size() > 0;
+      // Sipariş geçmişi kullanıcı tarafından değiştirilemez (durumu mağaza/yönetici günceller)
+      allow update, delete: if false;
+    }
+
+    match /reviews/{id} {
+      allow read: if true;
+      allow create: if createsOwn()
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+        && request.resource.data.text is string && request.resource.data.text.size() <= 1000;
+      allow delete: if ownsExisting();
+      allow update: if false;
+    }
+
+    // Yukarıda olmayan her şey kapalı
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
