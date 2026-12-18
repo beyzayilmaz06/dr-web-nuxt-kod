@@ -14,8 +14,9 @@ export default defineNuxtPlugin({
       useCartStore().init()
       useFavoritesStore().init()
     }
-    // onNuxtReady: hydration bittikten sonra çalışır
-    if (nuxtApp.isHydrating) onNuxtReady(start)
+    // onNuxtReady: hydration bittikten sonra çalışır. CSR sayfalarda (sunucu HTML üretmedi) hemen başlar,
+    // yoksa giriş kontrolü yapan middleware oturumu beklerken sayfa hiç açılmazdı.
+    if (nuxtApp.isHydrating && nuxtApp.payload.serverRendered) onNuxtReady(start)
     else start()
   }
 })
