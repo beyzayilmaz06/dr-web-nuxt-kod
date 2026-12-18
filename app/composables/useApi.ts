@@ -7,6 +7,9 @@ export class ApiRequestError extends Error {
   constructor (public status: number, message: string) {
     super(message)
   }
+
+  /** Nuxt hatayı NuxtError'a sararken bu alanı korur (404 sayfası doğru kodla gösterilsin) */
+  get statusCode (): number { return this.status }
 }
 
 type Query = Record<string, string | number | boolean | string[] | number[] | null | undefined>
