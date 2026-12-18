@@ -6,7 +6,9 @@ export function toPageError (err: unknown, notFoundMessage = 'Sayfa bulunamadı'
   const status = err instanceof ApiRequestError ? err.status : (err as { statusCode?: number } | null)?.statusCode ?? 500
   return createError({
     statusCode: status === 404 ? 404 : 500,
-    statusMessage: status === 404 ? notFoundMessage : 'Veri yüklenemedi',
+    // HTTP durum metni sadece ASCII olabilir; Türkçe metin "message" alanında
+    statusMessage: status === 404 ? 'Not Found' : 'Server Error',
+    message: status === 404 ? notFoundMessage : 'Veri yüklenemedi',
     fatal: true
   })
 }

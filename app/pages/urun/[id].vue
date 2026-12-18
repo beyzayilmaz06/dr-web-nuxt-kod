@@ -33,7 +33,7 @@ const toast = useToast()
 const { addToCart, toggleFavorite, quickView, favorites, openMiniCart } = useCart()
 
 const id = computed(() => Number(route.params.id))
-if (!Number.isInteger(id.value) || id.value <= 0) throw createError({ statusCode: 404, statusMessage: 'Ürün bulunamadı', fatal: true })
+if (!Number.isInteger(id.value) || id.value <= 0) throw createError({ statusCode: 404, statusMessage: 'Not Found', message: 'Ürün bulunamadı', fatal: true })
 
 // Ürün bilgisi sayfa için şart (hata -> 404 sayfası); benzerler ve yorumlar ayrı istek, gelmese de sayfa açılır
 const { data: detail, error } = await useAsyncData(() => `product:${id.value}`, () => catalog.fetchProduct(id.value), { watch: [id] })
