@@ -54,8 +54,9 @@ const SORTS: SortKey[] = ['popular', 'recommended', 'newest', 'price-asc', 'pric
 /**
  * @param path   API yolu: '/products', '/search', '/brands/samsung/products' ...
  * @param base   Sayfaya özel sabit sorgu ({ category, sub } veya { q, kat })
+ * @param enabled  false iken istek atılmaz (ör. kategori vitrin sayfasında ürün listesi yok)
  */
-export async function useProducts (path: ComputedRef<string>, base: ComputedRef<ProductQuery>) {
+export async function useProducts (path: ComputedRef<string>, base: ComputedRef<ProductQuery>, enabled: () => boolean = () => true) {
   const route = useRoute()
   const router = useRouter()
   const catalog = useCatalogStore()
@@ -71,7 +72,7 @@ export async function useProducts (path: ComputedRef<string>, base: ComputedRef<
   // SSR'da sunucuda çekilir; adres (filtre/sıralama/sayfa) değişince yeniden çekilir
   const { data, status, error, refresh } = await useAsyncData(
     () => `products:${path.value}:${JSON.stringify(query.value)}`,
-    () => catalog.fetchProducts(path.value, query.value),
+    () => (enabled() ? catalog.fetchProducts(path.value, query.value) : Promise.resolve(null)),
     { watch: [query] }
   )
 
