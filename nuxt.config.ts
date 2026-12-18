@@ -4,6 +4,7 @@
 //  - Sayfa bazlı render modu (routeRules): SSR / SSG (prerender) / CSR
 //  - runtimeConfig: Express API adresi ve Firebase ayarları .env dosyasından okunur (koda gizli bilgi yazılmaz)
 import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 
 // Bilgi sayfalarının adresleri (/sayfa/hakkimizda, /sayfa/iletisim ...) build sırasında HTML'e çevrilir (SSG)
 const pages = JSON.parse(readFileSync(new URL('./server-api/data/pages.json', import.meta.url), 'utf8')) as Record<string, unknown>
@@ -21,7 +22,7 @@ export default defineNuxtConfig({
   components: { dirs: [] },
 
   // types/ klasörü hem Nuxt hem Express tarafından kullanılır: import type { Product } from '#types'
-  alias: { '#types': './types' },
+  alias: { '#types': fileURLToPath(new URL('./types', import.meta.url)) },
 
   typescript: {
     strict: true,
