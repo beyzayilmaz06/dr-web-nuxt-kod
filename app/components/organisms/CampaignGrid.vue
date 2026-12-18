@@ -1,26 +1,23 @@
-<script setup>
-// Organizma: Kampanya kutuları (ör. "Kitaplarda 3 Al 2 Öde").
-// İlk kutu büyük, diğerleri yanında küçük görünür.
-defineProps({
-  campaigns: { type: Array, required: true }
-  // [{ id, title, subtitle, image, color }]
-})
+<script setup lang="ts">
+// Organizma: Kampanya kutuları (/kampanyalar sayfası). İlk kutu büyük, diğerleri yanında küçük görünür.
+import type { Campaign } from '#types'
+import { formatDate } from '~/utils/format'
+
+defineProps<{ campaigns: Campaign[] }>()
 </script>
 
 <template>
   <section class="campaigns">
     <RouterLink
       v-for="c in campaigns"
-      :key="c.id"
-      :to="c.to || '/kategori/kampanyalar'"
+      :key="c.slug"
+      :to="c.to"
       class="campaigns__item"
-      :style="{
-        backgroundColor: c.color || 'var(--color-dark)',
-        backgroundImage: c.image ? `url(${c.image})` : 'none'
-      }"
+      :style="{ backgroundColor: c.color || 'var(--color-dark)' }"
     >
       <span class="campaigns__title">{{ c.title }}</span>
       <span v-if="c.subtitle" class="campaigns__subtitle">{{ c.subtitle }}</span>
+      <span class="campaigns__meta">{{ c.productCount ?? 0 }} ürün · Son gün {{ formatDate(c.endsAt) }}</span>
     </RouterLink>
   </section>
 </template>
@@ -53,4 +50,5 @@ defineProps({
   .campaigns__item { background-size: 55% auto; background-position: right top; background-repeat: no-repeat; }
   .campaigns__item:first-child { background-size: 40% auto; }
 }
+.campaigns__meta { margin-top: 8px; font-size: 12px; opacity: .85; }
 </style>

@@ -1,26 +1,26 @@
-<script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
-import { smoothScrollBy } from '@/utils/smoothScroll'
-import BaseIcon from '@/components/atoms/BaseIcon.vue'
-
+<script setup lang="ts">
 // Organizma: "Yeni Çıkan Trend Kitaplar" lacivert bandı.
 // Ölçü: 1200x273, #092c57 zemin, 16px köşe, iç boşluk 20px 40px 0.
-// Başlık 26px/700 beyaz, açıklama 14px, kırmızı buton 14px/600 (10px 20px, 4px köşe).
-defineProps({
-  books: { type: Array, required: true }
-})
-const track = ref(null)
-// Gerçek sitedeki gibi: 5 kitap birden 600 ms'de kayar; 5 sn'de bir kendiliğinden ilerler,
-// fare üstündeyken durur.
-const move = (d) => {
+// 5 kitap birden 600 ms'de kayar; 5 sn'de bir kendiliğinden ilerler, fare üstündeyken durur.
+import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { smoothScrollBy } from '~/utils/smoothScroll'
+import BaseIcon from '~/components/atoms/BaseIcon.vue'
+import ProductImage from '~/components/atoms/ProductImage.vue'
+import type { Product } from '#types'
+
+defineProps<{ books: Product[] }>()
+const track = ref<HTMLElement | null>(null)
+const move = (d: number) => {
   const c = track.value?.children
-  const step = c && c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : 140 // kitap + boşluk
+  const a = c?.[0] as HTMLElement | undefined
+  const b = c?.[1] as HTMLElement | undefined
+  const step = a && b ? b.offsetLeft - a.offsetLeft : 140 // kitap + boşluk
   smoothScrollBy(track.value, d * step * 5, 600)
 }
-let timer = null
+let timer: ReturnType<typeof setInterval> | undefined
 const hovering = ref(false)
 const startAuto = () => { clearInterval(timer); timer = setInterval(() => { if (!hovering.value && !document.hidden) move(1) }, 5000) }
-const scroll = (d) => { move(d); startAuto() }
+const scroll = (d: number) => { move(d); startAuto() }
 onMounted(startAuto)
 onBeforeUnmount(() => clearInterval(timer))
 </script>
@@ -37,7 +37,7 @@ onBeforeUnmount(() => clearInterval(timer))
       <button class="trend__arrow trend__arrow--l" aria-label="Geri" @click="scroll(-1)"><BaseIcon name="chevron-left" :size="18" /></button>
       <div ref="track" class="trend__books">
         <RouterLink v-for="b in books" :key="b.id" :to="`/urun/${b.id}`" class="trend__book">
-          <img :src="b.image" :alt="b.title" />
+          <ProductImage :product="b" :width="120" />
         </RouterLink>
       </div>
       <button class="trend__arrow trend__arrow--r" aria-label="İleri" @click="scroll(1)"><BaseIcon name="chevron-right" :size="18" /></button>
@@ -67,7 +67,7 @@ onBeforeUnmount(() => clearInterval(timer))
 .trend__books { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; padding: 0 10px 16px; position: relative; z-index: 1; }
 .trend__books::-webkit-scrollbar { display: none; }
 .trend__book { flex: 0 0 120px; }
-.trend__book img { width: 120px; height: 170px; object-fit: cover; object-position: center; box-shadow: 0 6px 14px rgba(0,0,0,.35); }
+.trend__book :deep(.pimg) { width: 120px !important; height: 170px !important; box-shadow: 0 6px 14px rgba(0,0,0,.35); }
 .trend__board { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: linear-gradient(#f2f2f2, #cfcfcf); border-radius: 2px; }
 .trend__arrow {
   position: absolute; top: 45%; z-index: 2;

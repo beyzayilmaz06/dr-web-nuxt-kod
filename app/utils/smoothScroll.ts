@@ -1,7 +1,7 @@
 // Yardımcı: Yatay listeyi KAYARAK kaydırır (requestAnimationFrame ile, 450 ms).
 // Tarayıcının "behavior: smooth" ayarına bağlı kalmaz; bazı Windows/Chrome ayarlarında
 // smooth kaydırma kapalı olduğu için listeler animasyonsuz atlıyordu.
-export function smoothScrollBy (el, dx, duration = 450) {
+export function smoothScrollBy (el: HTMLElement | null | undefined, dx: number, duration = 450): void {
   if (!el) return
   const start = el.scrollLeft
   const max = el.scrollWidth - el.clientWidth
@@ -13,8 +13,8 @@ export function smoothScrollBy (el, dx, duration = 450) {
   const snap = el.style.scrollSnapType
   el.style.scrollSnapType = 'none' // animasyon sırasında yapışma (snap) kapalı
   const t0 = performance.now()
-  const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2)
-  const step = (now) => {
+  const ease = (t: number): number => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2)
+  const step = (now: number): void => {
     const t = Math.min(1, (now - t0) / duration)
     el.scrollLeft = start + (target - start) * ease(t)
     if (t < 1) requestAnimationFrame(step)

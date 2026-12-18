@@ -1,47 +1,40 @@
-<script setup>
-import { ref, computed } from 'vue'
-import BaseIcon from '@/components/atoms/BaseIcon.vue'
-
+<script setup lang="ts">
 // Organizma: "Haftanın En Çok Satan Kitapları" (dr.com.tr 1440px ölçüleri).
-// Kütüphane arka planlı 1200x479 kutu (16px köşe, iç boşluk 20px 15px 30px).
-// Kitaplar 3B "coverflow" düzeninde: seçili kitap solda tam boyda (236x353, 14px beyaz çerçeve),
-// sağındakiler her adımda 161px derine iterek küçülür (perspektif 1200px).
-// Oklara basınca seçili kitap 300 ms'de bir sonrakine geçer; geçilenler sol tarafa dizilir.
+// Ahşap tonlu 1200x479 kutu (16px köşe). Kitaplar 3B "coverflow" düzeninde: seçili kitap solda tam boyda
+// (236x353, 14px beyaz çerçeve), sağındakiler her adımda 161px derine iterek küçülür (perspektif 1200px).
 // Bir kitaba tıklayınca seçili değilse önce o kitap öne gelir, seçiliyse ürün sayfası açılır.
-const props = defineProps({
-  books: { type: Array, required: true },
-  background: { type: String, default: '/images/home/cok-satanlar-bg.webp' }
-})
-const SLIDE_W = 236   // kart genişliği (aralarında boşluk yok)
-const DEPTH = 161     // her adımda derinlik (depth 140 x modifier 1.15)
-const ORIGIN_X = 214  // seçili kartın ortası, kutunun solundan (gerçek sitede 341-127)
+import { ref, computed } from 'vue'
+import BaseIcon from '~/components/atoms/BaseIcon.vue'
+import ProductImage from '~/components/atoms/ProductImage.vue'
+import type { Product } from '#types'
+
+const props = defineProps<{ books: Product[] }>()
+const SLIDE_W = 236 // kart genişliği
+const DEPTH = 161 // her adımda derinlik
+const ORIGIN_X = 214 // seçili kartın ortası, kutunun solundan
 
 const active = ref(0)
 const n = computed(() => props.books.length)
-const go = (d) => {
+const go = (d: number) => {
   let i = active.value + d
-  if (i >= n.value) i = 0           // sona gelince başa
-  if (i < 0) i = n.value - 1        // baştan geri basınca sona
+  if (i >= n.value) i = 0
+  if (i < 0) i = n.value - 1
   active.value = i
 }
-const slideStyle = (i) => {
+const slideStyle = (i: number) => {
   const d = i - active.value
   return {
     left: `${ORIGIN_X - SLIDE_W / 2 + d * SLIDE_W}px`,
     transform: `translate3d(0, 0, ${-DEPTH * Math.abs(d)}px)`,
     zIndex: 100 - Math.abs(d),
-    visibility: d < -4 ? 'hidden' : 'visible'
+    visibility: (d < -4 ? 'hidden' : 'visible') as 'hidden' | 'visible'
   }
 }
-const onBook = (i, e) => { if (i !== active.value) { e.preventDefault(); active.value = i } }
-
-// Arka plan görseli yoksa ahşap tonlu yedek zemin
-const bgOk = ref(true)
+const onBook = (i: number, e: MouseEvent) => { if (i !== active.value) { e.preventDefault(); active.value = i } }
 </script>
 
 <template>
-  <section class="shelf" :class="{ 'shelf--fallback': !bgOk }" :style="bgOk ? { backgroundImage: `url(${background})` } : null">
-    <img :src="background" alt="" style="display:none" @error="bgOk = false" />
+  <section class="shelf shelf--fallback">
     <div class="shelf__head">
       <h2 class="shelf__title">Haftanın En Çok Satan Kitapları</h2>
       <RouterLink to="/kategori/kitap/cok-satanlar" class="shelf__all">Tümünü Göster <BaseIcon name="chevron-right" :size="14" /></RouterLink>
@@ -50,7 +43,7 @@ const bgOk = ref(true)
       <div class="shelf__stage" :style="{ perspectiveOrigin: `${ORIGIN_X}px 191.5px` }">
         <RouterLink v-for="(b, i) in books" :key="b.id" :to="`/urun/${b.id}`" class="shelf__book"
           :class="{ 'is-active': i === active }" :style="slideStyle(i)" :title="b.title" @click="onBook(i, $event)">
-          <img :src="b.image" :alt="b.title" loading="lazy" />
+          <ProductImage :product="b" :width="208" />
         </RouterLink>
       </div>
     </div>
@@ -81,7 +74,7 @@ const bgOk = ref(true)
   box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
   transition: transform .3s ease, left .3s ease;
 }
-.shelf__book img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shelf__book :deep(.pimg) { width: 100% !important; height: 100% !important; }
 .shelf__arrow {
   position: absolute; top: 240px; z-index: 200;
   width: 44px; height: 44px; border: none; border-radius: 50%;

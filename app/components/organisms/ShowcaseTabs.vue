@@ -1,19 +1,17 @@
-<script setup>
-import { ref, computed } from 'vue'
-import ProductCarousel from '@/components/organisms/ProductCarousel.vue'
-import BaseIcon from '@/components/atoms/BaseIcon.vue'
-
+<script setup lang="ts">
 // Organizma: "Vitrin Ürünleri" sekmeli bölüm.
 // Ölçü: #f5f6f2 zemin, 1px #eaeaea çerçeve, 20px köşe, iç boşluk 30px 8px 0.
 // Başlık 24px/600 ortalı; sekmeler 18px, 48px yükseklik, 45px yuvarlak; seçili sekme lacivert.
-const props = defineProps({
-  tabs: { type: Array, required: true },
-  itemsByTab: { type: Object, required: true }
-})
-defineEmits(['add-to-cart'])
+import { ref, computed } from 'vue'
+import ProductCarousel from './ProductCarousel.vue'
+import BaseIcon from '~/components/atoms/BaseIcon.vue'
+import type { Product } from '#types'
 
-const active = ref(props.tabs[0])
-const items = computed(() => props.itemsByTab[active.value] || [])
+const props = withDefaults(defineProps<{ tabs: string[]; itemsByTab: Record<string, Product[]>; favoriteIds?: number[] }>(), { favoriteIds: () => [] })
+defineEmits<{ 'add-to-cart': [product: Product]; 'toggle-favorite': [product: Product]; 'quick-view': [product: Product] }>()
+
+const active = ref(props.tabs[0] ?? '')
+const items = computed(() => props.itemsByTab[active.value] ?? [])
 </script>
 
 <template>
@@ -35,7 +33,7 @@ const items = computed(() => props.itemsByTab[active.value] || [])
     </div>
 
     <!-- :key ile sekme değişince karusel baştan başlar -->
-    <ProductCarousel :key="active" :products="items" :autoplay="8000" :speed="1000" @add-to-cart="$emit('add-to-cart', $event)" />
+    <ProductCarousel :key="active" :products="items" :autoplay="8000" :speed="1000" :favorite-ids="favoriteIds" @add-to-cart="$emit('add-to-cart', $event)" @toggle-favorite="$emit('toggle-favorite', $event)" @quick-view="$emit('quick-view', $event)" />
   </section>
 </template>
 
