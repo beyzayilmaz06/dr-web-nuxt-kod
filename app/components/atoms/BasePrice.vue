@@ -1,23 +1,16 @@
-<script setup>
-import { computed } from 'vue'
-
+<script setup lang="ts">
 // Atom: Fiyat. İndirim varsa eski fiyat üstü çizili gösterilir.
-const props = defineProps({
-  price: { type: Number, required: true },
-  oldPrice: { type: Number, default: null }
-})
+import { computed } from 'vue'
+import { formatPrice } from '~/utils/format'
 
-// 1234.5 -> "1.234,50 TL" (Türkçe para formatı)
-const format = (value) =>
-  value.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL'
-
-const hasDiscount = computed(() => props.oldPrice && props.oldPrice > props.price)
+const props = withDefaults(defineProps<{ price: number; oldPrice?: number | null }>(), { oldPrice: null })
+const hasDiscount = computed(() => props.oldPrice !== null && props.oldPrice > props.price)
 </script>
 
 <template>
   <div class="price">
-    <span v-if="hasDiscount" class="price__old">{{ format(oldPrice) }}</span>
-    <span class="price__current">{{ format(price) }}</span>
+    <span v-if="hasDiscount" class="price__old">{{ formatPrice(oldPrice ?? 0) }}</span>
+    <span class="price__current">{{ formatPrice(price) }}</span>
   </div>
 </template>
 

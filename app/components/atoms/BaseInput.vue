@@ -1,20 +1,31 @@
-<script setup>
-// Atom: Yazı kutusu. v-model ile kullanılabilir.
-defineProps({
-  modelValue: { type: String, default: '' },
-  placeholder: { type: String, default: '' },
-  type: { type: String, default: 'text' }
-})
-defineEmits(['update:modelValue'])
+<script setup lang="ts">
+// Atom: Yazı kutusu. v-model ile kullanılır (defineModel). invalid iken kırmızı çerçeve.
+withDefaults(defineProps<{
+  id?: string
+  type?: 'text' | 'email' | 'password' | 'tel' | 'number' | 'search'
+  placeholder?: string
+  invalid?: boolean
+  autocomplete?: string
+  maxlength?: number
+  inputmode?: 'text' | 'numeric' | 'email' | 'tel'
+}>(), { id: undefined, type: 'text', placeholder: '', invalid: false, autocomplete: undefined, maxlength: undefined, inputmode: undefined })
+const model = defineModel<string>({ default: '' })
+defineEmits<{ blur: [] }>()
 </script>
 
 <template>
   <input
+    :id="id"
+    v-model="model"
     class="input"
+    :class="{ 'is-invalid': invalid }"
     :type="type"
-    :value="modelValue"
     :placeholder="placeholder"
-    @input="$emit('update:modelValue', $event.target.value)"
+    :autocomplete="autocomplete"
+    :maxlength="maxlength"
+    :inputmode="inputmode"
+    :aria-invalid="invalid"
+    @blur="$emit('blur')"
   />
 </template>
 
@@ -29,4 +40,5 @@ defineEmits(['update:modelValue'])
   outline: none;
 }
 .input:focus { border-color: var(--color-primary); }
+.input.is-invalid { border-color: var(--color-accent); background: #fff7f7; }
 </style>

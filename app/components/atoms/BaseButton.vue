@@ -1,19 +1,26 @@
-<script setup>
-// Atom: Buton. Görünümü "variant", boyutu "size" ile seçilir.
-defineProps({
-  variant: { type: String, default: 'primary' }, // primary | outline | ghost
-  size: { type: String, default: 'md' },         // sm | md | lg
-  block: { type: Boolean, default: false }       // true ise tam genişlik
-})
-defineEmits(['click'])
+<script setup lang="ts">
+// Atom: Buton. Görünümü "variant", boyutu "size" ile seçilir. loading iken içinde dönen çember görünür.
+withDefaults(defineProps<{
+  variant?: 'primary' | 'outline' | 'ghost' | 'danger'
+  size?: 'sm' | 'md' | 'lg'
+  block?: boolean
+  type?: 'button' | 'submit'
+  disabled?: boolean
+  loading?: boolean
+}>(), { variant: 'primary', size: 'md', block: false, type: 'button', disabled: false, loading: false })
+defineEmits<{ click: [event: MouseEvent] }>()
 </script>
 
 <template>
   <button
     class="btn"
-    :class="[`btn--${variant}`, `btn--${size}`, { 'btn--block': block }]"
+    :type="type"
+    :disabled="disabled || loading"
+    :aria-busy="loading"
+    :class="[`btn--${variant}`, `btn--${size}`, { 'btn--block': block, 'is-loading': loading }]"
     @click="$emit('click', $event)"
   >
+    <span v-if="loading" class="btn__spin" aria-hidden="true"></span>
     <slot />
   </button>
 </template>
@@ -41,4 +48,9 @@ defineEmits(['click'])
 .btn--outline:hover { background: var(--color-primary); color: #fff; }
 .btn--ghost { background: transparent; color: var(--color-text); }
 .btn--ghost:hover { color: var(--color-primary); }
+.btn--danger { background: #fff; color: var(--color-accent); border-color: var(--color-accent); }
+.btn--danger:hover { background: var(--color-accent); color: #fff; }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+.btn__spin { width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: btn-spin .7s linear infinite; }
+@keyframes btn-spin { to { transform: rotate(360deg); } }
 </style>

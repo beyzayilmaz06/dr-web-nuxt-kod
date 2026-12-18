@@ -1,8 +1,6 @@
-<script setup>
+<script setup lang="ts">
 // Atom: Rozet. Ürün kartında "%20 İndirim", "Yeni" gibi etiketler için.
-defineProps({
-  variant: { type: String, default: 'primary' } // primary | dark | success
-})
+withDefaults(defineProps<{ variant?: 'primary' | 'dark' | 'success' }>(), { variant: 'primary' })
 </script>
 
 <template>
