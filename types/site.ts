@@ -89,7 +89,7 @@ export interface StoreInfo {
 export interface InfoPageContent {
   title: string
   body: string[]
-  list?: 'brands' | 'publishers' | 'authors' | 'events' | 'stores'
+  list?: 'brands' | 'publishers' | 'authors' | 'events' | 'stores' | 'giftcards'
   stores?: StoreInfo[]
   events?: StoreEvent[]
 }

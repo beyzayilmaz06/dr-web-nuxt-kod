@@ -1,79 +1,84 @@
-<script setup>
-// Sayfa: Bilgi sayfaları (/sayfa/:slug): Markalar, Yayınevleri, Yazarlar, Mağazalar,
-// Mağaza Etkinlikleri, Teslimat ve Kargo, sözleşmeler... Metinler data/pages.json'da.
-// Markalar / Yayınevleri / Yazarlar listeleri sunucuda katalogdan otomatik çıkarılır (A-Z, harfe göre süzülür).
-// Adres: pages/sayfa/[slug].vue. Bu sayfalar nuxt.config.ts'de "prerender: true": build sırasında
-// bir kez HTML'e çevrilir (SSG), her istekte yeniden üretilmez.
-// Veri: catalog store -> GET /api/pages/:slug (A-Z listeler sunucuda katalogdan çıkarılır).
+<script setup lang="ts">
+// SAYFA: Bilgi sayfaları (/sayfa/:slug): Hakkımızda, İletişim, Gizlilik Politikası, İade ve Değişim,
+// Kullanım Koşulları, Markalar, Yayınevleri, Yazarlar, Mağazalar, Mağaza Etkinlikleri ...
+// Render: SSG — nuxt.config.ts routeRules '/sayfa/**': { prerender: true }. Build sırasında bir kez HTML'e
+// çevrilir, her istekte yeniden üretilmez (içerik nadiren değişir).
+// Dinamik rota: pages/sayfa/[slug].vue. Veri: GET /api/pages/:slug (metinler server-api/data/pages.json'da;
+// A-Z listeler sunucuda katalogdan çıkarılır).
 import { ref, computed, watch } from 'vue'
-import { useRoute, useAsyncData, useHead } from '#imports'
-import Breadcrumb from '@/components/molecules/Breadcrumb.vue'
-import { useCatalogStore } from '@/stores/catalog'
+import Breadcrumb from '~/components/molecules/Breadcrumb.vue'
+import ContactForm from '~/components/organisms/ContactForm.vue'
+import { useCatalogStore } from '~/stores/catalog'
+import { useSeo } from '~/composables/useSeo'
+import { colorFor } from '~/utils/color'
+import { toPageError } from '~/utils/errors'
+import type { StoreInfo } from '#types'
 
 const route = useRoute()
 const catalog = useCatalogStore()
-const slug = computed(() => String(route.params.slug))
-await useAsyncData(() => 'page:' + slug.value, () => catalog.fetchInfoPage(slug.value).catch(() => null), { watch: [slug] })
-const info = computed(() => catalog.infoPages[slug.value] || null)
-const page = computed(() => info.value?.page || null)
-useHead(() => ({ title: page.value ? `${page.value.title} - D&R` : 'D&R' }))
+const slug = computed(() => String(route.params.slug ?? ''))
+const { data: info, error } = await useAsyncData(() => `page:${slug.value}`, () => catalog.fetchInfoPage(slug.value), { watch: [slug] })
+if (error.value) throw toPageError(error.value)
+const page = computed(() => info.value?.page ?? null)
+
+useSeo({
+  title: () => page.value?.title ?? 'Sayfa',
+  description: () => page.value?.body[0]?.slice(0, 155) ?? ''
+})
 
 // A-Z listeler (isimler ve ürün sayıları sunucudan gelir)
-const names = computed(() => (info.value?.names || []).map((x) => x.name))
-const countMap = computed(() => Object.fromEntries((info.value?.names || []).map((x) => [x.name, x.count])))
-const count = (n) => countMap.value[n] || 0
+const names = computed(() => (info.value?.names ?? []).map((x) => x.name))
+const countMap = computed<Record<string, number>>(() => Object.fromEntries((info.value?.names ?? []).map((x) => [x.name, x.count])))
+const count = (n: string) => countMap.value[n] ?? 0
 const isAZ = computed(() => names.value.length > 0)
 const ALPHABET = 'A B C Ç D E F G H I İ J K L M N O Ö P Q R S Ş T U Ü V W X Y Z'.split(' ')
-const first = (n) => n.charAt(0).toLocaleUpperCase('tr')
+const first = (n: string) => n.charAt(0).toLocaleUpperCase('tr')
 const letter = ref('A')
 const filterText = ref('')
 const pageNo = ref(1)
 const PER_PAGE = 60
-watch(() => route.params.slug, () => { letter.value = 'A'; filterText.value = ''; pageNo.value = 1 })
+watch(slug, () => { letter.value = 'A'; filterText.value = ''; pageNo.value = 1 })
 watch([letter, filterText], () => { pageNo.value = 1 })
-const hasLetter = (l) => names.value.some((n) => first(n) === l)
+const hasLetter = (l: string) => names.value.some((n) => first(n) === l)
 // Arama yazılıysa tüm harflerde arar, değilse seçili harfle başlayanları gösterir (gerçek sitedeki gibi)
 const filtered = computed(() => {
   const q = filterText.value.trim().toLocaleLowerCase('tr')
-  return names.value.filter((n) => q ? n.toLocaleLowerCase('tr').includes(q) : first(n) === letter.value)
+  return names.value.filter((n) => (q ? n.toLocaleLowerCase('tr').includes(q) : first(n) === letter.value))
 })
 const pages_ = computed(() => Math.max(1, Math.ceil(filtered.value.length / PER_PAGE)))
 const shownNames = computed(() => filtered.value.slice((pageNo.value - 1) * PER_PAGE, pageNo.value * PER_PAGE))
 // Üstteki yuvarlak "öne çıkanlar": en çok ürünü olan 14 isim (sunucuda seçilir)
-const featured = computed(() => info.value?.featured || [])
-const initials = (n) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toLocaleUpperCase('tr')
-const COLORS = ['#084793', '#e20714', '#009319', '#7a4a26', '#5b2a86', '#c27c0e', '#0f6e6e']
-const colorOf = (n) => COLORS[[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length]
-const featTrack = ref(null)
-const featScroll = (d) => featTrack.value?.scrollBy({ left: d * 152 * 4, behavior: 'smooth' })
-const searchLabel = computed(() => ({ authors: 'Yazar ara...', publishers: 'Yayınevi ara...', brands: 'Marka ara...' })[page.value?.list])
+const featured = computed(() => info.value?.featured ?? [])
+const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w.charAt(0)).join('').toLocaleUpperCase('tr')
+const featTrack = ref<HTMLElement | null>(null)
+const featScroll = (d: number) => featTrack.value?.scrollBy({ left: d * 152 * 4, behavior: 'smooth' })
+const SEARCH_LABELS: Record<string, string> = { authors: 'Yazar ara...', publishers: 'Yayınevi ara...', brands: 'Marka ara...' }
+const searchLabel = computed(() => SEARCH_LABELS[page.value?.list ?? ''] ?? 'Ara...')
 
 // Mağazalar: il seçimi + mağaza adı ile süzme
 const CITIES = ['İstanbul - Anadolu', 'İstanbul - Avrupa', 'Adana', 'Ankara', 'Antalya', 'Bursa', 'Eskişehir', 'İzmir', 'Kocaeli', 'Konya', 'Samsun', 'Trabzon']
 const city = ref('İstanbul - Anadolu')
 const storeQuery = ref('')
-const stores = computed(() => (page.value?.stores || []).filter((st) => st.city === city.value &&
+const stores = computed(() => (page.value?.stores ?? []).filter((st) => st.city === city.value &&
   st.name.toLocaleLowerCase('tr').includes(storeQuery.value.trim().toLocaleLowerCase('tr'))))
-const mapUrl = (st) => `https://www.google.com/maps/search/${encodeURIComponent(st.name)}`
+const mapUrl = (st: StoreInfo) => `https://www.google.com/maps/search/${encodeURIComponent(st.name)}`
 const STORE_MENU = [
-  { label: 'Hakkımızda', to: '/sayfa/dr-hakkinda' },
+  { label: 'Hakkımızda', to: '/sayfa/hakkimizda' },
   { label: 'Mağazalarımız', to: '/sayfa/magazalar' },
-  { label: 'D&R Cafe', to: '/sayfa/dr-cafe' },
-  { label: 'İletişim', to: '/sayfa/iletisim' }
+  { label: 'İletişim', to: '/sayfa/iletisim' },
+  { label: 'Yardım', to: '/yardim' }
 ]
 
 // Hediye kartı tutarları (tanıtım)
 const CARDS = [100, 250, 500, 1000]
-const heroOk = ref(true)
 
-const crumbs = computed(() => [{ label: 'Ana sayfa', to: '/' }, { label: page.value?.title || 'Sayfa' }])
+const crumbs = computed(() => [{ label: 'Ana sayfa', to: '/' }, { label: page.value?.title ?? 'Sayfa' }])
 </script>
 
 <template>
   <!-- Mağazalar: gerçek sitedeki gibi görselli başlık + sol menü + il seçimi + mağaza kartları -->
   <div v-if="page && page.list === 'stores'" class="stores">
-    <div class="stores__hero" :class="{ 'stores__hero--fb': !heroOk }" :style="heroOk ? { backgroundImage: `linear-gradient(rgba(9, 30, 62, .55), rgba(9, 30, 62, .55)), url('/images/home/new-magaza.webp')` } : null">
-      <img :src="'/images/home/new-magaza.webp'" alt="" style="display:none" @error="heroOk = false" />
+    <div class="stores__hero stores__hero--fb">
       <h1>MAĞAZALARIMIZ</h1>
       <p>D&amp;R Senin Dünyan</p>
     </div>
@@ -131,7 +136,7 @@ const crumbs = computed(() => [{ label: 'Ana sayfa', to: '/' }, { label: page.va
           <button class="az__nav az__nav--l" aria-label="Geri" @click="featScroll(-1)">‹</button>
           <div ref="featTrack" class="az__feat-track">
             <RouterLink v-for="n in featured" :key="n" :to="{ path: '/arama', query: { q: n } }" class="az__person" :title="n">
-              <span class="az__avatar"><span :style="{ background: colorOf(n) }">{{ initials(n) }}</span></span>
+              <span class="az__avatar"><span :style="{ background: colorFor(n) }">{{ initials(n) }}</span></span>
               <p>{{ n }}</p>
             </RouterLink>
           </div>
@@ -180,9 +185,10 @@ const crumbs = computed(() => [{ label: 'Ana sayfa', to: '/' }, { label: page.va
         <div v-for="c in CARDS" :key="c" class="gcard"><span>D&amp;R</span><strong>{{ c }} TL</strong><small>Hediye Kartı</small></div>
       </div>
 
+      <ContactForm v-if="slug === 'iletisim'" />
+
       <RouterLink v-if="!isAZ" to="/" class="info__back">‹ Alışverişe devam et</RouterLink>
     </template>
-    <p v-else class="info__text info__404">Sayfa bulunamadı. <RouterLink to="/">Ana sayfaya dön</RouterLink></p>
   </div>
 </template>
 
