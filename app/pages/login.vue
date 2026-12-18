@@ -19,7 +19,7 @@ const done = () => navigateTo(safeRedirect(route.query.yonlendir))
 
 <template>
   <div class="auth-page">
-    <BaseAlert v-if="auth.mode === 'demo'" type="info" class="auth-page__demo">
+    <BaseAlert v-if="auth.mode === 'local'" type="info" class="auth-page__demo">
       Demo modu: Firebase ayarları girilmediği için hesaplar bu tarayıcıda tutulur. Deneme hesabı: <b>demo@ornek.com</b> / <b>Demo1234</b>
     </BaseAlert>
     <AuthForm v-model:tab="tab" @done="done" />
