@@ -1,24 +1,25 @@
-<script setup>
-// Organizma: Sepet sayfasındaki sade header (dr.com.tr "site-header-light").
-// 84px yükseklik, alt çizgi #f0f0f0; logo (73px), 560px arama (logodan 192px sonra),
-// sağda açık mavi "Siparişlerim" ve lacivert "Giriş Yap" butonları (42px, 6px köşe).
-import BaseLogo from '@/components/atoms/BaseLogo.vue'
-import SearchBar from '@/components/molecules/SearchBar.vue'
-defineProps({
-  userName: { type: String, default: '' },
-  suggestions: { type: Array, default: () => [] },
-  query: { type: String, default: '' }
+<script setup lang="ts">
+// Organizma: Sepet ve ödeme sayfalarındaki sade header (dr.com.tr "site-header-light").
+// 84px yükseklik, alt çizgi #f0f0f0; logo, 560px arama, sağda "Siparişlerim" ve "Giriş Yap" butonları.
+// search=false iken (ödeme adımları) arama kutusu gizlenir, yerine slot (adım göstergesi) gelir.
+import BaseLogo from '~/components/atoms/BaseLogo.vue'
+import SearchBar from '~/components/molecules/SearchBar.vue'
+import type { SearchSuggestion } from '#types'
+
+withDefaults(defineProps<{ userName?: string; suggestions?: SearchSuggestion[]; query?: string; search?: boolean }>(), {
+  userName: '', suggestions: () => [], query: '', search: true
 })
-defineEmits(['search', 'suggest'])
+defineEmits<{ search: [q: string]; suggest: [q: string]; pick: [id: number] }>()
 </script>
 
 <template>
   <header class="lh">
     <div class="container lh__content">
       <BaseLogo class="lh__logo" />
-      <div class="lh__search"><SearchBar :suggestions="suggestions" :query="query" @search="$emit('search', $event)" @type="$emit('suggest', $event)" /></div>
+      <div v-if="search" class="lh__search"><SearchBar :suggestions="suggestions" :query="query" @search="$emit('search', $event)" @type="$emit('suggest', $event)" @pick="$emit('pick', $event)" /></div>
+      <div v-else class="lh__slot"><slot /></div>
       <div class="lh__tools">
-        <RouterLink :to="userName ? '/hesabim' : '/login'" class="st-btn st-btn--light">Siparişlerim</RouterLink>
+        <RouterLink :to="userName ? '/hesabim/siparislerim' : '/login'" class="st-btn st-btn--light">Siparişlerim</RouterLink>
         <RouterLink v-if="userName" to="/hesabim" class="st-btn st-btn--narrow">Hesabım</RouterLink>
         <RouterLink v-else to="/login" class="st-btn st-btn--narrow">Giriş Yap</RouterLink>
       </div>
@@ -31,6 +32,7 @@ defineEmits(['search', 'suggest'])
 .lh__content { display: flex; align-items: center; height: 84px; }
 .lh__logo, .lh__logo :deep(.logo__img) { width: 73px; height: 56px; }
 .lh__search { flex: 0 0 560px; margin-left: 192px; }
+.lh__slot { flex: 1; max-width: 560px; margin: 0 auto; }
 .lh__tools { display: flex; align-items: center; margin-left: auto; }
 .st-btn {
   display: flex; align-items: center; height: 42px; padding: 0 30px; border-radius: 6px;

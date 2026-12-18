@@ -1,49 +1,39 @@
-<script setup>
-import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
-import { useRoute, useRouter } from '#imports'
-import NavItem from '@/components/molecules/NavItem.vue'
-import MegaMenuPanel from '@/components/molecules/MegaMenuPanel.vue'
-
+<script setup lang="ts">
 // Organizma: Kategori menüsü + açılır mega menü.
-// Masaüstünde üzerine gelince, her ekranda TIKLAYINCA açılır.
-// Dışarı tıklayınca veya Esc'ye basınca kapanır.
-defineProps({
-  categories: { type: Array, required: true }
-  // [{ id, label, columns: [{ title, links: [...] }] }]
-})
+// Masaüstünde üzerine gelince, dokunmatik ekranda TIKLAYINCA açılır. Dışarı tıklayınca veya Esc'ye basınca kapanır.
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
+import NavItem from '~/components/molecules/NavItem.vue'
+import MegaMenuPanel from '~/components/molecules/MegaMenuPanel.vue'
+import type { Category } from '#types'
 
-const openId = ref(null)
-const root = ref(null)
+defineProps<{ categories: Category[] }>()
 
-// Fare ile üzerine gelme (sadece fareli cihazlarda çalışır)
-// (SSR'da window yoktur; sunucuda false kabul edilir, tarayıcıda açılınca gerçek değer okunur)
+const openId = ref<number | null>(null)
+const root = ref<HTMLElement | null>(null)
+const router = useRouter()
+const route = useRoute()
+
+// SSR'da window yoktur; tarayıcıda açılınca fareli cihaz mı diye bakılır
 const canHover = ref(false)
 onMounted(() => { canHover.value = window.matchMedia('(hover: hover)').matches })
 
-const hasPanel = (cat) => cat.columns && cat.columns.length > 0
+const hasPanel = (cat: Category) => cat.columns.length > 0
+const linkOf = (cat: Category) => (cat.slug === 'kampanyalar' ? '/kampanyalar' : `/kategori/${cat.slug}`)
 
-// Tıklama: dokunmatik ekranda aynı kategoriye tekrar dokunursan kapanır.
-// Farede ise panel zaten üzerine gelince açıldığı için tıklama açık tutar.
-const router = useRouter()
-const route = useRoute()
-// Sayfa değişince (bir linke tıklanınca) panel kapansın
+// Sayfa değişince panel kapansın
 watch(() => route.fullPath, () => { openId.value = null })
 
-const toggle = (cat) => {
-  // Alt başlığı olmayan kategoriler (Hediye Dünyası, ...) doğrudan sayfasına gider
-  if (!hasPanel(cat)) { router.push(`/kategori/${cat.slug}`); return }
-  // Fareli cihazda panel üzerine gelince açık; tıklamak gerçek sitedeki gibi kategori sayfasına götürür
-  if (canHover.value) { router.push(`/kategori/${cat.slug}`); return }
+const toggle = (cat: Category) => {
+  // Alt başlığı olmayanlar ve fareli cihazda tıklama: doğrudan kategori sayfası (gerçek sitedeki gibi)
+  if (!hasPanel(cat) || canHover.value) { void router.push(linkOf(cat)); return }
   // Dokunmatikte ilk dokunuş paneli açar, ikinci dokunuş kapatır
   openId.value = openId.value === cat.id ? null : cat.id
 }
-
-const hoverOpen = (cat) => { if (canHover.value && hasPanel(cat)) openId.value = cat.id }
+const hoverOpen = (cat: Category) => { if (canHover.value && hasPanel(cat)) openId.value = cat.id }
 const hoverClose = () => { if (canHover.value) openId.value = null }
-
 const close = () => { openId.value = null }
-const onDocClick = (e) => { if (root.value && !root.value.contains(e.target)) close() }
-const onKey = (e) => { if (e.key === 'Escape') close() }
+const onDocClick = (e: MouseEvent) => { if (root.value && !root.value.contains(e.target as Node)) close() }
+const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close() }
 
 onMounted(() => {
   document.addEventListener('click', onDocClick)
@@ -67,8 +57,8 @@ onBeforeUnmount(() => {
         <NavItem
           :label="cat.label"
           :active="openId === cat.id"
-          :highlight="cat.highlight"
-          :href="`/kategori/${cat.slug}`"
+          :highlight="cat.slug === 'kampanyalar'"
+          :href="linkOf(cat)"
           @click.prevent="toggle(cat)"
         />
       </div>
@@ -88,6 +78,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+@media (max-width: 768px) { .menu { display: none; } }
 .menu {
   position: relative;
   border-bottom: 1px solid #ebebeb;

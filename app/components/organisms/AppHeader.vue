@@ -1,60 +1,46 @@
-<script setup>
-import BaseLogo from '@/components/atoms/BaseLogo.vue'
-import SearchBar from '@/components/molecules/SearchBar.vue'
-import HeaderAction from '@/components/molecules/HeaderAction.vue'
-import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
-
+<script setup lang="ts">
 // Organizma: Sitenin üst kısmı (dr.com.tr 1440px ölçüleri):
-// 1) reklam şeridi (60px)  2) sağa yaslı küçük linkler  3) logo + arama + kullanıcı linkleri
-const props = defineProps({
-  cartCount: { type: Number, default: 0 },
-  userName: { type: String, default: '' }, // giriş yapıldıysa ad (yerel sahte üyelik)
-  announcement: { type: String, default: '' },
-  // Üst kampanya şeritleri (2280x120 görseller, 60px yükseklikte ortalanır); birden çoksa 5 sn'de bir değişir
-  announcementBars: { type: Array, default: () => [] }, // [{ src, to, bg, alt }]
-  topLinks: { type: Array, default: () => [] }, // [{ label, to }] (adresler sunucuda hazırlanır)
-  suggestions: { type: Array, default: () => [] }, // arama önerileri (sayfa/layout store'dan çeker)
-  query: { type: String, default: '' }, // arama sayfasındaysa aranan kelime
-  compact: { type: Boolean, default: false } // sayfa aşağı kayınca: sadece logo + arama + Favori/Sepet
-})
-// search: arama yap, suggest: yazılan kelime için öneri iste (üst bileşen store'dan çeker)
-defineEmits(['search', 'suggest'])
+// 1) kampanya şeridi (60px)  2) sağa yaslı küçük linkler  3) logo + arama + kullanıcı linkleri
+// Veriyi props ile alır, olayları emit eder (arama, öneri, sepet çekmecesi, mobil menü).
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import BaseLogo from '~/components/atoms/BaseLogo.vue'
+import BaseIcon from '~/components/atoms/BaseIcon.vue'
+import SearchBar from '~/components/molecules/SearchBar.vue'
+import HeaderAction from '~/components/molecules/HeaderAction.vue'
+import type { AnnouncementBar, RouteTarget, SearchSuggestion } from '#types'
 
-// Şerit görsellerinden yüklenebilenleri göster (dosyası olmayan atlanır)
-const bars = ref([])
+const props = withDefaults(defineProps<{
+  cartCount?: number
+  userName?: string
+  announcement?: string
+  announcementBars?: AnnouncementBar[]
+  topLinks?: { label: string; to: RouteTarget }[]
+  suggestions?: SearchSuggestion[]
+  query?: string
+  compact?: boolean
+}>(), { cartCount: 0, userName: '', announcement: '', announcementBars: () => [], topLinks: () => [], suggestions: () => [], query: '', compact: false })
+
+defineEmits<{ search: [q: string]; suggest: [q: string]; pick: [id: number]; 'open-cart': []; 'open-menu': [] }>()
+
+// Kampanya şeritleri 5 saniyede bir değişir (gerçek sitedeki görseller yerine renkli zemin + yazı)
 const barIndex = ref(0)
-let barTimer = null
-const loadBars = () => {
-  bars.value = []
-  props.announcementBars.forEach((b) => {
-    const img = new Image()
-    img.onload = () => { bars.value = props.announcementBars.filter((x) => x === b || bars.value.includes(x)) }
-    img.src = b.src
-  })
-}
-watch(() => props.announcementBars, loadBars)
-// Görselin iki yanındaki boşluk, görselin kenar renkleriyle doldurulur (sol yarı / sağ yarı)
-const barStyle = (b) => ({
-  backgroundImage: `url(${b.src}), linear-gradient(90deg, ${b.bg} 50%, ${b.bgRight || b.bg} 50%)`,
-  backgroundSize: 'auto 100%, 100% 100%'
-})
+let timer: ReturnType<typeof setInterval> | undefined
 onMounted(() => {
-  loadBars()
-  barTimer = setInterval(() => { if (bars.value.length > 1) barIndex.value = (barIndex.value + 1) % bars.value.length }, 5000)
+  timer = setInterval(() => { if (props.announcementBars.length > 1) barIndex.value = (barIndex.value + 1) % props.announcementBars.length }, 5000)
 })
-onBeforeUnmount(() => clearInterval(barTimer))
+onBeforeUnmount(() => clearInterval(timer))
+const currentBar = computed(() => props.announcementBars[barIndex.value])
+const barStyle = (b: AnnouncementBar) => ({ background: `linear-gradient(90deg, ${b.bg} 50%, ${b.bgRight || b.bg} 50%)` })
 </script>
 
 <template>
   <header class="header" :class="{ 'header--compact': compact }">
-    <!-- Gerçek sitede burada 60px yüksekliğinde reklam görseli var (görseller adımında konacak) -->
-    <div v-if="bars.length && !compact" class="header__bars">
+    <div v-if="announcementBars.length && !compact" class="header__bars">
       <Transition name="bar-fade">
-        <RouterLink :key="bars[barIndex % bars.length].src" :to="bars[barIndex % bars.length].to" class="header__promo header__promo--img"
-          :style="barStyle(bars[barIndex % bars.length])" :aria-label="bars[barIndex % bars.length].alt" />
+        <RouterLink v-if="currentBar" :key="barIndex" :to="currentBar.to" class="header__promo" :style="barStyle(currentBar)">{{ currentBar.alt }}</RouterLink>
       </Transition>
     </div>
-    <RouterLink v-else-if="announcement && !compact" to="/kategori/kampanyalar" class="header__promo">{{ announcement }}</RouterLink>
+    <RouterLink v-else-if="announcement && !compact" to="/kampanyalar" class="header__promo">{{ announcement }}</RouterLink>
 
     <!-- Üst linkler: tam genişlikte ince alt çizgi (#f1f1f1), 36px -->
     <div v-if="topLinks.length && !compact" class="header__top">
@@ -65,14 +51,15 @@ onBeforeUnmount(() => clearInterval(barTimer))
 
     <div class="header__center">
       <div class="container header__main">
+        <button type="button" class="header__burger" aria-label="Menüyü aç" @click="$emit('open-menu')"><BaseIcon name="menu" :size="26" /></button>
         <BaseLogo />
         <div class="header__search">
-          <SearchBar :suggestions="suggestions" :query="query" @search="$emit('search', $event)" @type="$emit('suggest', $event)" />
+          <SearchBar :suggestions="suggestions" :query="query" @search="$emit('search', $event)" @type="$emit('suggest', $event)" @pick="$emit('pick', $event)" />
         </div>
-        <nav class="header__actions">
+        <nav class="header__actions" aria-label="Kullanıcı menüsü">
           <HeaderAction v-if="!compact" icon="user-o" :size="25" color="#757575" :to="userName ? '/hesabim' : '/login'" :label="userName ? `Hesabım (${userName})` : 'Giriş / Kayıt Ol'" />
-          <HeaderAction icon="heart-o" :size="26" color="#07152d" to="/favori-listem" label="Favori Listem" />
-          <HeaderAction icon="cart-o" :size="27" color="#07152d" to="/sepetim" label="Sepetim" :count="cartCount" />
+          <HeaderAction icon="heart-o" :size="26" color="#07152d" to="/hesabim/favorilerim" label="Favori Listem" />
+          <HeaderAction icon="cart-o" :size="27" color="#07152d" label="Sepetim" :count="cartCount" @click="$emit('open-cart')" />
         </nav>
       </div>
     </div>
@@ -83,7 +70,7 @@ onBeforeUnmount(() => clearInterval(barTimer))
 .header { background: #fff; }
 /* Sabitlenme App.vue'de (layout__top): aşağı kayınca sadece orta satır görünür */
 .header__promo {
-  display: flex; align-items: center; justify-content: center;
+  display: flex; align-items: center; justify-content: center; padding: 0 16px; text-align: center;
   height: 60px;
   background: #7197aa; color: #fff;
   font-size: 22px; font-weight: 700;
@@ -92,7 +79,6 @@ onBeforeUnmount(() => clearInterval(barTimer))
 .header__bars .header__promo { position: absolute; inset: 0; }
 .bar-fade-enter-active, .bar-fade-leave-active { transition: opacity .6s; }
 .bar-fade-enter-from, .bar-fade-leave-to { opacity: 0; }
-.header__promo--img { background-size: auto 100%; background-position: center; background-repeat: no-repeat; }
 .header__top { height: 36px; border-bottom: 1px solid #f1f1f1; }
 .header__links {
   display: flex; justify-content: flex-end; gap: 30px;
@@ -108,6 +94,7 @@ onBeforeUnmount(() => clearInterval(barTimer))
 .header--compact :deep(.logo), .header--compact :deep(.logo__img) { height: 47px; }
 
 .header__main { display: flex; align-items: center; height: 65px; }
+.header__burger { display: none; padding: 0; margin-right: 8px; border: none; background: none; color: var(--color-primary); }
 .header__search { width: 457px; margin-left: 134px; }
 .header__actions { display: flex; align-items: center; gap: 35px; margin-left: auto; }
 
@@ -120,6 +107,7 @@ onBeforeUnmount(() => clearInterval(barTimer))
   .header__bars { height: 44px; }
   .header__top { display: none; }
   .header__main { flex-wrap: wrap; height: auto; gap: 10px; }
+  .header__burger { display: block; }
   .header__search { order: 3; flex-basis: 100%; margin: 0; }
   .header__actions :deep(.action__label) { display: none; }
 }
