@@ -13,7 +13,7 @@
  "announcementBars": [
   {
    "src": "",
-   "to": "/kategori/kampanyalar",
+   "to": "/kampanyalar",
    "bg": "#6f95a8",
    "alt": "Türk Telekom kampanyası",
    "bgRight": "#78a6bd"
@@ -27,7 +27,7 @@
   },
   {
    "src": "",
-   "to": "/kategori/kampanyalar/super-firsatlar",
+   "to": "/kampanya/indirimli-urunler",
    "bg": "#bf1717",
    "alt": "Yılbaşı fırsatları",
    "bgRight": "#bf1717"

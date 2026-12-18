@@ -147,8 +147,8 @@
    "Kargoya verilmemiş siparişlerinizi Hesabım > Siparişlerim bölümünden iptal edebilirsiniz."
   ]
  },
- "iade-islemleri": {
-  "title": "İade İşlemleri",
+ "iade-ve-degisim": {
+  "title": "İade ve Değişim",
   "body": [
    "Teslim aldığınız ürünü 14 gün içinde iade edebilirsiniz.",
    "İade talebi oluşturmak için Hesabım > Siparişlerim bölümünü kullanabilirsiniz."
@@ -181,8 +181,8 @@
    "Edebiyat ödülü almış kitaplardan seçkiler için Edebiyat kategorisine göz atın."
   ]
  },
- "dr-hakkinda": {
-  "title": "D&R Hakkında",
+ "hakkimizda": {
+  "title": "Hakkımızda",
   "body": [
    "Bu sayfa, D&R ana sayfasının bir ders ödevi için yapılmış örnek kopyasıdır.",
    "Vue.js ile atomik tasarım (atom, molekül, organizma, şablon, sayfa) yapısı kullanılarak hazırlanmıştır. Ticari amaç taşımaz."
@@ -194,8 +194,8 @@
    "Yorumlar yayınlanmadan önce incelenir. Hakaret, reklam ve kişisel bilgi içeren yorumlar yayınlanmaz."
   ]
  },
- "uyelik-sozlesmesi": {
-  "title": "Üyelik Sözleşmesi",
+ "kullanim-kosullari": {
+  "title": "Kullanım Koşulları ve Üyelik Sözleşmesi",
   "body": [
    "Bu örnek projede üyelik yalnızca kendi tarayıcınızda tutulur; bilgiler hiçbir sunucuya gönderilmez.",
    "Üye olarak bu örnek sitenin yalnızca ödev amaçlı olduğunu kabul etmiş olursunuz."
@@ -208,8 +208,8 @@
    "Şifreniz açık metin olarak değil, SHA-256 özeti olarak saklanır. Tarayıcı verilerini silerek tüm bilgileri kaldırabilirsiniz."
   ]
  },
- "gizlilik-ilkesi": {
-  "title": "Gizlilik İlkesi",
+ "gizlilik-politikasi": {
+  "title": "Gizlilik Politikası",
   "body": [
    "Bu örnek site hiçbir kişisel veriyi dışarı göndermez. Sepet, favoriler ve üyelik bilgileri yalnızca tarayıcınızda tutulur."
   ]

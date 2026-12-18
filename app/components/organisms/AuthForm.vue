@@ -113,7 +113,7 @@ const tabIs = (t: 'login' | 'register') => props.tab === t
       </ul>
       <p v-if="regForm.errors.password" class="auth__err">{{ regForm.errors.password }}</p>
       <label class="auth__consent"><input v-model="marketing" type="checkbox" /> <span>Kampanya ve duyurular için tarafıma ticari elektronik ileti gönderilmesine izin veriyorum. (İsteğe bağlı)</span></label>
-      <label class="auth__consent"><input v-model="contract" type="checkbox" /> <span><RouterLink to="/sayfa/uyelik-sozlesmesi" target="_blank">Üyelik Sözleşmesi</RouterLink>'ni okudum, onaylıyorum.</span></label>
+      <label class="auth__consent"><input v-model="contract" type="checkbox" /> <span><RouterLink to="/sayfa/kullanim-kosullari" target="_blank">Üyelik Sözleşmesi</RouterLink>'ni okudum, onaylıyorum.</span></label>
       <label class="auth__consent"><input v-model="kvkk" type="checkbox" /> <span><RouterLink to="/sayfa/aydinlatma-metni" target="_blank">Üyelik Aydınlatma Metni</RouterLink>'ni okudum, anladım.</span></label>
       <button type="submit" class="auth__submit auth__submit--reg" :disabled="pending">{{ pending ? 'Kaydediliyor...' : 'Üye ol' }}</button>
     </form>
