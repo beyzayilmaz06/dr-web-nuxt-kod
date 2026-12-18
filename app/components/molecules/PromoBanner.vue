@@ -1,17 +1,19 @@
-<script setup>
-// Molekül: Kampanya kutusu (banner). Gerçek sitedeki banner görselleri yerine:
-// renkli zemin + başlık/alt başlık + kampanyadaki bir ürünün gerçek görseli.
-// Orijinal banner görseli eklenirse "image" verilir ve sadece o gösterilir.
-defineProps({
-  title: { type: String, default: '' },
-  subtitle: { type: String, default: '' },
-  to: { type: [String, Object], required: true },
-  color: { type: String, default: '#084793' },
-  productImage: { type: String, default: '' },
-  image: { type: String, default: '' },
-  light: { type: Boolean, default: false }, // açık renk zeminde koyu yazı
-  size: { type: String, default: 'md' }      // sm | md | lg (yazı büyüklüğü)
-})
+<script setup lang="ts">
+// Molekül: Kampanya kutusu (banner). Telif kuralı gereği gerçek banner görseli yok:
+// renkli zemin + başlık/alt başlık (+ varsa kampanyadaki ürünün kendi görselimiz).
+import type { RouteTarget } from '#types'
+
+withDefaults(defineProps<{
+  title?: string
+  subtitle?: string
+  to: RouteTarget
+  color?: string
+  productImage?: string
+  image?: string
+  light?: boolean
+  size?: 'sm' | 'md' | 'lg'
+}>(), { title: '', subtitle: '', color: '#084793', productImage: '', image: '', light: false, size: 'md' })
+const hide = (e: Event) => (e.target as HTMLElement).parentElement?.remove()
 </script>
 
 <template>
@@ -22,7 +24,7 @@ defineProps({
         <strong class="promo__title">{{ title }}</strong>
         <span v-if="subtitle" class="promo__sub">{{ subtitle }}</span>
       </span>
-      <span v-if="productImage" class="promo__img"><img :src="productImage" alt="" loading="lazy" @error="$event.target.parentElement.remove()" /></span>
+      <span v-if="productImage" class="promo__img"><img :src="productImage" alt="" loading="lazy" @error="hide" /></span>
     </template>
   </RouterLink>
 </template>

@@ -1,10 +1,8 @@
-<script setup>
+<script setup lang="ts">
 // Molekül: Bölüm başlığı. Ölçü: 20px, kalınlık 700, satır 30px, #212529.
-defineProps({
-  title: { type: String, required: true },
-  linkText: { type: String, default: '' },
-  to: { type: [String, Object], default: '' } // "Tümünü Göster" bağlantısının gideceği sayfa
-})
+import type { RouteTarget } from '#types'
+
+withDefaults(defineProps<{ title: string; linkText?: string; to?: RouteTarget }>(), { linkText: '', to: '' })
 </script>
 
 <template>

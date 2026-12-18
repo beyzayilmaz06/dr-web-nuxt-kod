@@ -1,12 +1,9 @@
-<script setup>
-// Molekül: Mega menü paneli. Alt başlıklar artık gerçek linkler (RouterLink):
-// tıklayınca /kategori/<kategori>/<alt-kategori> sayfası açılır.
-defineProps({
-  title: { type: String, required: true },
-  slug: { type: String, required: true },
-  columns: { type: Array, required: true } // [{ title, links: [{ label, slug }] }]
-})
-defineEmits(['close'])
+<script setup lang="ts">
+// Molekül: Mega menü paneli. Alt başlıklar gerçek linkler: tıklayınca /kategori/<kategori>/<alt-kategori> açılır.
+import type { CategoryColumn } from '#types'
+
+defineProps<{ title: string; slug: string; columns: CategoryColumn[] }>()
+defineEmits<{ close: [] }>()
 </script>
 
 <template>

@@ -1,21 +1,22 @@
-<script setup>
+<script setup lang="ts">
 // Molekül: "Günün Fırsatı" kutusundaki yatay ürün kartı (resim solda, bilgi sağda).
-defineProps({
-  product: { type: Object, required: true }
-})
-const fmt = (v) => Number(v || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL'
+import ProductImage from '~/components/atoms/ProductImage.vue'
+import { formatPrice } from '~/utils/format'
+import type { Product } from '#types'
+
+defineProps<{ product: Product }>()
 </script>
 
 <template>
   <RouterLink :to="`/urun/${product.id}`" class="deal">
-    <span class="deal__image"><img v-if="product.image" :src="product.image" :alt="product.title" /></span>
+    <span class="deal__image"><ProductImage :product="product" :width="70" /></span>
     <span class="deal__info">
       <span class="deal__title">{{ product.title }}</span>
       <span class="price-badge">
         <span class="price-badge__label">Sepette</span>
         <span class="price-badge__prices">
-          <span v-if="product.oldPrice" class="price-badge__old">{{ fmt(product.oldPrice) }}</span>
-          <span class="price-badge__new">{{ fmt(product.price) }}</span>
+          <span v-if="product.oldPrice" class="price-badge__old">{{ formatPrice(product.oldPrice) }}</span>
+          <span class="price-badge__new">{{ formatPrice(product.price) }}</span>
         </span>
       </span>
     </span>

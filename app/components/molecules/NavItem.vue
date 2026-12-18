@@ -1,12 +1,10 @@
-<script setup>
+<script setup lang="ts">
 // Molekül: Kategori menüsündeki tek başlık.
 // Ölçü: 11.5px, kalınlık 700, satır yüksekliği 14.32px, ortalı, 47px yükseklik.
-// Uzun başlıklar gerçek sitedeki gibi iki satıra bölünür (label içinde "\n").
-defineProps({
-  label: { type: String, required: true },
-  href: { type: String, default: '#' },
-  active: { type: Boolean, default: false },
-  highlight: { type: Boolean, default: false } // KAMPANYALAR gibi kırmızı yazılanlar
+// Uzun başlıklar gerçek sitedeki gibi iki satıra bölünür (label içinde "
+").
+withDefaults(defineProps<{ label: string; href?: string; active?: boolean; highlight?: boolean }>(), {
+  href: '#', active: false, highlight: false
 })
 </script>
 

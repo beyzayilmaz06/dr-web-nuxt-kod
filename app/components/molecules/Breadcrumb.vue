@@ -1,10 +1,14 @@
-<script setup>
+<script setup lang="ts">
 // Molekül: Sayfa yolu. Gerçek sitedeki gibi: "Ana sayfa / Kitap / Roman"
 // 14px, #212529, ayraç "/", son eleman kalın (700) ve link değil.
-defineProps({
-  items: { type: Array, required: true }, // [{ label, to }]
-  lastBold: { type: Boolean, default: true } // ürün sayfasında son öğe normal kalınlıkta
-})
+import type { RouteTarget } from '#types'
+
+export interface Crumb {
+  label: string
+  to?: RouteTarget
+}
+
+withDefaults(defineProps<{ items: Crumb[]; lastBold?: boolean }>(), { lastBold: true })
 </script>
 
 <template>

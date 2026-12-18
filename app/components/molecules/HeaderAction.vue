@@ -1,26 +1,26 @@
-<script setup>
-import BaseIcon from '@/components/atoms/BaseIcon.vue'
-
+<script setup lang="ts">
 // Molekül: Header sağındaki "Giriş / Kayıt Ol", "Favori Listem", "Sepetim".
 // Gerçek sitedeki gibi ikon solda, yazı sağda (yan yana).
-defineProps({
-  icon: { type: String, required: true },
-  label: { type: String, required: true },
-  count: { type: Number, default: null }, // null ise balon hiç çıkmaz
-  to: { type: String, default: '/' },
-  size: { type: Number, default: 25 },        // gerçek sitede 21-27px arası ince çizgili ikonlar
-  color: { type: String, default: '#07152d' }
+// "to" verilirse bağlantı, verilmezse buton olur (Sepetim mini sepet çekmecesini açar).
+import { resolveComponent } from 'vue'
+import BaseIcon from '~/components/atoms/BaseIcon.vue'
+
+const RouterLink = resolveComponent('RouterLink')
+
+withDefaults(defineProps<{ icon: string; label: string; count?: number | null; to?: string; size?: number; color?: string }>(), {
+  count: null, to: undefined, size: 25, color: '#07152d'
 })
+defineEmits<{ click: [] }>()
 </script>
 
 <template>
-  <RouterLink :to="to" class="action">
+  <component :is="to ? RouterLink : 'button'" :to="to" :type="to ? undefined : 'button'" class="action" @click="$emit('click')">
     <span class="action__icon" :style="{ color }">
       <BaseIcon :name="icon" :size="size" />
       <span v-if="count !== null" class="action__count" :class="{ 'action__count--full': count > 0 }">{{ count }}</span>
     </span>
     <span class="action__label">{{ label }}</span>
-  </RouterLink>
+  </component>
 </template>
 
 <style scoped>
