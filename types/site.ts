@@ -20,7 +20,10 @@ export interface FooterColumn {
 export interface FooterContact {
   icon: string
   label: string
-  to: string
+  /** Site içi adres */
+  to?: string
+  /** Telefon gibi dış bağlantı (tel:...) */
+  href?: string
   img: string
 }
 

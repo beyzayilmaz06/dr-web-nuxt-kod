@@ -38,7 +38,11 @@ const year = new Date().getFullYear()
       <aside class="footer__side">
         <nav class="footer__contact">
           <template v-for="c in contact" :key="c.label">
-            <RouterLink :to="c.to" class="footer__contact-item">
+            <a v-if="c.href" :href="c.href" class="footer__contact-item">
+              <BaseIcon :name="c.icon" :size="23" />
+              <span>{{ c.label }}</span>
+            </a>
+            <RouterLink v-else :to="c.to ?? '/'" class="footer__contact-item">
               <BaseIcon :name="c.icon" :size="23" />
               <span>{{ c.label }}</span>
             </RouterLink>
