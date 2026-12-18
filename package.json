@@ -1,15 +1,19 @@
 {
-  "name": "dr-web-nuxt",
+  "name": "dr-klon",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node node_modules/nuxt/bin/nuxt.mjs dev",
-    "build": "node node_modules/nuxt/bin/nuxt.mjs build",
-    "start": "node start.mjs",
-    "generate": "node node_modules/nuxt/bin/nuxt.mjs generate",
+    "dev": "node node_modules/concurrently/dist/bin/index.js -n api,web -c blue,green \"node node_modules/tsx/dist/cli.mjs watch server-api/src/index.ts\" \"node node_modules/nuxt/bin/nuxt.mjs dev\"",
+    "api": "node node_modules/tsx/dist/cli.mjs server-api/src/index.ts",
+    "web": "node node_modules/nuxt/bin/nuxt.mjs dev",
+    "build": "node scripts/with-api.mjs build",
+    "generate": "node scripts/with-api.mjs generate",
+    "start": "node node_modules/concurrently/dist/bin/index.js -n api,web \"node node_modules/tsx/dist/cli.mjs server-api/src/index.ts\" \"node start.mjs\"",
     "preview": "node node_modules/nuxt/bin/nuxt.mjs preview",
     "test": "node node_modules/vitest/vitest.mjs run",
+    "typecheck": "node node_modules/vue-tsc/bin/vue-tsc.js -b --noEmit && node node_modules/typescript/bin/tsc -p server-api",
+    "seed:firebase": "node node_modules/tsx/dist/cli.mjs scripts/seed-firebase.ts",
     "postinstall": "node node_modules/nuxt/bin/nuxt.mjs prepare"
   },
   "dependencies": {
